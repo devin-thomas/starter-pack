@@ -99,7 +99,7 @@ try {
     }
     records.push(record);
   }
-  assert.equal(records.length, 19);
+  assert.equal(records.length, 20);
   const lock = { schemaVersion: 1, plugin: "starterpack", version: plugin.version, skills: records };
   writeFileSync(join(scratch, "starterpack.lock.json"), JSON.stringify(lock, null, 2) + "\n");
   const final = join(root, "skills");
