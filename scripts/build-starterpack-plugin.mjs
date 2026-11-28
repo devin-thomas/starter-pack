@@ -59,10 +59,10 @@ function importSkill(id, from, to, source, revision) {
 }
 assert.equal(plugin.name, "starterpack");
 assert.equal(plugin.version, policy.pluginVersion);
-assert.equal(catalog.length, 19, "unexpected public package skill count");
+assert.equal(catalog.length, 20, "unexpected public package skill count");
 assert.equal(catalog.length, policy.publicSkillsCount);
 const allIds = catalog.map(s => s.id);
-assert.equal(new Set(allIds).size, 19, "duplicate skill identity");
+assert.equal(new Set(allIds).size, 20, "duplicate skill identity");
 assert.equal(plugin.skills, undefined, "use native skills/ discovery to avoid duplicates");
 assert.deepEqual(new Set(plugin.metadata.bundledSkillIds), new Set(allIds));
 const sources = {
