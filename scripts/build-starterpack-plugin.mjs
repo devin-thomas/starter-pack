@@ -113,7 +113,7 @@ try {
   }
   renameSync(join(scratch, "starterpack.lock.json"), join(root, "starterpack.lock.json"));
   if (existsSync(backup)) rmSync(backup, { recursive: true, force: true });
-  console.log("Prepared starterpack: 19 public skills, copied unmodified. Review and commit the generated tree before publication.");
+  console.log("Prepared starterpack: 20 public skills, copied unmodified. Review and commit the generated tree before publication.");
 } finally {
   rmSync(scratch, { recursive: true, force: true });
 }
