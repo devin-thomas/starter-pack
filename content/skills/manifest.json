@@ -60,7 +60,7 @@
       "sourceRepo": "devin-thomas/skills",
       "sourcePath": "grill-to-build/SKILL.md",
       "sourceVersion": null,
-      "sourceRevision": "f078c00b15bfe3e14f3e81937f8e70647eb4f326",
+      "sourceRevision": "5c691dd014b99af025407ccb44e13ce8d4b20ff4",
       "public": true,
       "ownedBy": "devin-thomas",
       "relatedSkills": [
@@ -81,7 +81,7 @@
       "sourceRepo": "devin-thomas/skills",
       "sourcePath": "task-execution-prompt/SKILL.md",
       "sourceVersion": null,
-      "sourceRevision": "2f245b58d25cf0da5aeb61f137e8909ef7a10891",
+      "sourceRevision": "5c691dd014b99af025407ccb44e13ce8d4b20ff4",
       "public": true,
       "ownedBy": "devin-thomas",
       "relatedSkills": [
@@ -102,7 +102,7 @@
       "sourceRepo": "devin-thomas/skills",
       "sourcePath": "long-horizon-dashboard/SKILL.md",
       "sourceVersion": null,
-      "sourceRevision": "2f245b58d25cf0da5aeb61f137e8909ef7a10891",
+      "sourceRevision": "5c691dd014b99af025407ccb44e13ce8d4b20ff4",
       "public": true,
       "ownedBy": "devin-thomas",
       "relatedSkills": [
@@ -124,7 +124,7 @@
       "sourceRepo": "devin-thomas/skills",
       "sourcePath": "quick-build/SKILL.md",
       "sourceVersion": null,
-      "sourceRevision": "f078c00b15bfe3e14f3e81937f8e70647eb4f326",
+      "sourceRevision": "5c691dd014b99af025407ccb44e13ce8d4b20ff4",
       "public": true,
       "ownedBy": "devin-thomas",
       "relatedSkills": [
@@ -145,7 +145,7 @@
       "sourceRepo": "devin-thomas/skills",
       "sourcePath": "execute-task/SKILL.md",
       "sourceVersion": null,
-      "sourceRevision": "2f245b58d25cf0da5aeb61f137e8909ef7a10891",
+      "sourceRevision": "5c691dd014b99af025407ccb44e13ce8d4b20ff4",
       "public": true,
       "ownedBy": "devin-thomas",
       "relatedSkills": [
@@ -167,7 +167,7 @@
       "sourceRepo": "devin-thomas/skills",
       "sourcePath": "execute-task-cycles/SKILL.md",
       "sourceVersion": null,
-      "sourceRevision": "2f245b58d25cf0da5aeb61f137e8909ef7a10891",
+      "sourceRevision": "5c691dd014b99af025407ccb44e13ce8d4b20ff4",
       "public": true,
       "ownedBy": "devin-thomas",
       "relatedSkills": [
@@ -193,7 +193,7 @@
       "sourceRepo": "devin-thomas/skills",
       "sourcePath": "surface-sweep/SKILL.md",
       "sourceVersion": null,
-      "sourceRevision": "2f245b58d25cf0da5aeb61f137e8909ef7a10891",
+      "sourceRevision": "5c691dd014b99af025407ccb44e13ce8d4b20ff4",
       "public": true,
       "ownedBy": "devin-thomas",
       "relatedSkills": [
@@ -213,7 +213,7 @@
       "sourceRepo": "devin-thomas/skills",
       "sourcePath": "surface-sweep-showcase/SKILL.md",
       "sourceVersion": null,
-      "sourceRevision": "2f245b58d25cf0da5aeb61f137e8909ef7a10891",
+      "sourceRevision": "5c691dd014b99af025407ccb44e13ce8d4b20ff4",
       "public": true,
       "ownedBy": "devin-thomas",
       "relatedSkills": [
@@ -238,7 +238,7 @@
       "sourceRepo": "devin-thomas/skills",
       "sourcePath": "no-useless-copy/SKILL.md",
       "sourceVersion": null,
-      "sourceRevision": "2f245b58d25cf0da5aeb61f137e8909ef7a10891",
+      "sourceRevision": "5c691dd014b99af025407ccb44e13ce8d4b20ff4",
       "public": true,
       "ownedBy": "devin-thomas",
       "relatedSkills": [],
@@ -256,7 +256,7 @@
       "sourceRepo": "devin-thomas/skills",
       "sourcePath": "style/SKILL.md",
       "sourceVersion": null,
-      "sourceRevision": "2f245b58d25cf0da5aeb61f137e8909ef7a10891",
+      "sourceRevision": "5c691dd014b99af025407ccb44e13ce8d4b20ff4",
       "public": true,
       "ownedBy": "devin-thomas",
       "relatedSkills": [],
@@ -274,7 +274,7 @@
       "sourceRepo": "devin-thomas/skills",
       "sourcePath": "pwa-development/SKILL.md",
       "sourceVersion": null,
-      "sourceRevision": "2f245b58d25cf0da5aeb61f137e8909ef7a10891",
+      "sourceRevision": "5c691dd014b99af025407ccb44e13ce8d4b20ff4",
       "public": true,
       "ownedBy": "devin-thomas",
       "relatedSkills": [],
@@ -323,7 +323,7 @@
       "sourceRepo": "devin-thomas/skills",
       "sourcePath": "perfect-playlist/SKILL.md",
       "sourceVersion": null,
-      "sourceRevision": "2f245b58d25cf0da5aeb61f137e8909ef7a10891",
+      "sourceRevision": "5c691dd014b99af025407ccb44e13ce8d4b20ff4",
       "public": true,
       "ownedBy": "devin-thomas",
       "relatedSkills": [],
@@ -341,7 +341,7 @@
       "sourceRepo": "devin-thomas/skills",
       "sourcePath": "branded-sign-in/SKILL.md",
       "sourceVersion": null,
-      "sourceRevision": "2f245b58d25cf0da5aeb61f137e8909ef7a10891",
+      "sourceRevision": "5c691dd014b99af025407ccb44e13ce8d4b20ff4",
       "public": true,
       "ownedBy": "devin-thomas",
       "relatedSkills": [
@@ -361,7 +361,7 @@
       "sourceRepo": "devin-thomas/skills",
       "sourcePath": "agent-cli/SKILL.md",
       "sourceVersion": null,
-      "sourceRevision": "2f245b58d25cf0da5aeb61f137e8909ef7a10891",
+      "sourceRevision": "5c691dd014b99af025407ccb44e13ce8d4b20ff4",
       "public": true,
       "ownedBy": "devin-thomas",
       "relatedSkills": [],
@@ -379,7 +379,7 @@
       "sourceRepo": "devin-thomas/skills",
       "sourcePath": "immutable-reports/SKILL.md",
       "sourceVersion": null,
-      "sourceRevision": "2f245b58d25cf0da5aeb61f137e8909ef7a10891",
+      "sourceRevision": "5c691dd014b99af025407ccb44e13ce8d4b20ff4",
       "public": true,
       "ownedBy": "devin-thomas",
       "relatedSkills": [],
@@ -437,7 +437,7 @@
       "sourceRepo": "devin-thomas/skills",
       "sourcePath": "agent-prompt/SKILL.md",
       "sourceVersion": null,
-      "sourceRevision": "8b3331b205fcc2700cb4d713c5f78e3d606e9ab4",
+      "sourceRevision": "5c691dd014b99af025407ccb44e13ce8d4b20ff4",
       "public": true,
       "ownedBy": "devin-thomas",
       "relatedSkills": [
@@ -447,7 +447,25 @@
       "prerequisites": [],
       "recommendationOnly": false,
       "sourceRef": "main"
+    },
+    {
+      "id": "kits",
+      "slug": "kits",
+      "title": "Kits",
+      "summary": "Check the Uppercut Labs kits for a released package that covers a need before writing new code, and use it when it fits.",
+      "category": "build",
+      "order": 11,
+      "sourceRepo": "devin-thomas/skills",
+      "sourcePath": "kits/SKILL.md",
+      "sourceVersion": "1.0.0",
+      "sourceRevision": "5c691dd014b99af025407ccb44e13ce8d4b20ff4",
+      "public": true,
+      "ownedBy": "devin-thomas",
+      "relatedSkills": [],
+      "prerequisites": [],
+      "recommendationOnly": false,
+      "sourceRef": "main"
     }
   ],
-  "_sourceManifestRevision": "dce5977166216e8e88fcf56b6b53c76aaf91be5c"
+  "_sourceManifestRevision": "712274cdca33001716551ca35ca30877319ca1b2"
 }
