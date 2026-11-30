@@ -1,9 +1,8 @@
 name: Check
 
+# GitHub-hosted runners are off for this repo: run `npm run check` locally before merging.
+# Manual runs stay available.
 on:
-  push:
-    branches: [main]
-  pull_request:
   workflow_dispatch:
 
 permissions:

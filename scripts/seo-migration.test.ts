@@ -2,7 +2,7 @@ import assert from "node:assert/strict";
 import { readFile } from "node:fs/promises";
 import test from "node:test";
 import { loadContent, routes } from "./content";
-import { assertGoogleResourceAccess } from "./crawler-policy";
+import { assertGoogleResourceAccess, googlebotPolicy } from "./crawler-policy";
 import { readingRoute } from "../src/worker";
 import origins from "../src/site-origin.json";
 
@@ -28,6 +28,7 @@ test("every indexable reading route has one new canonical, sitemap entry and exa
   const robots = await readFile("dist/robots.txt", "utf8");
   assert.equal(robots.split(`Sitemap: ${origins.canonicalOrigin}/sitemap.xml`).length, 2);
   assertGoogleResourceAccess(robots);
+  assert.ok(robots.includes(googlebotPolicy), "robots.txt keeps Googlebot off the Progress Workbench download");
   for (const file of ["robots.txt", "sitemap.xml", "llms.txt"]) {
     const body = await readFile(`dist/${file}`, "utf8");
     assert.ok(body.includes(origins.canonicalOrigin), file);
