@@ -3,6 +3,10 @@ import { createHash } from "node:crypto";
 // Google-Extended covers both training and grounding. Limit permission to public curriculum.
 export const googleResourcePaths = ["/agent/", "/skills/", "/style/", "/phases/", "/artifacts/", "/setup/", "/prompts/", "/schemas/", "/help/", "/examples/", "/recommendations.json", "/guide.md", "/about.md", "/llms.txt"];
 export const googleResourcePolicy = `User-agent: Google-Extended\n${googleResourcePaths.map(path => `Allow: ${path}`).join("\n")}\n`;
+// The downloadable Progress Workbench inlines its progress-file validator, whose field paths
+// (/phase/status, /method) Google Search read as links and reported as 404s. Search crawling skips
+// that download only; Googlebot obeys just this group, so it restates Allow: / for everything else.
+export const googlebotPolicy = "User-agent: Googlebot\nDisallow: /artifacts/progress-workbench/\nAllow: /\n";
 
 export function assertSameRobots(actual: string, expected: string) {
   const source = expected.trimEnd();

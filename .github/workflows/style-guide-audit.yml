@@ -1,5 +1,6 @@
 name: Style guide audit
 
+# GitHub-hosted runners are off for this repo: the audit runs only when started by hand.
 on:
   workflow_dispatch:
     inputs:
@@ -7,11 +8,6 @@ on:
         description: 'Also verify the live site'
         type: boolean
         default: false
-  pull_request:
-    paths: ['content/style/**', 'scripts/**', 'src/**', 'tsconfig*.json', 'package*.json', '.github/workflows/style-guide-audit.yml']
-  push:
-    branches: [main]
-    paths: ['content/style/**', 'scripts/**', 'src/**', 'tsconfig*.json', 'package*.json', '.github/workflows/style-guide-audit.yml']
 
 permissions:
   contents: read

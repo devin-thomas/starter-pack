@@ -4,7 +4,7 @@ import matter from "gray-matter";
 import { Marked } from "marked";
 import type { LessonEntry, SiteData, SkillLesson } from "../src/site-data";
 import { skillInstallation, skillInstallationMarkdown } from "../src/skill-installation";
-import { googleResourcePolicy } from "./crawler-policy";
+import { googleResourcePolicy, googlebotPolicy } from "./crawler-policy";
 import { createHash } from "node:crypto";
 import { parseRegistry, projectPhaseRequirements } from "../src/workbench/registry";
 import siteOrigins from "../src/site-origin.json";
@@ -651,7 +651,7 @@ export async function generateResources(data: SiteData, output: string) {
   );
   await write(
     `${output}/robots.txt`,
-    `User-agent: *\nAllow: /\n\n# Public learner resources must remain available to Gemini.\n${googleResourcePolicy}\nSitemap: ${origin}/sitemap.xml\nSitemap: ${origin}${exampleSite.config.base}sitemap.xml\n`,
+    `User-agent: *\nAllow: /\n\n# Public learner resources must remain available to Gemini.\n${googleResourcePolicy}\n# Google Search skips the downloadable Progress Workbench, whose script holds field paths it read as links.\n${googlebotPolicy}\nSitemap: ${origin}/sitemap.xml\nSitemap: ${origin}${exampleSite.config.base}sitemap.xml\n`,
   );
   await write(
     `${output}/sitemap.xml`,
