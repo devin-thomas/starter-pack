@@ -36,7 +36,7 @@ Copy these exactly when your app asks:
 
 *Plugin release preview: these commands will work after the reviewed public release. The current starting prompt and separate MCP connector remain available now.*
 
-Claude Code users can install the Starter Pack companion, Computer Setup, Grill to Build, Quick Build and the other public Uppercut Labs agent skills together, 27 skills in all. The plugin also connects the same read-only Starter Pack MCP server, so you do not need to add it a second time.
+Claude Code users can install the Starter Pack companion, Computer Setup, Grill to Build, Quick Build and the other public Uppercut Labs agent skills together, 29 skills in all. The plugin also connects the same read-only Starter Pack MCP server, so you do not need to add it a second time.
 
 ```sh
 claude plugin marketplace add devin-thomas/starter-pack
