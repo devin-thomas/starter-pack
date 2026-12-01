@@ -1473,7 +1473,7 @@ export function App({ path, data }: AppProps): ReactElement {
                       disclosureLabel="Select commands manually"
                     />
                     <p>
-                      One install brings the 20 public Uppercut Labs skills,
+                      One install brings the 27 public Uppercut Labs skills,
                       including the Starter Pack companion, computer setup,
                       Grill to Build and Quick Build, and the read-only MCP
                       connection into Claude Code. Start a new session after
