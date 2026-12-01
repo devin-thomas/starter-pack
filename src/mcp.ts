@@ -1,7 +1,11 @@
 // Optional, read-only Starter Pack connector: a stateless MCP (Streamable HTTP)
 // endpoint served by the site's own Worker at /mcp. It reads only the site's
 // built agent/requirements.json and agent/catalog.json through the ASSETS
-// binding. No accounts, storage, outbound requests, secrets or learner data.
+// binding, plus the public skill catalog bundled from content/skills/manifest.json.
+// No accounts, storage, outbound requests, secrets or learner data.
+import skillManifest from "../content/skills/manifest.json";
+import type { SkillEntry } from "./site-data";
+import { skillHosts, skillInstallation } from "./skill-installation";
 import siteOrigins from "./site-origin.json";
 
 interface McpLimiter {
@@ -90,7 +94,7 @@ export const supportedProtocolVersions: readonly string[] = [
   "2025-06-18",
   "2025-03-26",
 ];
-const serverVersion: string = "1.1.0";
+const serverVersion: string = "1.2.0";
 const canonicalOrigin: string = siteOrigins.canonicalOrigin;
 const siteHosts: ReadonlySet<string> = new Set(
   Object.values(siteOrigins).map(
@@ -139,7 +143,7 @@ export const refusalText: string =
   "Refused: a value looked like a password, key, token or personal detail, so it was not used, stored or repeated. Send only public step IDs such as github-mobile. If a real secret was shared, change it.";
 
 const instructions: string =
-  "Starter Pack is a free, accountless course for making and deploying software with your own AI agent. Phase 1: phone app, accounts and a first working app. Phase 2: computer setup, plan, build and a live deployment. Phase 3 (optional): make software agent native. Use get_phase_guidance for what a phase requires, next_action for the learner's next step, and list_skills for hosted skills. Answer from tool results, not memory. Never send passwords, keys, tokens or personal details to these tools; only public step IDs.";
+  "Starter Pack is a free, accountless course for making and deploying software with your own AI agent. Phase 1: phone app, accounts and a first working app. Phase 2: computer setup, plan, build and a live deployment. Phase 3 (optional): make software agent native. Use get_phase_guidance for what a phase requires, next_action for the learner's next step, and list_skills for every public Uppercut Labs skill with its page and install command. Answer from tool results, not memory. Never send passwords, keys, tokens or personal details to these tools; only public step IDs.";
 
 export const mcpTools: readonly { readonly [key: string]: Json }[] = [
   {
@@ -197,7 +201,7 @@ export const mcpTools: readonly { readonly [key: string]: Json }[] = [
     name: "list_skills",
     title: "Starter Pack skills",
     description:
-      "List the Starter Pack's hosted agent skills (instructions an agent can load, such as the Starter Pack companion and Computer Setup) with each one's current version, summary and link. Call this when the learner asks which skills exist or which version is current. Takes no input. Read-only; nothing is stored.",
+      "List every public Uppercut Labs agent skill in the Starter Pack catalog with its title, summary, category, teaching page and install command; skills the course hosts also carry their current version and SKILL.md link. Call this when the learner asks which skills exist, which one fits a task, how to install one or which version is current. Takes no input. Read-only; nothing is stored.",
     inputSchema: {
       type: "object",
       properties: {},
@@ -709,6 +713,21 @@ async function nextAction(
   });
 }
 
+// The site's own catalog order: category, then order within it.
+const publicSkills: readonly SkillEntry[] = (() => {
+  const categories: readonly string[] = skillManifest.categories;
+  return (skillManifest.skills as readonly SkillEntry[])
+    .filter(
+      (entry: SkillEntry): boolean => entry.public && !entry.recommendationOnly,
+    )
+    .slice()
+    .sort(
+      (a: SkillEntry, b: SkillEntry): number =>
+        categories.indexOf(a.category) - categories.indexOf(b.category) ||
+        a.order - b.order,
+    );
+})();
+
 async function listSkills(
   args: Readonly<Record<string, unknown>>,
   env: McpEnv,
@@ -722,19 +741,31 @@ async function listSkills(
   } catch {
     return failure(unavailable);
   }
+  const hosted: ReadonlyMap<string, Catalog["skills"][number]> = new Map(
+    catalog.skills.map((skill): [string, Catalog["skills"][number]] => [
+      skill.id,
+      skill,
+    ]),
+  );
   return text({
-    skills: catalog.skills.map((skill): Json => {
-      const resource: CatalogResource | undefined = catalog.resources.find(
-        (item: CatalogResource): boolean => item.id === skill.id,
+    skills: publicSkills.map((entry: SkillEntry): Json => {
+      const current: Catalog["skills"][number] | undefined = hosted.get(
+        entry.id,
       );
       return {
-        id: skill.id,
-        title: resource?.title ?? skill.id,
-        summary: resource?.summary ?? "",
-        version: skill.version,
-        link: skill.current,
+        id: entry.id,
+        title: entry.title,
+        summary: entry.summary,
+        category: entry.category,
+        page: link(`/skills/${entry.slug}`) ?? "",
+        install: skillInstallation(entry).command.replace(
+          "--host codex",
+          "--host <host>",
+        ),
+        ...(current ? { version: current.version, link: current.current } : {}),
       };
     }),
+    install_hosts: [...skillHosts],
     all_skills: link("/skills") ?? "",
   });
 }
