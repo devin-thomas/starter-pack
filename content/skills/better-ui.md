@@ -22,7 +22,7 @@ The agent runs only the jobs the screen needs, in this order:
 
 ## Inputs and outputs
 
-Provide the page or screen. You get the fixes with each checker's results. The checkers need Python 3.11 or newer and Node with Playwright; without a browser, only the static scans run and every browser check is marked unverified. Brand and visual direction, Material 3, desktop window rules ([Desktop App](/skills/desktop-app)) and visual QA across a whole product ([Surface Sweep](/skills/surface-sweep)) are out of scope. It never claims an interface is good: taste, brand fit and tone need a person.
+Provide the page or screen. You get the fixes with each checker's results. The checkers need Python 3.11 or newer and Node with Playwright; without a browser, only the static scans run and every browser check is marked unverified. Brand and visual direction, Material 3 ([Material Design](/skills/material-design)), desktop window rules ([Desktop App](/skills/desktop-app)) and visual QA across a whole product ([Surface Sweep](/skills/surface-sweep)) are out of scope. It never claims an interface is good: taste, brand fit and tone need a person.
 
 ## Try it
 

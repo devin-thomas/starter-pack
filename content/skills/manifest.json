@@ -458,7 +458,7 @@
       "sourceRepo": "devin-thomas/skills",
       "sourcePath": "kits/SKILL.md",
       "sourceVersion": "1.0.0",
-      "sourceRevision": "5c691dd014b99af025407ccb44e13ce8d4b20ff4",
+      "sourceRevision": "a0ee8c262709c82c5d9304909a4d60256d6e4596",
       "public": true,
       "ownedBy": "devin-thomas",
       "relatedSkills": [],
@@ -562,7 +562,7 @@
       "sourceRepo": "devin-thomas/skills",
       "sourcePath": "better-ui/SKILL.md",
       "sourceVersion": "1.0.0",
-      "sourceRevision": "acdca7d16e6ba7614e2d7250cb4ade1bb34c60a6",
+      "sourceRevision": "a0ee8c262709c82c5d9304909a4d60256d6e4596",
       "public": true,
       "ownedBy": "devin-thomas",
       "relatedSkills": [
@@ -608,6 +608,48 @@
       "ownedBy": "devin-thomas",
       "relatedSkills": [
         "agent-cli"
+      ],
+      "prerequisites": [],
+      "recommendationOnly": false,
+      "sourceRef": "main"
+    },
+    {
+      "id": "material-design",
+      "slug": "material-design",
+      "title": "Material Design",
+      "summary": "Make web and Android interfaces follow Material 3 with official Material Symbols: one icon family, state shown in the glyph, rounded tonal surfaces and icon-only controls that keep their accessible names.",
+      "category": "build",
+      "order": 16,
+      "sourceRepo": "devin-thomas/skills",
+      "sourcePath": "material-design/SKILL.md",
+      "sourceVersion": "1.0.0",
+      "sourceRevision": "4ee766c045e3bfb6911f54081eb3b1be10e650c2",
+      "public": true,
+      "ownedBy": "devin-thomas",
+      "relatedSkills": [
+        "better-ui",
+        "no-useless-copy"
+      ],
+      "prerequisites": [],
+      "recommendationOnly": false,
+      "sourceRef": "main"
+    },
+    {
+      "id": "prerender-for-agents",
+      "slug": "prerender-for-agents",
+      "title": "Prerender for Agents",
+      "summary": "Prerender a client-rendered site into static HTML at build time so agents, crawlers and readers without JavaScript get its content, with a sitemap, robots.txt, llms.txt and regression guards.",
+      "category": "build",
+      "order": 17,
+      "sourceRepo": "devin-thomas/skills",
+      "sourcePath": "prerender-for-agents/SKILL.md",
+      "sourceVersion": "1.0.0",
+      "sourceRevision": "4ee766c045e3bfb6911f54081eb3b1be10e650c2",
+      "public": true,
+      "ownedBy": "devin-thomas",
+      "relatedSkills": [
+        "pwa-development",
+        "better-ui"
       ],
       "prerequisites": [],
       "recommendationOnly": false,
