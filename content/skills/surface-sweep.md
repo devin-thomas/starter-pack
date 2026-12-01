@@ -1,6 +1,6 @@
 ---
 skill_id: surface-sweep
-updated: 2026-10-23
+updated: 2026-12-01
 ---
 
 # Surface Sweep
@@ -16,6 +16,8 @@ Not the right fit for screenshot collection alone, a new visual identity, backen
 ## How it works
 
 Dark Reader is enabled by default after a verified extension preflight; the sweep records extension-on compatibility separately from native-theme checks with the extension off, and discloses unavailable coverage.
+
+Every public page is also loaded with ad-blocker conditions: analytics, tag managers, session replay, ads and tracking pixels blocked the way blockers block them, at phone and desktop sizes. The sweep uses the real uBlock Origin Lite extension where it can and a pattern list where it can't, and records which one ran. A page that goes blank, or loses its headline, main call to action or lead form, is a top-priority finding. This catches a common failure that ordinary automated checks miss, because their browsers run with no blocker: a site that loads its analytics code as a required part of the page shows visitors with a blocker a blank screen.
 
 Surface Sweep follows a five-stage correction loop:
 
@@ -40,6 +42,7 @@ Surface Sweep follows a five-stage correction loop:
 - Corrected product surfaces with regression checks
 - A coverage matrix with case dispositions (passed/failed/blocked/excluded)
 - Before and after evidence for each fix
+- A normal-against-blocked comparison for each public page: visible text, headline, main call to action and forms, with both screenshots
 - A final report linking the matrix, captures, commands, and any unresolved limitations
 
 ## Prerequisites
@@ -55,6 +58,16 @@ Read the Surface Sweep skill and sweep this web app for visual issues.
 ```
 
 The skill works with the app's existing visual language — it preserves the design rather than imposing a new one.
+
+## For site owners
+
+You don't need to write code to use it. If you have an AI agent that can open a browser (Claude Code, Codex, Cursor or similar), point your agent at this skill and ask it to sweep your site:
+
+```text
+Read the Surface Sweep skill and sweep https://your-site.example for visual problems, including what visitors with an ad blocker see. Don't change anything; give me the findings with screenshots.
+```
+
+Your agent loads each page at phone and desktop sizes, normally and with blocked resources, and reports what breaks, how serious it is and what to ask your developer to change. If a page goes blank for visitors with an ad blocker, the report shows both screenshots and how much of the page disappeared.
 
 ## Example
 
