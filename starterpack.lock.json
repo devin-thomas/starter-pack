@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "plugin": "starterpack",
-  "version": "1.4.0",
+  "version": "1.5.0",
   "skills": [
     {
       "id": "starter-pack",
@@ -36,7 +36,7 @@
     {
       "id": "grill-to-build",
       "source": "devin-thomas/skills",
-      "revision": "466a80823f7e007c8dde6c4538a0efd82f5a6ab0",
+      "revision": "da4d162f83d2f0dd9ca4fe9871232ed485704c14",
       "files": [
         {
           "path": "README.md",
@@ -87,7 +87,7 @@
     {
       "id": "task-execution-prompt",
       "source": "devin-thomas/skills",
-      "revision": "466a80823f7e007c8dde6c4538a0efd82f5a6ab0",
+      "revision": "da4d162f83d2f0dd9ca4fe9871232ed485704c14",
       "files": [
         {
           "path": "SKILL.md",
@@ -118,7 +118,7 @@
     {
       "id": "long-horizon-dashboard",
       "source": "devin-thomas/skills",
-      "revision": "466a80823f7e007c8dde6c4538a0efd82f5a6ab0",
+      "revision": "da4d162f83d2f0dd9ca4fe9871232ed485704c14",
       "files": [
         {
           "path": "SKILL.md",
@@ -153,7 +153,7 @@
     {
       "id": "quick-build",
       "source": "devin-thomas/skills",
-      "revision": "466a80823f7e007c8dde6c4538a0efd82f5a6ab0",
+      "revision": "da4d162f83d2f0dd9ca4fe9871232ed485704c14",
       "files": [
         {
           "path": "README.md",
@@ -200,7 +200,7 @@
     {
       "id": "execute-task",
       "source": "devin-thomas/skills",
-      "revision": "466a80823f7e007c8dde6c4538a0efd82f5a6ab0",
+      "revision": "da4d162f83d2f0dd9ca4fe9871232ed485704c14",
       "files": [
         {
           "path": "SKILL.md",
@@ -231,7 +231,7 @@
     {
       "id": "execute-task-cycles",
       "source": "devin-thomas/skills",
-      "revision": "466a80823f7e007c8dde6c4538a0efd82f5a6ab0",
+      "revision": "da4d162f83d2f0dd9ca4fe9871232ed485704c14",
       "files": [
         {
           "path": "SKILL.md",
@@ -250,7 +250,7 @@
     {
       "id": "surface-sweep",
       "source": "devin-thomas/skills",
-      "revision": "466a80823f7e007c8dde6c4538a0efd82f5a6ab0",
+      "revision": "da4d162f83d2f0dd9ca4fe9871232ed485704c14",
       "files": [
         {
           "path": "README.md",
@@ -285,7 +285,7 @@
     {
       "id": "surface-sweep-showcase",
       "source": "devin-thomas/skills",
-      "revision": "466a80823f7e007c8dde6c4538a0efd82f5a6ab0",
+      "revision": "da4d162f83d2f0dd9ca4fe9871232ed485704c14",
       "files": [
         {
           "path": "README.md",
@@ -312,7 +312,7 @@
     {
       "id": "no-useless-copy",
       "source": "devin-thomas/skills",
-      "revision": "466a80823f7e007c8dde6c4538a0efd82f5a6ab0",
+      "revision": "da4d162f83d2f0dd9ca4fe9871232ed485704c14",
       "files": [
         {
           "path": "README.md",
@@ -335,7 +335,7 @@
     {
       "id": "style",
       "source": "devin-thomas/skills",
-      "revision": "466a80823f7e007c8dde6c4538a0efd82f5a6ab0",
+      "revision": "da4d162f83d2f0dd9ca4fe9871232ed485704c14",
       "files": [
         {
           "path": "SKILL.md",
@@ -354,7 +354,7 @@
     {
       "id": "pwa-development",
       "source": "devin-thomas/skills",
-      "revision": "466a80823f7e007c8dde6c4538a0efd82f5a6ab0",
+      "revision": "da4d162f83d2f0dd9ca4fe9871232ed485704c14",
       "files": [
         {
           "path": "README.md",
@@ -460,7 +460,7 @@
     {
       "id": "perfect-playlist",
       "source": "devin-thomas/skills",
-      "revision": "466a80823f7e007c8dde6c4538a0efd82f5a6ab0",
+      "revision": "da4d162f83d2f0dd9ca4fe9871232ed485704c14",
       "files": [
         {
           "path": "SKILL.md",
@@ -479,7 +479,7 @@
     {
       "id": "branded-sign-in",
       "source": "devin-thomas/skills",
-      "revision": "466a80823f7e007c8dde6c4538a0efd82f5a6ab0",
+      "revision": "da4d162f83d2f0dd9ca4fe9871232ed485704c14",
       "files": [
         {
           "path": "LICENSE",
@@ -506,7 +506,7 @@
     {
       "id": "agent-cli",
       "source": "devin-thomas/skills",
-      "revision": "466a80823f7e007c8dde6c4538a0efd82f5a6ab0",
+      "revision": "da4d162f83d2f0dd9ca4fe9871232ed485704c14",
       "files": [
         {
           "path": "SKILL.md",
@@ -557,7 +557,7 @@
     {
       "id": "immutable-reports",
       "source": "devin-thomas/skills",
-      "revision": "466a80823f7e007c8dde6c4538a0efd82f5a6ab0",
+      "revision": "da4d162f83d2f0dd9ca4fe9871232ed485704c14",
       "files": [
         {
           "path": "SKILL.md",
@@ -592,7 +592,7 @@
     {
       "id": "agent-prompt",
       "source": "devin-thomas/skills",
-      "revision": "466a80823f7e007c8dde6c4538a0efd82f5a6ab0",
+      "revision": "da4d162f83d2f0dd9ca4fe9871232ed485704c14",
       "files": [
         {
           "path": "LICENSE",
@@ -635,11 +635,11 @@
     {
       "id": "kits",
       "source": "devin-thomas/skills",
-      "revision": "466a80823f7e007c8dde6c4538a0efd82f5a6ab0",
+      "revision": "da4d162f83d2f0dd9ca4fe9871232ed485704c14",
       "files": [
         {
           "path": "SKILL.md",
-          "gitBlobSha": "1b949c4efa7db25c1c565246701e12db100fe310"
+          "gitBlobSha": "5df71168e142bb7d8a429d72fffb3a650ec0cd77"
         },
         {
           "path": "agents/openai.yaml",
@@ -647,14 +647,14 @@
         },
         {
           "path": "dvn.json",
-          "gitBlobSha": "b1c85defcf32bc7cd1c61dedf5439a0c96c2b448"
+          "gitBlobSha": "60bf8cc63e3c4e40f7ce899e3aa855c724539da9"
         }
       ]
     },
     {
       "id": "review-page",
       "source": "devin-thomas/skills",
-      "revision": "466a80823f7e007c8dde6c4538a0efd82f5a6ab0",
+      "revision": "da4d162f83d2f0dd9ca4fe9871232ed485704c14",
       "files": [
         {
           "path": "LICENSE",
@@ -677,7 +677,7 @@
     {
       "id": "desktop-app",
       "source": "devin-thomas/skills",
-      "revision": "466a80823f7e007c8dde6c4538a0efd82f5a6ab0",
+      "revision": "da4d162f83d2f0dd9ca4fe9871232ed485704c14",
       "files": [
         {
           "path": "LICENSE",
@@ -1740,7 +1740,7 @@
     {
       "id": "watch-this-video",
       "source": "devin-thomas/skills",
-      "revision": "466a80823f7e007c8dde6c4538a0efd82f5a6ab0",
+      "revision": "da4d162f83d2f0dd9ca4fe9871232ed485704c14",
       "files": [
         {
           "path": "LICENSE",
@@ -1775,7 +1775,7 @@
     {
       "id": "watch-this",
       "source": "devin-thomas/skills",
-      "revision": "466a80823f7e007c8dde6c4538a0efd82f5a6ab0",
+      "revision": "da4d162f83d2f0dd9ca4fe9871232ed485704c14",
       "files": [
         {
           "path": "LICENSE",
@@ -1802,7 +1802,7 @@
     {
       "id": "better-ui",
       "source": "devin-thomas/skills",
-      "revision": "466a80823f7e007c8dde6c4538a0efd82f5a6ab0",
+      "revision": "da4d162f83d2f0dd9ca4fe9871232ed485704c14",
       "files": [
         {
           "path": "LICENSE",
@@ -1822,7 +1822,7 @@
         },
         {
           "path": "dvn.json",
-          "gitBlobSha": "3c79ba48600bd5360a197f781f0b1007d22bf0a4"
+          "gitBlobSha": "a399fbdcb847e84a5f3ea7c2719b1fcf34177ed9"
         },
         {
           "path": "references/component-contracts.md",
@@ -1874,7 +1874,7 @@
         },
         {
           "path": "scripts/component_check.mjs",
-          "gitBlobSha": "548e6f3bd7060e502c4cf3257e2f7524d1d75034"
+          "gitBlobSha": "90c4e4b1e50f3df39ae64f0b84c9cac9e6df6fce"
         },
         {
           "path": "scripts/guidelines_check.mjs",
@@ -1898,11 +1898,19 @@
         },
         {
           "path": "tests/component_selftest.mjs",
-          "gitBlobSha": "6e7a5af5e6b8e3744b332586fc5b9cb13fe35427"
+          "gitBlobSha": "192ce6afdd2032b01de6f2c0fe8ae86fd86ea0a5"
         },
         {
           "path": "tests/fixtures/components/bad.html",
           "gitBlobSha": "f1ac8cd83bfbeadf3b1155f74ee436243fde2f1a"
+        },
+        {
+          "path": "tests/fixtures/components/destructive-cases.json",
+          "gitBlobSha": "e6e2f2c4fe6c9589d20410b31127e29128581bdb"
+        },
+        {
+          "path": "tests/fixtures/components/destructive-signals.html",
+          "gitBlobSha": "3dedbf0aa5620693818a8645eac29f3847562307"
         },
         {
           "path": "tests/fixtures/components/expected-bad.json",
@@ -1933,7 +1941,7 @@
     {
       "id": "claude-artifact-workflows",
       "source": "devin-thomas/skills",
-      "revision": "466a80823f7e007c8dde6c4538a0efd82f5a6ab0",
+      "revision": "da4d162f83d2f0dd9ca4fe9871232ed485704c14",
       "files": [
         {
           "path": "LICENSE",
@@ -2004,7 +2012,7 @@
     {
       "id": "subagent-orchestration",
       "source": "devin-thomas/skills",
-      "revision": "466a80823f7e007c8dde6c4538a0efd82f5a6ab0",
+      "revision": "da4d162f83d2f0dd9ca4fe9871232ed485704c14",
       "files": [
         {
           "path": "LICENSE.txt",
@@ -2041,6 +2049,92 @@
         {
           "path": "references/orchestration-patterns.md",
           "gitBlobSha": "3ba4829654d5b6a64b827861fee64ab2f7943e67"
+        }
+      ]
+    },
+    {
+      "id": "material-design",
+      "source": "devin-thomas/skills",
+      "revision": "da4d162f83d2f0dd9ca4fe9871232ed485704c14",
+      "files": [
+        {
+          "path": "LICENSE",
+          "gitBlobSha": "96315711128c98716a8caf78a1a834874aeb57d5"
+        },
+        {
+          "path": "README.md",
+          "gitBlobSha": "ce32238bf82ace2c725349da6e4aa19cfae72c20"
+        },
+        {
+          "path": "SKILL.md",
+          "gitBlobSha": "6fd89761cc7cbcba80fe0e44feaefef6882cfad1"
+        },
+        {
+          "path": "agents/openai.yaml",
+          "gitBlobSha": "958887a68c98907049fdffb9a491a1a7a57ffa36"
+        },
+        {
+          "path": "dvn.json",
+          "gitBlobSha": "4f9e9f1efc9372fd106c824d127041a251185296"
+        },
+        {
+          "path": "references/material-3-checklist.md",
+          "gitBlobSha": "59ce6462ac35bf347b4dc5c618aa885042274a63"
+        },
+        {
+          "path": "references/platform-recipes.md",
+          "gitBlobSha": "96e72e5a1c4393f2820b8321ed62b72dac660f5b"
+        },
+        {
+          "path": "references/symbols-and-sourcing.md",
+          "gitBlobSha": "07aff7a22dfe0ac53970103dbcece8f950039bea"
+        },
+        {
+          "path": "scripts/fetch_material_symbols.py",
+          "gitBlobSha": "4cb7f183d32da367b8542ceea2f7ebf883699e58"
+        }
+      ]
+    },
+    {
+      "id": "prerender-for-agents",
+      "source": "devin-thomas/skills",
+      "revision": "da4d162f83d2f0dd9ca4fe9871232ed485704c14",
+      "files": [
+        {
+          "path": "LICENSE",
+          "gitBlobSha": "96315711128c98716a8caf78a1a834874aeb57d5"
+        },
+        {
+          "path": "SKILL.md",
+          "gitBlobSha": "29c898f81ef107e16a272c7fb7f377c537394e6f"
+        },
+        {
+          "path": "agents/openai.yaml",
+          "gitBlobSha": "d0ee8df28697f30121a8d5608fcaaf7c146d0c10"
+        },
+        {
+          "path": "dvn.json",
+          "gitBlobSha": "fcf7f0dc85e51355af5d69db28c821ea0a33cb66"
+        },
+        {
+          "path": "references/templates/browser-check.mjs",
+          "gitBlobSha": "0e77ab8a4c13b629297e43a8b0a391cedd59a1ca"
+        },
+        {
+          "path": "references/templates/prerender-lib.mjs",
+          "gitBlobSha": "a5c813a4615e8b55319e3ad5f90accf663d9daae"
+        },
+        {
+          "path": "references/templates/prerender-lib.test.mjs",
+          "gitBlobSha": "3877365c966aecc8575c36c66206d4ddc4a7c394"
+        },
+        {
+          "path": "references/templates/prerender.mjs",
+          "gitBlobSha": "f6c128f6f7f91acd7b5f53f7a4ee9ad42e3565f8"
+        },
+        {
+          "path": "references/templates/verify-site.mjs",
+          "gitBlobSha": "2496a8255e169962b265b44d7e987a62858dabb9"
         }
       ]
     }
