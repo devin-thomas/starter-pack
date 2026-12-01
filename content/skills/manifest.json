@@ -465,6 +465,153 @@
       "prerequisites": [],
       "recommendationOnly": false,
       "sourceRef": "main"
+    },
+    {
+      "id": "review-page",
+      "slug": "review-page",
+      "title": "Review Page",
+      "summary": "Put finished work on a phone-friendly review page, send the link, and read the reviewer's verdicts and answers back.",
+      "category": "build",
+      "order": 12,
+      "sourceRepo": "devin-thomas/skills",
+      "sourcePath": "review-page/SKILL.md",
+      "sourceVersion": "1.0.0",
+      "sourceRevision": "bbac0b83c84def32f5539fb53956a0fd52e0d577",
+      "public": true,
+      "ownedBy": "devin-thomas",
+      "relatedSkills": [
+        "kits"
+      ],
+      "prerequisites": [],
+      "recommendationOnly": false,
+      "sourceRef": "main"
+    },
+    {
+      "id": "desktop-app",
+      "slug": "desktop-app",
+      "title": "Desktop App",
+      "summary": "Build or improve a fast, measured desktop app: SwiftUI on macOS, a Rust utility on Windows, or an Electron content app over a bundled tool on all three systems.",
+      "category": "specialized",
+      "order": 3,
+      "sourceRepo": "devin-thomas/skills",
+      "sourcePath": "desktop-app/SKILL.md",
+      "sourceVersion": "1.0.0",
+      "sourceRevision": "0a423e6e582d6f13fd85b1c52528f4d348cdad3f",
+      "public": true,
+      "ownedBy": "devin-thomas",
+      "relatedSkills": [
+        "style",
+        "branded-sign-in"
+      ],
+      "prerequisites": [],
+      "recommendationOnly": false,
+      "sourceRef": "main"
+    },
+    {
+      "id": "watch-this-video",
+      "slug": "watch-this-video",
+      "title": "Watch This Video",
+      "summary": "Analyze a video with local Whisper, glossary correction and direct visual review, and write a timestamped evidence report.",
+      "category": "specialized",
+      "order": 4,
+      "sourceRepo": "devin-thomas/skills",
+      "sourcePath": "watch-this-video/SKILL.md",
+      "sourceVersion": "1.0.0",
+      "sourceRevision": "517a6c803ee5b137c8a10e158ff2e153fadf4f09",
+      "public": true,
+      "ownedBy": "devin-thomas",
+      "relatedSkills": [
+        "watch-this"
+      ],
+      "prerequisites": [],
+      "recommendationOnly": false,
+      "sourceRef": "main"
+    },
+    {
+      "id": "watch-this",
+      "slug": "watch-this",
+      "title": "Watch This",
+      "summary": "Turn a video into a tested, reusable agent skill, using watch-this-video for the evidence.",
+      "category": "specialized",
+      "order": 5,
+      "sourceRepo": "devin-thomas/skills",
+      "sourcePath": "watch-this/SKILL.md",
+      "sourceVersion": "1.0.0",
+      "sourceRevision": "517a6c803ee5b137c8a10e158ff2e153fadf4f09",
+      "public": true,
+      "ownedBy": "devin-thomas",
+      "relatedSkills": [
+        "watch-this-video"
+      ],
+      "prerequisites": [
+        {
+          "skillId": "watch-this-video",
+          "reason": "Uses watch-this-video for the video evidence"
+        }
+      ],
+      "recommendationOnly": false,
+      "sourceRef": "main"
+    },
+    {
+      "id": "better-ui",
+      "slug": "better-ui",
+      "title": "Better UI",
+      "summary": "Make a web UI look and behave finished: choose libraries over hand-built parts, build components to their behaviour contracts, check interface guidelines and polish, each with a browser checker.",
+      "category": "build",
+      "order": 15,
+      "sourceRepo": "devin-thomas/skills",
+      "sourcePath": "better-ui/SKILL.md",
+      "sourceVersion": "1.0.0",
+      "sourceRevision": "acdca7d16e6ba7614e2d7250cb4ade1bb34c60a6",
+      "public": true,
+      "ownedBy": "devin-thomas",
+      "relatedSkills": [
+        "no-useless-copy",
+        "surface-sweep"
+      ],
+      "prerequisites": [],
+      "recommendationOnly": false,
+      "sourceRef": "main"
+    },
+    {
+      "id": "claude-artifact-workflows",
+      "slug": "claude-artifact-workflows",
+      "title": "Claude Artifact Workflows",
+      "summary": "Build a single-file interactive page for planning, review or a one-job tool, prove it in a real browser, and turn the reviewer's decisions into an execution plan.",
+      "category": "build",
+      "order": 13,
+      "sourceRepo": "devin-thomas/skills",
+      "sourcePath": "claude-artifact-workflows/SKILL.md",
+      "sourceVersion": "1.0.0",
+      "sourceRevision": "3ae1b6939d1c2670644807203b76bb2f28e96ced",
+      "public": true,
+      "ownedBy": "devin-thomas",
+      "relatedSkills": [
+        "review-page"
+      ],
+      "prerequisites": [],
+      "recommendationOnly": false,
+      "sourceRef": "main"
+    },
+    {
+      "id": "subagent-orchestration",
+      "slug": "subagent-orchestration",
+      "title": "Subagent Orchestration",
+      "summary": "Plan and supervise bounded parallel sub-agents for investigation, implementation, review and verification, with model and effort routing.",
+      "category": "build",
+      "order": 14,
+      "sourceRepo": "devin-thomas/skills",
+      "sourcePath": "subagent-orchestration/SKILL.md",
+      "sourceVersion": "1.0.0",
+      "sourceRevision": "3ae1b6939d1c2670644807203b76bb2f28e96ced",
+      "public": true,
+      "ownedBy": "devin-thomas",
+      "relatedSkills": [
+        "agent-cli"
+      ],
+      "prerequisites": [],
+      "recommendationOnly": false,
+      "sourceRef": "main"
     }
   ],
   "_sourceManifestRevision": "712274cdca33001716551ca35ca30877319ca1b2"
