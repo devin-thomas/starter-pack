@@ -42,13 +42,13 @@ Avoid blanket claims that ChatGPT's GitHub access is read-only or that native mo
 
 Combining that support with Vercel's file deployment tool gives a documented basis for direct deployment from Claude mobile without a local computer or a GitHub repository. This combined workflow has not been exercised in this pack's native-phone test. Confirm that the authenticated conversation actually exposes the deployment tool before proceeding. [Claude Code cloud](https://code.claude.com/docs/en/web-quickstart) remains an alternative for a GitHub-based coding workflow; it is not a prerequisite for the direct connector route.
 
-## Cursor: cloud agent with deployment tools
+## Grok Build (formerly Cursor): cloud agent with deployment tools
 
-Use a Cloud machine in [Cursor's mobile workflow](https://cursor.com/docs/cloud-agent/mobile), rather than a worker on the learner's computer. Configure its repository and cloud environment as required. The supported iOS app and phone browser at [cursor.com/agents](https://cursor.com/agents) can control cloud work.
+Use a Cloud machine in [Grok Build's mobile workflow](https://docs.grok.com/build/agents-window/cloud-agent/mobile), rather than a worker on the learner's computer. Configure its repository and cloud environment as required. The Grok Build iOS app and the phone browser at [cursor.com/agents](https://cursor.com/agents), which Grok Build still uses for its web app, can control cloud work.
 
-[Cloud agent capabilities](https://cursor.com/docs/cloud-agent/capabilities#mcp-tools) document personal MCP servers in the web agent's MCP dropdown, shared team servers in the dashboard, and per-user OAuth. Enable and authenticate the Vercel HTTP server for that cloud agent; an integration configured only in the desktop IDE is not proof it is enabled in the cloud.
+[Cloud agent capabilities](https://docs.grok.com/build/agents-window/cloud-agent/capabilities) document personal MCP servers in the web agent's MCP dropdown, shared team servers in the dashboard, and per-user OAuth. Enable and authenticate the Vercel HTTP server for that cloud agent; an integration configured only in the desktop IDE is not proof it is enabled in the cloud.
 
-Vercel's direct tool can provide deployment without first configuring Git-triggered hosting. This is an inference from documented cloud MCP and Vercel capabilities, not an end-to-end phone deployment test performed for this pack. It removes a hosting dependency; it does not remove Cursor's cloud environment setup requirements or imply the agent executes on the phone.
+Vercel's direct tool can provide deployment without first configuring Git-triggered hosting. This is an inference from documented cloud MCP and Vercel capabilities, not an end-to-end phone deployment test performed for this pack. It removes a hosting dependency; it does not remove Grok Build's cloud environment setup requirements or imply the agent executes on the phone.
 
 For a Git-based hosting route, [Vercel's GitHub integration](https://vercel.com/docs/git/vercel-for-github) can generate branch previews and deploy the production branch. Repository access in the coding app does not configure that hosting integration. Confirm the host, project and production branch instead of assuming that any push publishes the app.
 

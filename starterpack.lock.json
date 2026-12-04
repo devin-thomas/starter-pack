@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "plugin": "starterpack",
-  "version": "1.5.0",
+  "version": "1.5.1",
   "skills": [
     {
       "id": "starter-pack",
@@ -10,11 +10,11 @@
       "files": [
         {
           "path": "SKILL.md",
-          "gitBlobSha": "caaeba3acbde726074b481564709f26f3553dd50"
+          "gitBlobSha": "7f1d69a8bede875f192c18caaa64e24b38de8f00"
         },
         {
           "path": "dvn.json",
-          "gitBlobSha": "5a63702a5038890a4bc8f6d2babc7754d00f9807"
+          "gitBlobSha": "51fe7181d9e1a349cc02b113d4e9751ffd57603e"
         }
       ]
     },
@@ -25,18 +25,18 @@
       "files": [
         {
           "path": "SKILL.md",
-          "gitBlobSha": "b2038d95f0b79e8c8122e584dfa71e41c6b7d635"
+          "gitBlobSha": "a63880bd3be0d88732050229dece9dc2c480df39"
         },
         {
           "path": "dvn.json",
-          "gitBlobSha": "386b4dc7a13d55b703e8b53a1d6b540f4c158cc9"
+          "gitBlobSha": "9ebe93b30a93ec4ed0d385add199c5693e076730"
         }
       ]
     },
     {
       "id": "grill-to-build",
       "source": "devin-thomas/skills",
-      "revision": "da4d162f83d2f0dd9ca4fe9871232ed485704c14",
+      "revision": "8217228e00846fd724b6b9352ff85b47da51eebf",
       "files": [
         {
           "path": "README.md",
@@ -87,7 +87,7 @@
     {
       "id": "task-execution-prompt",
       "source": "devin-thomas/skills",
-      "revision": "da4d162f83d2f0dd9ca4fe9871232ed485704c14",
+      "revision": "8217228e00846fd724b6b9352ff85b47da51eebf",
       "files": [
         {
           "path": "SKILL.md",
@@ -118,7 +118,7 @@
     {
       "id": "long-horizon-dashboard",
       "source": "devin-thomas/skills",
-      "revision": "da4d162f83d2f0dd9ca4fe9871232ed485704c14",
+      "revision": "8217228e00846fd724b6b9352ff85b47da51eebf",
       "files": [
         {
           "path": "SKILL.md",
@@ -153,7 +153,7 @@
     {
       "id": "quick-build",
       "source": "devin-thomas/skills",
-      "revision": "da4d162f83d2f0dd9ca4fe9871232ed485704c14",
+      "revision": "8217228e00846fd724b6b9352ff85b47da51eebf",
       "files": [
         {
           "path": "README.md",
@@ -200,7 +200,7 @@
     {
       "id": "execute-task",
       "source": "devin-thomas/skills",
-      "revision": "da4d162f83d2f0dd9ca4fe9871232ed485704c14",
+      "revision": "8217228e00846fd724b6b9352ff85b47da51eebf",
       "files": [
         {
           "path": "SKILL.md",
@@ -231,7 +231,7 @@
     {
       "id": "execute-task-cycles",
       "source": "devin-thomas/skills",
-      "revision": "da4d162f83d2f0dd9ca4fe9871232ed485704c14",
+      "revision": "8217228e00846fd724b6b9352ff85b47da51eebf",
       "files": [
         {
           "path": "SKILL.md",
@@ -250,15 +250,15 @@
     {
       "id": "surface-sweep",
       "source": "devin-thomas/skills",
-      "revision": "da4d162f83d2f0dd9ca4fe9871232ed485704c14",
+      "revision": "8217228e00846fd724b6b9352ff85b47da51eebf",
       "files": [
         {
           "path": "README.md",
-          "gitBlobSha": "06321b2c7a76921e2722c6785238cd8be25d3233"
+          "gitBlobSha": "855381a5d63e57928bd8ee7b38dbef65531a74d9"
         },
         {
           "path": "SKILL.md",
-          "gitBlobSha": "586905bd0ce2974414db8b154a9b392913f10993"
+          "gitBlobSha": "70c456aa0a587d713a473ae768944fe86fe185fc"
         },
         {
           "path": "agents/openai.yaml",
@@ -266,7 +266,11 @@
         },
         {
           "path": "dvn.json",
-          "gitBlobSha": "5f9a439f7827379800c416cc563e813dc073d89b"
+          "gitBlobSha": "14acbdff0df37cd38513bfc85f274ec6d5bcd583"
+        },
+        {
+          "path": "references/blocked-resources.md",
+          "gitBlobSha": "121845a7d88d8567f5b62438f44543b3786cffd7"
         },
         {
           "path": "references/browser-checks.md",
@@ -274,7 +278,11 @@
         },
         {
           "path": "references/coverage-and-evidence.md",
-          "gitBlobSha": "79a4224456f79db9d487fe030f7e7ccbb072c7fb"
+          "gitBlobSha": "c2250762fe2348a7e6fbddcc8926d746a059577b"
+        },
+        {
+          "path": "scripts/blocked-resources.mjs",
+          "gitBlobSha": "bdf30ee0fecc521534ea66f15a9791737cbc6f4f"
         },
         {
           "path": "scripts/browser-probes.mjs",
@@ -285,7 +293,7 @@
     {
       "id": "surface-sweep-showcase",
       "source": "devin-thomas/skills",
-      "revision": "da4d162f83d2f0dd9ca4fe9871232ed485704c14",
+      "revision": "8217228e00846fd724b6b9352ff85b47da51eebf",
       "files": [
         {
           "path": "README.md",
@@ -312,7 +320,7 @@
     {
       "id": "no-useless-copy",
       "source": "devin-thomas/skills",
-      "revision": "da4d162f83d2f0dd9ca4fe9871232ed485704c14",
+      "revision": "8217228e00846fd724b6b9352ff85b47da51eebf",
       "files": [
         {
           "path": "README.md",
@@ -335,7 +343,7 @@
     {
       "id": "style",
       "source": "devin-thomas/skills",
-      "revision": "da4d162f83d2f0dd9ca4fe9871232ed485704c14",
+      "revision": "8217228e00846fd724b6b9352ff85b47da51eebf",
       "files": [
         {
           "path": "SKILL.md",
@@ -354,7 +362,7 @@
     {
       "id": "pwa-development",
       "source": "devin-thomas/skills",
-      "revision": "da4d162f83d2f0dd9ca4fe9871232ed485704c14",
+      "revision": "8217228e00846fd724b6b9352ff85b47da51eebf",
       "files": [
         {
           "path": "README.md",
@@ -460,7 +468,7 @@
     {
       "id": "perfect-playlist",
       "source": "devin-thomas/skills",
-      "revision": "da4d162f83d2f0dd9ca4fe9871232ed485704c14",
+      "revision": "8217228e00846fd724b6b9352ff85b47da51eebf",
       "files": [
         {
           "path": "SKILL.md",
@@ -479,7 +487,7 @@
     {
       "id": "branded-sign-in",
       "source": "devin-thomas/skills",
-      "revision": "da4d162f83d2f0dd9ca4fe9871232ed485704c14",
+      "revision": "8217228e00846fd724b6b9352ff85b47da51eebf",
       "files": [
         {
           "path": "LICENSE",
@@ -506,11 +514,11 @@
     {
       "id": "agent-cli",
       "source": "devin-thomas/skills",
-      "revision": "da4d162f83d2f0dd9ca4fe9871232ed485704c14",
+      "revision": "8217228e00846fd724b6b9352ff85b47da51eebf",
       "files": [
         {
           "path": "SKILL.md",
-          "gitBlobSha": "eb4dd9233b5a95c14fbd66c0db6de374053fe5c6"
+          "gitBlobSha": "8dcb7f1e0426151a9f97625aa6e965fcf18f8022"
         },
         {
           "path": "agents/openai.yaml",
@@ -518,7 +526,7 @@
         },
         {
           "path": "dvn.json",
-          "gitBlobSha": "56ad2a653cefa3f02a1937540bc5dc1272e71a4d"
+          "gitBlobSha": "4a784a38de50cc37e05d1dfe0a6edaa47b857b05"
         },
         {
           "path": "references/antigravity.md",
@@ -537,8 +545,8 @@
           "gitBlobSha": "5aa78ad8e81d13e241eafe4f13dcaca148b4449a"
         },
         {
-          "path": "references/cursor.md",
-          "gitBlobSha": "53d15d717832ab5a1b51affc3f0499c7821ed4ea"
+          "path": "references/grok-build.md",
+          "gitBlobSha": "a3ab23f26059fd0781075650b0ad76d3890af81e"
         },
         {
           "path": "references/process-control.md",
@@ -557,7 +565,7 @@
     {
       "id": "immutable-reports",
       "source": "devin-thomas/skills",
-      "revision": "da4d162f83d2f0dd9ca4fe9871232ed485704c14",
+      "revision": "8217228e00846fd724b6b9352ff85b47da51eebf",
       "files": [
         {
           "path": "SKILL.md",
@@ -592,7 +600,7 @@
     {
       "id": "agent-prompt",
       "source": "devin-thomas/skills",
-      "revision": "da4d162f83d2f0dd9ca4fe9871232ed485704c14",
+      "revision": "8217228e00846fd724b6b9352ff85b47da51eebf",
       "files": [
         {
           "path": "LICENSE",
@@ -600,7 +608,7 @@
         },
         {
           "path": "SKILL.md",
-          "gitBlobSha": "e78f18c3a6fa37b672de864665b97278ca1e76fb"
+          "gitBlobSha": "effc1cfa2cf123d599f47afe67263b4d273da3b1"
         },
         {
           "path": "agents/openai.yaml",
@@ -612,11 +620,11 @@
         },
         {
           "path": "dvn.json",
-          "gitBlobSha": "f586733651a32b6fbc2fb3dc9cd304d3cdf7a966"
+          "gitBlobSha": "2884a765ff956db6da39c461d4eb55d0133cc2ec"
         },
         {
           "path": "references/contract.md",
-          "gitBlobSha": "dbc08105685ad03b23057bcd9247b275ab95dbce"
+          "gitBlobSha": "868dee5d93d606b095962a8cf03e20d4cf836904"
         },
         {
           "path": "references/default-appearance.md",
@@ -624,18 +632,18 @@
         },
         {
           "path": "references/formats.md",
-          "gitBlobSha": "a515f712dc1ad89d8da8acfa5e8a39b2b211601c"
+          "gitBlobSha": "36046e41e48faf19e5997f0639d208f353a06d37"
         },
         {
           "path": "references/observed-patterns.md",
-          "gitBlobSha": "4bdbf193163d09bd05d1d57fe9f480d5273adbd7"
+          "gitBlobSha": "a9f35b54f4b2b838176b7ad15fa3a9bd5d529abc"
         }
       ]
     },
     {
       "id": "kits",
       "source": "devin-thomas/skills",
-      "revision": "da4d162f83d2f0dd9ca4fe9871232ed485704c14",
+      "revision": "8217228e00846fd724b6b9352ff85b47da51eebf",
       "files": [
         {
           "path": "SKILL.md",
@@ -654,7 +662,7 @@
     {
       "id": "review-page",
       "source": "devin-thomas/skills",
-      "revision": "da4d162f83d2f0dd9ca4fe9871232ed485704c14",
+      "revision": "8217228e00846fd724b6b9352ff85b47da51eebf",
       "files": [
         {
           "path": "LICENSE",
@@ -677,7 +685,7 @@
     {
       "id": "desktop-app",
       "source": "devin-thomas/skills",
-      "revision": "da4d162f83d2f0dd9ca4fe9871232ed485704c14",
+      "revision": "8217228e00846fd724b6b9352ff85b47da51eebf",
       "files": [
         {
           "path": "LICENSE",
@@ -1740,7 +1748,7 @@
     {
       "id": "watch-this-video",
       "source": "devin-thomas/skills",
-      "revision": "da4d162f83d2f0dd9ca4fe9871232ed485704c14",
+      "revision": "8217228e00846fd724b6b9352ff85b47da51eebf",
       "files": [
         {
           "path": "LICENSE",
@@ -1775,7 +1783,7 @@
     {
       "id": "watch-this",
       "source": "devin-thomas/skills",
-      "revision": "da4d162f83d2f0dd9ca4fe9871232ed485704c14",
+      "revision": "8217228e00846fd724b6b9352ff85b47da51eebf",
       "files": [
         {
           "path": "LICENSE",
@@ -1802,7 +1810,7 @@
     {
       "id": "better-ui",
       "source": "devin-thomas/skills",
-      "revision": "da4d162f83d2f0dd9ca4fe9871232ed485704c14",
+      "revision": "8217228e00846fd724b6b9352ff85b47da51eebf",
       "files": [
         {
           "path": "LICENSE",
@@ -1941,7 +1949,7 @@
     {
       "id": "claude-artifact-workflows",
       "source": "devin-thomas/skills",
-      "revision": "da4d162f83d2f0dd9ca4fe9871232ed485704c14",
+      "revision": "8217228e00846fd724b6b9352ff85b47da51eebf",
       "files": [
         {
           "path": "LICENSE",
@@ -2012,7 +2020,7 @@
     {
       "id": "subagent-orchestration",
       "source": "devin-thomas/skills",
-      "revision": "da4d162f83d2f0dd9ca4fe9871232ed485704c14",
+      "revision": "8217228e00846fd724b6b9352ff85b47da51eebf",
       "files": [
         {
           "path": "LICENSE.txt",
@@ -2028,23 +2036,23 @@
         },
         {
           "path": "config.json",
-          "gitBlobSha": "3e103fbd1c6f39531df58611b5015f824a31399d"
+          "gitBlobSha": "4ee6390d2446ae8ca0463023b997692f2be6ed60"
         },
         {
           "path": "config.schema.json",
-          "gitBlobSha": "b18b181e92c68c665f21364b4c1ce492b793b800"
+          "gitBlobSha": "dafcd5740917f94078f8c1136c9c44f95335f7a8"
         },
         {
           "path": "dvn.json",
-          "gitBlobSha": "c6747f69c064a5e57be37ed5ddd160453359faac"
+          "gitBlobSha": "6e330c84c8bfca04ca46e0056e2a8aac5cd3d72b"
         },
         {
           "path": "references/configuration.md",
-          "gitBlobSha": "1d10cba496673fe85225ca71334f751b32e4944c"
+          "gitBlobSha": "a9e756c11a0b1614c0a371035ef1920bb545dd38"
         },
         {
           "path": "references/harness-routing.md",
-          "gitBlobSha": "e3549f77cc42dbe7e874c73a382678502016d781"
+          "gitBlobSha": "e20210b8ed8211ca02a7e98575de9977523522d4"
         },
         {
           "path": "references/orchestration-patterns.md",
@@ -2055,7 +2063,7 @@
     {
       "id": "material-design",
       "source": "devin-thomas/skills",
-      "revision": "da4d162f83d2f0dd9ca4fe9871232ed485704c14",
+      "revision": "8217228e00846fd724b6b9352ff85b47da51eebf",
       "files": [
         {
           "path": "LICENSE",
@@ -2098,7 +2106,7 @@
     {
       "id": "prerender-for-agents",
       "source": "devin-thomas/skills",
-      "revision": "da4d162f83d2f0dd9ca4fe9871232ed485704c14",
+      "revision": "8217228e00846fd724b6b9352ff85b47da51eebf",
       "files": [
         {
           "path": "LICENSE",

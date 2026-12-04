@@ -29,7 +29,7 @@ This workshop runs a server on your computer at `http://127.0.0.1:8765/mcp`. Onl
 | --- | --- | --- | --- |
 | **Claude Code** | Yes | `claude mcp add --transport http …` and `claude mcp remove …` ([Claude Code MCP docs](https://code.claude.com/docs/en/mcp)) | Run headless with Claude Code 2.1.286 on November 8, 2026 |
 | **Codex CLI** | Yes. Codex's docs say the IDE extension and the ChatGPT desktop app share these settings | `codex mcp add … --url …` and `codex mcp remove …` ([Codex MCP docs](https://learn.chatgpt.com/docs/extend/mcp?surface=cli)) | Run headless with Codex CLI 0.159.2 on November 8, 2026 |
-| **Cursor** (desktop) | Yes, according to its docs: a `url` entry in `.cursor/mcp.json` | Remove the server in Cursor's settings ([Cursor MCP docs](https://cursor.com/docs/context/mcp)) | Documentation only |
+| **Grok Build** (desktop, formerly Cursor) | Yes, according to its docs: a `url` entry in `.cursor/mcp.json`, a path Grok Build kept | Remove the server in Grok Build's settings ([Grok Build MCP docs](https://docs.grok.com/build/agents-window/mcp)) | Documentation only |
 | **Claude** (web and desktop app) | No. A custom connector takes an HTTPS server address; a server inside a private network needs Claude's MCP tunnels, so `127.0.0.1` does not work | Customize > Connectors ([Claude custom connectors](https://claude.com/docs/connectors/custom/add-unlisted)) | Documentation only |
 | **ChatGPT** | No. Custom MCP servers are added on the web only, need a public address, and depend on your plan and workspace role | Settings > Plugins > Disconnect ([OpenAI: custom MCP servers](https://help.openai.com/en/articles/12584461-connecting-custom-mcp-servers-in-chatgpt), [managing apps](https://help.openai.com/en/articles/20001494-connecting-and-managing-app-accounts-in-chatgpt)) | Documentation only |
 
@@ -176,7 +176,7 @@ You can keep the example's no-dependency style or use an official MCP SDK (for e
 
 Actions that change things, such as reserving a tool or posting a message, need more care: a separate tool for each action, your explicit approval for each one, and a real sign-in on any server other people can reach. Leave them for after this level.
 
-To use your server from Claude or ChatGPT on the web, it needs a public HTTPS address. Anyone who has the address of a server without sign-in can call it, so serve only public data that way. Level 3 does not require it: a local connection in Claude Code, Codex or Cursor is enough.
+To use your server from Claude or ChatGPT on the web, it needs a public HTTPS address. Anyone who has the address of a server without sign-in can call it, so serve only public data that way. Level 3 does not require it: a local connection in Claude Code, Codex or Grok Build is enough.
 
 ## Record your result
 
@@ -202,7 +202,7 @@ No passwords, keys, tokens, logs or private data go in that file.
 - **Protocol version.** The example speaks MCP revision `2025-11-25`, the version every client listed above uses, and also accepts `2025-06-18` and `2025-03-26`. The newest specification, [`2026-07-28`](https://modelcontextprotocol.io/specification/2026-07-28/basic/transports/streamable-http), removes the opening handshake that the example uses. Clients that support both revisions fall back to the handshake automatically. A client that supports only `2026-07-28` cannot use this example.
 - **Transport.** Streamable HTTP, answering each request with one JSON response. The server keeps no sessions, opens no event stream (it answers `GET` with 405), accepts requests up to 32 KB, and allows 120 requests a minute.
 - **Node.js** 20 or later. Checked with Node.js 26.
-- **Checked on November 8, 2026** with Claude Code 2.1.286, Codex CLI 0.159.2, the MCP Inspector 2.14.0 and the official TypeScript SDK client 1.32.2. Cursor, VS Code and the chat apps are described from their documentation, not tested here. Clients change often; check the linked docs if a command differs.
+- **Checked on November 8, 2026** with Claude Code 2.1.286, Codex CLI 0.159.2, the MCP Inspector 2.14.0 and the official TypeScript SDK client 1.32.2. Grok Build, VS Code and the chat apps are described from their documentation, not tested here. Clients change often; check the linked docs if a command differs.
 
 ## Spotlight: dvn, a personal plugin you can connect today
 

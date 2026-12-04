@@ -5,7 +5,7 @@ The `starterpack` Claude Code plugin bundles existing public skills. It does not
 | Source | Material | Revision |
 | --- | --- | --- |
 | `devin-thomas/starter-pack` | The Starter Pack companion and Computer Setup | This repository; versions are listed in `public/skills/versions.json` |
-| `devin-thomas/skills` | Twenty-six public skills with their references, assets, templates and scripts, including Grill to Build, Quick Build and Kits | `da4d162f83d2f0dd9ca4fe9871232ed485704c14` (release `v1.4.0`) |
+| `devin-thomas/skills` | Twenty-six public skills with their references, assets, templates and scripts, including Grill to Build, Quick Build and Kits | `8217228e00846fd724b6b9352ff85b47da51eebf` (Grok Build rename) |
 | `devin-thomas/vid-chopper` | The `vidchopper-cli` skill and its supporting files | `428963b6db87e47f98209c92bc59aca41b5f997a` |
 
 The plugin contains the 29 skills of the public catalog. Its Grill to Build and Quick Build are byte-identical to the copies the site serves at `/skills/grill-to-build/current/` and `/skills/quick-build/current/`. The Phase 2 course rules for planning are in the [Phase 2 planning reference](https://starter.uppercut-labs.com/phases/2/planning), not in a skill. No bundled skill is modified; the `/starterpack:start` command is the only file written for the plugin.

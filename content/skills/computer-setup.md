@@ -34,7 +34,7 @@ Computer Setup follows an inspect-approve-install-verify cycle:
 ## Inputs
 
 - **Your saved progress** — the progress file from Phase 1
-- **Your selected computer harness** — Codex, Claude Code, Antigravity, or Cursor
+- **Your selected computer harness** — Codex, Claude Code, Antigravity, or Grok Build (formerly Cursor)
 - **Approvals** — confirmation before each install batch
 
 ## Outputs
@@ -57,7 +57,7 @@ Computer Setup is loaded automatically by the Starter Pack companion when you re
 Read the Computer Setup skill and help me prepare my computer for Phase 2.
 ```
 
-The skill supports Windows, macOS, and Linux. Your selected harness determines which IDE is required: Codex and Claude Code use VS Code, Antigravity uses its own IDE, and Cursor's desktop editor is sufficient.
+The skill supports Windows, macOS, and Linux. Your selected harness determines which IDE is required: Codex and Claude Code use VS Code, Antigravity uses its own IDE, and the Grok Build desktop app is sufficient.
 
 ## Codex readiness
 

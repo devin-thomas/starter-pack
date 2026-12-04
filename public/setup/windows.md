@@ -14,7 +14,7 @@ Explain the required batch once and get approval, honoring existing authorizatio
 
 ## Keep the editor and agent separate
 
-Follow [IDE setup](https://starter.uppercut-labs.com/setup/ide.md): VS Code for Codex or Claude Code, Antigravity IDE for the Antigravity route, and Cursor's desktop editor for Cursor. Antigravity's agent application and IDE need separate verification. Keep the agent platform primary; the editor lets the learner inspect or change files and Markdown plans.
+Follow [IDE setup](https://starter.uppercut-labs.com/setup/ide.md): VS Code for Codex or Claude Code, Antigravity IDE for the Antigravity route, and the Grok Build desktop app for Grok Build (formerly Cursor). Antigravity's agent application and IDE need separate verification. Keep the agent platform primary; the editor lets the learner inspect or change files and Markdown plans.
 
 The agent applies the approved install/configuration without resetting workspaces, extensions or preferences. Verify editor launch, intended folder, Markdown display and applicable tools in its integrated terminal; no editing tutorial or forced extension-only agent workflow.
 

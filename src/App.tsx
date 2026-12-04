@@ -579,10 +579,10 @@ function RecommendationCard({ item }: RecommendationCardProps): ReactElement {
           <p key={index}>
             {item.id === "primary-ai-phone-app"
               ? paragraph
-                  .split(/(ChatGPT|Claude|Cursor)/g)
+                  .split(/(ChatGPT|Claude|Grok Build)/g)
                   .map(
                     (part: string, partIndex: number): ReactElement | string =>
-                      /^(ChatGPT|Claude|Cursor)$/.test(part) ? (
+                      /^(ChatGPT|Claude|Grok Build)$/.test(part) ? (
                         <strong key={partIndex}>{part}</strong>
                       ) : (
                         part
@@ -1685,9 +1685,9 @@ export function App({ path, data }: AppProps): ReactElement {
                         </ExternalLink>
                       </li>
                       <li>
-                        <strong>Cursor:</strong>{" "}
-                        <ExternalLink href="https://cursor.com/download">
-                          Cursor
+                        <strong>Grok Build:</strong>{" "}
+                        <ExternalLink href="https://grok.com/product/download">
+                          Grok Build desktop app
                         </ExternalLink>
                       </li>
                       <li>

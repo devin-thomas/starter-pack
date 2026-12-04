@@ -1,8 +1,8 @@
 ---
 name: computer-setup
 description: Prepare or resume the Starter Pack computer baseline with approved capability installs, cross-context command checks, private saving, file transfer, and actual phone-to-harness control.
-version: 1.1.0
-updated: 2026-11-12
+version: 1.1.1
+updated: 2026-12-04
 ---
 
 # Computer Setup
@@ -33,7 +33,7 @@ A phone's localhost is not this server. Optional [Tailscale Serve access](https:
 2. Reuse healthy compatible installations. For missing tools compare the verified package-manager route with a supported vendor binary/installer, including provenance, signatures/checksums when published, updates, dependencies and repair. Resolve current supported versions at execution time. Avoid source compilation when a supported binary fits. Homebrew/WinGet are good options, not ceremony when direct tooling already supplies the baseline.
 3. Explain the necessary batch and obtain approval, honoring existing authorization. Optional packs are separate. Execute dependencies in order using recoverable managed jobs; do not run conflicting installers together, stop OS installation daemons, bypass security, or reinstall everything to fix one command.
 4. Prioritize Git and GitHub CLI when their prerequisites work. Follow [authentication and Git privacy](https://starter.uppercut-labs.com/setup/authentication.md). As soon as appropriately scoped GitHub write access exists, create or confirm the private progress repository and save an intended nonsecret commit. Verify remote files, revision and private visibility. An existing approved connector may save earlier, but does not waive baseline Git/gh. A failed save retains local/portable work and blocks claiming the private-save outcome, not independent setup.
-5. Verify the selected harness in its intended workspace and the [required IDE](https://starter.uppercut-labs.com/setup/ide.md): Codex/Claude Code use VS Code; Antigravity agent application and Antigravity IDE are checked separately; Cursor's desktop editor is sufficient. Preserve existing editors, settings, extensions and workspaces.
+5. Verify the selected harness in its intended workspace and the [required IDE](https://starter.uppercut-labs.com/setup/ide.md): Codex/Claude Code use VS Code; Antigravity agent application and Antigravity IDE are checked separately; the Grok Build desktop app is sufficient. Preserve existing editors, settings, extensions and workspaces.
 6. Verify every applicable baseline CLI in the current shell, a newly launched terminal, the IDE terminal and a real harness subprocess/task. Include later selected CLIs. Use [command-context evidence](https://starter.uppercut-labs.com/setup/tool-troubleshooting.md#command-resolution-in-each-context), not installer exit status. Python is required up front; use uv to discover a healthy interpreter or provision a supported one. Project-local dependencies resolve through their project runner, never global `node_modules/.bin` PATH entries.
 7. Complete [networking and actual harness control](https://starter.uppercut-labs.com/setup/remote-access.md) plus [both file-transfer directions](https://starter.uppercut-labs.com/setup/file-transfer.md). Record computer connection, phone connection, intended device/network identity, phone-to-computer receipt, computer-to-phone receipt/opening, and actual phone-to-harness action independently. A native remote message cannot complete Taildrop; Tailscale alone cannot complete harness control. Preserve already successful checks and honest learner-reported evidence.
 8. After each outcome update `setup/computer.json` and only the supported canonical progress outcomes. Save nonsecret install source/scope/architecture/version/path, context results, evidence source/time and the exact next action. Pause for sign-in, administrative prompts and necessary restarts; save before relaunch and inspect again on resume. Do not persist secrets.
