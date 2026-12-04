@@ -1,0 +1,64 @@
+// Preview Worker for the Starter Pack v2 guided flow (branch starter-pack-v2).
+// It serves only its workers.dev address: no routes, no custom domains, and its
+// own rate-limit namespaces, so nothing here touches the live site.
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "starter-pack-v2-preview",
+  "main": "src/worker.ts",
+  "workers_dev": true,
+  "preview_urls": false,
+  "compatibility_date": "2026-09-08",
+  "assets": {
+    "binding": "ASSETS",
+    "run_worker_first": true,
+    "directory": "./dist",
+    "html_handling": "none",
+    "not_found_handling": "404-page"
+  },
+  "durable_objects": {
+    "bindings": [
+      {
+        "name": "FEEDBACK_DEDUP",
+        "class_name": "FeedbackReceipt"
+      }
+    ]
+  },
+  "migrations": [
+    {
+      "tag": "v1",
+      "new_sqlite_classes": [
+        "FeedbackReceipt"
+      ]
+    }
+  ],
+  "ratelimits": [
+    {
+      "name": "FEEDBACK_RATE_LIMITER",
+      "namespace_id": "2001",
+      "simple": {
+        "limit": 5,
+        "period": 60
+      }
+    },
+    {
+      "name": "FEEDBACK_TOTAL_LIMITER",
+      "namespace_id": "2002",
+      "simple": {
+        "limit": 30,
+        "period": 60
+      }
+    },
+    {
+      "name": "MCP_RATE_LIMITER",
+      "namespace_id": "2003",
+      "simple": {
+        "limit": 240,
+        "period": 60
+      }
+    }
+  ],
+  "vars": {
+    "LEGACY_HUMAN_REDIRECTS": "disabled",
+    "PREVIEW_NOINDEX": "enabled"
+  }
+}
