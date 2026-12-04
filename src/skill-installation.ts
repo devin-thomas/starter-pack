@@ -13,10 +13,9 @@ export const skillsInstallDescription: string = `${skillsPackage} is the premier
 export const skillHosts = [
   "codex",
   "claude",
-  "cursor",
+  "grok-build",
   "antigravity",
   "grokbot",
-  "grokcli",
 ] as const;
 export type SkillHost = (typeof skillHosts)[number];
 
@@ -29,9 +28,9 @@ export function skillInstallation(
       package: skillsPackage,
       description:
         "Install Agent Prompt with the Uppercut Labs skills installer.",
-      command: `npx ${skillsPackage}@1.0.2 add agent-prompt --host ${host} --project .`,
+      command: `npx ${skillsPackage}@1.5.0 add agent-prompt --host ${host} --project .`,
       prompt:
-        "Install agent-prompt for this project's agent host using @uppercut-labs/skills@1.0.2, then help me add a branded handoff that follows the project's visual style.",
+        "Install agent-prompt for this project's agent host using @uppercut-labs/skills@1.5.0, then help me add a branded handoff that follows the project's visual style.",
     };
   }
   if (entry?.package) {

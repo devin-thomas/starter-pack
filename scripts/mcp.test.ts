@@ -154,7 +154,7 @@ test("list_skills lists every public catalog skill with its page and install com
   }
   assert.equal(data.skills.find((skill: any) => skill.id === "review-page").install, "npx @uppercut-labs/skills add review-page --host <host> --project .");
   assert.equal(data.skills.find((skill: any) => skill.id === "cappy").install, "npm install --save-dev @uppercut-labs/cappy");
-  assert.deepEqual(data.install_hosts, ["codex", "claude", "cursor", "antigravity", "grokbot", "grokcli"]);
+  assert.deepEqual(data.install_hosts, ["codex", "claude", "grok-build", "antigravity", "grokbot"]);
   const hosted = data.skills.filter((skill: any) => skill.version !== undefined);
   assert.deepEqual(
     hosted.map((skill: any) => [skill.id, skill.version, skill.link]).sort(),
