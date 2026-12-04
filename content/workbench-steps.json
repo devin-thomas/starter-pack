@@ -378,7 +378,7 @@
       ],
       "guide": "/setup/ide.md",
       "internal": true,
-      "completion_meaning": "The appropriate IDE opens the workspace for human file and Markdown inspection: VS Code for Codex or Claude Code, Antigravity IDE separately from its agent app, or the existing Cursor editor for Cursor."
+      "completion_meaning": "The appropriate IDE opens the workspace for human file and Markdown inspection: VS Code for Codex or Claude Code, Antigravity IDE separately from its agent app, or the existing Grok Build desktop app for Grok Build."
     },
     "system-cli-baseline": {
       "title": "System command baseline",

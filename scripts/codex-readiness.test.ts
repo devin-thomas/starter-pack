@@ -92,7 +92,7 @@ test("readiness guide, skills, version catalog, and setup manifest agree", async
   const setup = JSON.parse(await readFile("public/setup/computer-setup.manifest.json", "utf8"));
   const skills = JSON.parse(await readFile("content/skills/manifest.json", "utf8"));
   assert.equal(setup.focused_guides.codex_readiness, "https://starter.uppercut-labs.com/setup/codex-readiness.md");
-  assert.equal(setup.skill_version, "1.1.0");
+  assert.equal(setup.skill_version, "1.1.1");
   for (const skill of versions.skills) {
     const current = await readFile(`public${skill.current}`, "utf8");
     const numbered = await readFile(`public${skill.versioned}`, "utf8");

@@ -41,14 +41,14 @@
   },
   {
     "id": "cursor",
-    "name": "Cursor",
+    "name": "Grok Build (formerly Cursor)",
     "category": "harness",
     "requirement": "recommended",
     "status": "recommended",
     "recommended_by": "Devin Thomas",
-    "checked_at": "2026-09-08",
-    "reason": "I would point you toward Cursor if you are serious about getting into development as a whole, or interested in agents that work on longer tasks. It puts the editor and project workflow at the center. Check which cloud and long-running capabilities your plan includes.",
-    "url": "https://cursor.com/docs/cloud-agent",
+    "checked_at": "2026-12-04",
+    "reason": "I would point you toward Grok Build, formerly Cursor, if you are serious about getting into development as a whole, or interested in agents that work on longer tasks. It puts the editor and project workflow at the center. Check which cloud and long-running capabilities your plan includes.",
+    "url": "https://docs.grok.com/build/agents-window/cloud-agent",
     "phase": "phase-1",
     "kind": "recommendation",
     "ide": {
@@ -83,7 +83,7 @@
     "status": "recommended",
     "recommended_by": "Devin Thomas",
     "checked_at": "2026-11-08",
-    "reason": "Required: a signed-in companion on your phone, separate from your development harness.\n\nSupported: ChatGPT, Claude, Cursor, and Gemini in Task mode where available. If Gemini opens in regular Chat, switch to Task and paste the same Starter Pack prompt. If Task is unavailable, use another supported companion; no new subscription is required to graduate.\n\nFree Claude Sonnet remains a possible alternative when available; limits and plans can change.",
+    "reason": "Required: a signed-in companion on your phone, separate from your development harness.\n\nSupported: ChatGPT, Claude, Grok Build, and Gemini in Task mode where available. If Gemini opens in regular Chat, switch to Task and paste the same Starter Pack prompt. If Task is unavailable, use another supported companion; no new subscription is required to graduate.\n\nFree Claude Sonnet remains a possible alternative when available; limits and plans can change.",
     "url": "https://starter.uppercut-labs.com/phases/1#prepare-your-apps-and-accounts",
     "phase": "phase-1",
     "kind": "recommendation"

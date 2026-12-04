@@ -62,7 +62,7 @@ const brands = {
   chatgpt: { name: "ChatGPT", color: false },
   claude: { name: "Claude", color: true },
   antigravity: { name: "Antigravity", color: true },
-  cursor: { name: "Cursor", color: false },
+  cursor: { name: "Grok Build", color: false },
   github: { name: "GitHub", color: false },
   cloudflare: { name: "Cloudflare", color: true },
   neon: { name: "Neon", color: false },
@@ -83,7 +83,7 @@ export const commonAgents = [
   { name: "chatgpt", label: "ChatGPT" },
   { name: "claude", label: "Claude" },
   { name: "antigravity", label: "Antigravity" },
-  { name: "cursor", label: "Cursor" },
+  { name: "cursor", label: "Grok Build" },
 ] as const satisfies readonly CommonAgent[];
 
 export function isBrandName(name: string): name is BrandName {

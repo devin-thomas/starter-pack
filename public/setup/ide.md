@@ -7,10 +7,10 @@ This is part of the required Computer Setup batch. Select from the learner's dev
 | Development harness | IDE | Official installation source |
 | --- | --- | --- |
 | Antigravity | Antigravity IDE | https://antigravity.google/download |
-| Cursor | Cursor | https://cursor.com/download |
+| Grok Build (formerly Cursor) | Grok Build desktop app | https://grok.com/product/download |
 | All others, including ChatGPT/Codex and Claude Code | Visual Studio Code | https://code.visualstudio.com/docs/setup/setup-overview |
 
-Use the same mapping in the [setup manifest](https://starter.uppercut-labs.com/setup/computer-setup.manifest.json). Verify Antigravity's agent application and Antigravity IDE separately; one application being present is not proof of the other. Cursor's desktop editor satisfies its editor capability; do not add VS Code for that route. An Antigravity CLI alone does not establish that Antigravity IDE is installed. A Cursor cloud session or CLI alone does not establish that its desktop editor is installed.
+Use the same mapping in the [setup manifest](https://starter.uppercut-labs.com/setup/computer-setup.manifest.json). Verify Antigravity's agent application and Antigravity IDE separately; one application being present is not proof of the other. The Grok Build desktop app satisfies its editor capability; do not add VS Code for that route. An Antigravity CLI alone does not establish that Antigravity IDE is installed. A Grok Build cloud session or `grok` CLI alone does not establish that its desktop app is installed.
 
 1. Inspect the selected IDE, version, launch path, existing settings and intended local workspace. Reuse a healthy installation. Preserve other editors and existing customization; do not uninstall them, reset preferences or downgrade a working version.
 2. Include the missing IDE and required configuration in the normal required batch approval, honoring permission already granted. Then the agent performs installation and configuration using the official installer or a verified package-manager entry for the detected OS and architecture. Do not hand the learner a manual installation checklist when the agent can execute it. Sign-ins, administrator prompts and any required restart remain learner interactions.

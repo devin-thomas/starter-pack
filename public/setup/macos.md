@@ -14,7 +14,7 @@ Explain the approved required batch once, optional packs separately, and any sub
 
 ## Keep the agent and human editor
 
-Follow [IDE setup](https://starter.uppercut-labs.com/setup/ide.md): Codex and Claude Code use VS Code; the Antigravity route verifies its agent application and Antigravity IDE separately; Cursor's desktop editor satisfies the editor role without a second IDE. The selected agent platform remains primary. The editor gives the learner access to their files and Markdown plans, not a required coding tutorial.
+Follow [IDE setup](https://starter.uppercut-labs.com/setup/ide.md): Codex and Claude Code use VS Code; the Antigravity route verifies its agent application and Antigravity IDE separately; the Grok Build (formerly Cursor) desktop app satisfies the editor role without a second IDE. The selected agent platform remains primary. The editor gives the learner access to their files and Markdown plans, not a required coding tutorial.
 
 Preserve settings/workspaces/extensions. Verify editor launch, intended workspace, Markdown display, and applicable tools in its integrated terminal. Grant only permissions actually needed by the selected application, explaining prompts such as accessibility/screen recording for an approved remote route.
 

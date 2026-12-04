@@ -1,13 +1,13 @@
 {
   "schemaVersion": 1,
   "skillName": "computer-setup",
-  "skillBlobSha": "b2038d95f0b79e8c8122e584dfa71e41c6b7d635",
+  "skillBlobSha": "a63880bd3be0d88732050229dece9dc2c480df39",
   "auditComplete": true,
   "resources": [
     {
       "key": "requirements",
       "path": "workbench-steps.json",
-      "gitBlobSha": "c3d4f9c8619e7ec8835b5f7baa1ebba34eeccf31",
+      "gitBlobSha": "b40dd39bc97d1b12a77e8c2b7e660043bc50cdde",
       "required": "mandatory",
       "repository": "devin-thomas/starter-pack",
       "root": "content"
@@ -63,7 +63,7 @@
     {
       "key": "setup-manifest",
       "path": "computer-setup.manifest.json",
-      "gitBlobSha": "743f8ffe30a71746d9a64930e01c0d58e8a53ff2",
+      "gitBlobSha": "a745fd3ed9a54304c96d1f96f886f79748d59bb7",
       "required": "mandatory",
       "repository": "devin-thomas/starter-pack",
       "root": "public/setup"
@@ -71,7 +71,7 @@
     {
       "key": "windows",
       "path": "windows.md",
-      "gitBlobSha": "b1c6ae03c076ca783e86387489d48542f64fdb30",
+      "gitBlobSha": "fd8698093b2f1f5f396e8f3a9134dd6c159c306a",
       "required": "stage",
       "repository": "devin-thomas/starter-pack",
       "root": "public/setup"
@@ -79,7 +79,7 @@
     {
       "key": "macos",
       "path": "macos.md",
-      "gitBlobSha": "764a9a153bd83b3296d9e767ab10d7ebdda56247",
+      "gitBlobSha": "1f48c4dc5b81a6f4e1049bfd25b8b7a17399f916",
       "required": "stage",
       "repository": "devin-thomas/starter-pack",
       "root": "public/setup"
@@ -87,7 +87,7 @@
     {
       "key": "linux",
       "path": "linux.md",
-      "gitBlobSha": "dbb9667a3fd773ae133b3e3b56e1a6eaa88ffecd",
+      "gitBlobSha": "99d2f8567e10ca485d4dd81b3835be1ac9f770f0",
       "required": "stage",
       "repository": "devin-thomas/starter-pack",
       "root": "public/setup"
@@ -111,7 +111,7 @@
     {
       "key": "ide",
       "path": "ide.md",
-      "gitBlobSha": "20c91d5eccaee93f74ed2b38da06958c8859a508",
+      "gitBlobSha": "bb14a82b50e77938fac7ae69099f0cf09695b389",
       "required": "stage",
       "repository": "devin-thomas/starter-pack",
       "root": "public/setup"

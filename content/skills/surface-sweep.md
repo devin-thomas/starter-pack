@@ -61,7 +61,7 @@ The skill works with the app's existing visual language — it preserves the des
 
 ## For site owners
 
-You don't need to write code to use it. If you have an AI agent that can open a browser (Claude Code, Codex, Cursor or similar), point your agent at this skill and ask it to sweep your site:
+You don't need to write code to use it. If you have an AI agent that can open a browser (Claude Code, Codex, Grok Build or similar), point your agent at this skill and ask it to sweep your site:
 
 ```text
 Read the Surface Sweep skill and sweep https://your-site.example for visual problems, including what visitors with an ad blocker see. Don't change anything; give me the findings with screenshots.
