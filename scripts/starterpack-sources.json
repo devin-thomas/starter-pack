@@ -1,11 +1,11 @@
 {
   "schemaVersion": 1,
   "pluginName": "starterpack",
-  "pluginVersion": "1.5.1",
+  "pluginVersion": "1.6.0",
   "publicSkillsCount": 29,
   "sources": {
     "devin-thomas/skills": {
-      "commit": "8217228e00846fd724b6b9352ff85b47da51eebf",
+      "commit": "b75596cc7f7d04a66bfa11eeae66ed6fddd8f226",
       "root": "."
     },
     "devin-thomas/vid-chopper": {
