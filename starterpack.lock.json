@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "plugin": "starterpack",
-  "version": "1.5.1",
+  "version": "1.6.0",
   "skills": [
     {
       "id": "starter-pack",
@@ -36,7 +36,7 @@
     {
       "id": "grill-to-build",
       "source": "devin-thomas/skills",
-      "revision": "8217228e00846fd724b6b9352ff85b47da51eebf",
+      "revision": "b75596cc7f7d04a66bfa11eeae66ed6fddd8f226",
       "files": [
         {
           "path": "README.md",
@@ -87,7 +87,7 @@
     {
       "id": "task-execution-prompt",
       "source": "devin-thomas/skills",
-      "revision": "8217228e00846fd724b6b9352ff85b47da51eebf",
+      "revision": "b75596cc7f7d04a66bfa11eeae66ed6fddd8f226",
       "files": [
         {
           "path": "SKILL.md",
@@ -118,7 +118,7 @@
     {
       "id": "long-horizon-dashboard",
       "source": "devin-thomas/skills",
-      "revision": "8217228e00846fd724b6b9352ff85b47da51eebf",
+      "revision": "b75596cc7f7d04a66bfa11eeae66ed6fddd8f226",
       "files": [
         {
           "path": "SKILL.md",
@@ -153,7 +153,7 @@
     {
       "id": "quick-build",
       "source": "devin-thomas/skills",
-      "revision": "8217228e00846fd724b6b9352ff85b47da51eebf",
+      "revision": "b75596cc7f7d04a66bfa11eeae66ed6fddd8f226",
       "files": [
         {
           "path": "README.md",
@@ -200,7 +200,7 @@
     {
       "id": "execute-task",
       "source": "devin-thomas/skills",
-      "revision": "8217228e00846fd724b6b9352ff85b47da51eebf",
+      "revision": "b75596cc7f7d04a66bfa11eeae66ed6fddd8f226",
       "files": [
         {
           "path": "SKILL.md",
@@ -231,7 +231,7 @@
     {
       "id": "execute-task-cycles",
       "source": "devin-thomas/skills",
-      "revision": "8217228e00846fd724b6b9352ff85b47da51eebf",
+      "revision": "b75596cc7f7d04a66bfa11eeae66ed6fddd8f226",
       "files": [
         {
           "path": "SKILL.md",
@@ -250,7 +250,7 @@
     {
       "id": "surface-sweep",
       "source": "devin-thomas/skills",
-      "revision": "8217228e00846fd724b6b9352ff85b47da51eebf",
+      "revision": "b75596cc7f7d04a66bfa11eeae66ed6fddd8f226",
       "files": [
         {
           "path": "README.md",
@@ -293,7 +293,7 @@
     {
       "id": "surface-sweep-showcase",
       "source": "devin-thomas/skills",
-      "revision": "8217228e00846fd724b6b9352ff85b47da51eebf",
+      "revision": "b75596cc7f7d04a66bfa11eeae66ed6fddd8f226",
       "files": [
         {
           "path": "README.md",
@@ -320,7 +320,7 @@
     {
       "id": "no-useless-copy",
       "source": "devin-thomas/skills",
-      "revision": "8217228e00846fd724b6b9352ff85b47da51eebf",
+      "revision": "b75596cc7f7d04a66bfa11eeae66ed6fddd8f226",
       "files": [
         {
           "path": "README.md",
@@ -343,7 +343,7 @@
     {
       "id": "style",
       "source": "devin-thomas/skills",
-      "revision": "8217228e00846fd724b6b9352ff85b47da51eebf",
+      "revision": "b75596cc7f7d04a66bfa11eeae66ed6fddd8f226",
       "files": [
         {
           "path": "SKILL.md",
@@ -362,7 +362,7 @@
     {
       "id": "pwa-development",
       "source": "devin-thomas/skills",
-      "revision": "8217228e00846fd724b6b9352ff85b47da51eebf",
+      "revision": "b75596cc7f7d04a66bfa11eeae66ed6fddd8f226",
       "files": [
         {
           "path": "README.md",
@@ -468,7 +468,7 @@
     {
       "id": "perfect-playlist",
       "source": "devin-thomas/skills",
-      "revision": "8217228e00846fd724b6b9352ff85b47da51eebf",
+      "revision": "b75596cc7f7d04a66bfa11eeae66ed6fddd8f226",
       "files": [
         {
           "path": "SKILL.md",
@@ -487,7 +487,7 @@
     {
       "id": "branded-sign-in",
       "source": "devin-thomas/skills",
-      "revision": "8217228e00846fd724b6b9352ff85b47da51eebf",
+      "revision": "b75596cc7f7d04a66bfa11eeae66ed6fddd8f226",
       "files": [
         {
           "path": "LICENSE",
@@ -514,7 +514,7 @@
     {
       "id": "agent-cli",
       "source": "devin-thomas/skills",
-      "revision": "8217228e00846fd724b6b9352ff85b47da51eebf",
+      "revision": "b75596cc7f7d04a66bfa11eeae66ed6fddd8f226",
       "files": [
         {
           "path": "SKILL.md",
@@ -565,7 +565,7 @@
     {
       "id": "immutable-reports",
       "source": "devin-thomas/skills",
-      "revision": "8217228e00846fd724b6b9352ff85b47da51eebf",
+      "revision": "b75596cc7f7d04a66bfa11eeae66ed6fddd8f226",
       "files": [
         {
           "path": "SKILL.md",
@@ -600,7 +600,7 @@
     {
       "id": "agent-prompt",
       "source": "devin-thomas/skills",
-      "revision": "8217228e00846fd724b6b9352ff85b47da51eebf",
+      "revision": "b75596cc7f7d04a66bfa11eeae66ed6fddd8f226",
       "files": [
         {
           "path": "LICENSE",
@@ -643,7 +643,7 @@
     {
       "id": "kits",
       "source": "devin-thomas/skills",
-      "revision": "8217228e00846fd724b6b9352ff85b47da51eebf",
+      "revision": "b75596cc7f7d04a66bfa11eeae66ed6fddd8f226",
       "files": [
         {
           "path": "SKILL.md",
@@ -662,7 +662,7 @@
     {
       "id": "review-page",
       "source": "devin-thomas/skills",
-      "revision": "8217228e00846fd724b6b9352ff85b47da51eebf",
+      "revision": "b75596cc7f7d04a66bfa11eeae66ed6fddd8f226",
       "files": [
         {
           "path": "LICENSE",
@@ -685,7 +685,7 @@
     {
       "id": "desktop-app",
       "source": "devin-thomas/skills",
-      "revision": "8217228e00846fd724b6b9352ff85b47da51eebf",
+      "revision": "b75596cc7f7d04a66bfa11eeae66ed6fddd8f226",
       "files": [
         {
           "path": "LICENSE",
@@ -1748,7 +1748,7 @@
     {
       "id": "watch-this-video",
       "source": "devin-thomas/skills",
-      "revision": "8217228e00846fd724b6b9352ff85b47da51eebf",
+      "revision": "b75596cc7f7d04a66bfa11eeae66ed6fddd8f226",
       "files": [
         {
           "path": "LICENSE",
@@ -1783,7 +1783,7 @@
     {
       "id": "watch-this",
       "source": "devin-thomas/skills",
-      "revision": "8217228e00846fd724b6b9352ff85b47da51eebf",
+      "revision": "b75596cc7f7d04a66bfa11eeae66ed6fddd8f226",
       "files": [
         {
           "path": "LICENSE",
@@ -1810,7 +1810,7 @@
     {
       "id": "better-ui",
       "source": "devin-thomas/skills",
-      "revision": "8217228e00846fd724b6b9352ff85b47da51eebf",
+      "revision": "b75596cc7f7d04a66bfa11eeae66ed6fddd8f226",
       "files": [
         {
           "path": "LICENSE",
@@ -1822,15 +1822,15 @@
         },
         {
           "path": "SKILL.md",
-          "gitBlobSha": "4ff6ff20347857873396946a49c2d62e34cdcd23"
+          "gitBlobSha": "f1e73260b3b85c0b261ea5bbfc2ff7091d07d8d1"
         },
         {
           "path": "agents/openai.yaml",
-          "gitBlobSha": "7cab936c7ca4ced61d3850ef481194cbc64555e3"
+          "gitBlobSha": "e3a8214d7d3047fc5540277e909984f62fc2b589"
         },
         {
           "path": "dvn.json",
-          "gitBlobSha": "a399fbdcb847e84a5f3ea7c2719b1fcf34177ed9"
+          "gitBlobSha": "f437726be8fe24d9baba8a484f218add129171c9"
         },
         {
           "path": "references/component-contracts.md",
@@ -1854,11 +1854,11 @@
         },
         {
           "path": "references/library-selection-tooling.md",
-          "gitBlobSha": "1078eb58d090933f3a4597c641dbfe6a90e56df6"
+          "gitBlobSha": "3a5d236272be34413a0ab37001e875e0813b1e86"
         },
         {
           "path": "references/library-selection.md",
-          "gitBlobSha": "fd91643523cbd4db726d6a8e143016b96f9994ad"
+          "gitBlobSha": "8a39b6184246cb83ed68345c57f5871c01298b69"
         },
         {
           "path": "references/polish-review-evidence.md",
@@ -1871,6 +1871,10 @@
         {
           "path": "references/polish-review.md",
           "gitBlobSha": "55e45d969aedd83b1e999d4ef527201e6f62d80f"
+        },
+        {
+          "path": "scripts/better_ui_gate.py",
+          "gitBlobSha": "abf8ee61ec5874fa1b2768500df506fd722a71dd"
         },
         {
           "path": "scripts/browser_verify.mjs",
@@ -1902,7 +1906,7 @@
         },
         {
           "path": "scripts/ui_library_audit.py",
-          "gitBlobSha": "b9af851efe219a88419483194feba9dd29bfe0ad"
+          "gitBlobSha": "9511c00fe45f4ed35772411e5d9542cedc5ae3d0"
         },
         {
           "path": "tests/component_selftest.mjs",
@@ -1949,7 +1953,7 @@
     {
       "id": "claude-artifact-workflows",
       "source": "devin-thomas/skills",
-      "revision": "8217228e00846fd724b6b9352ff85b47da51eebf",
+      "revision": "b75596cc7f7d04a66bfa11eeae66ed6fddd8f226",
       "files": [
         {
           "path": "LICENSE",
@@ -2020,7 +2024,7 @@
     {
       "id": "subagent-orchestration",
       "source": "devin-thomas/skills",
-      "revision": "8217228e00846fd724b6b9352ff85b47da51eebf",
+      "revision": "b75596cc7f7d04a66bfa11eeae66ed6fddd8f226",
       "files": [
         {
           "path": "LICENSE.txt",
@@ -2063,7 +2067,7 @@
     {
       "id": "material-design",
       "source": "devin-thomas/skills",
-      "revision": "8217228e00846fd724b6b9352ff85b47da51eebf",
+      "revision": "b75596cc7f7d04a66bfa11eeae66ed6fddd8f226",
       "files": [
         {
           "path": "LICENSE",
@@ -2106,7 +2110,7 @@
     {
       "id": "prerender-for-agents",
       "source": "devin-thomas/skills",
-      "revision": "8217228e00846fd724b6b9352ff85b47da51eebf",
+      "revision": "b75596cc7f7d04a66bfa11eeae66ed6fddd8f226",
       "files": [
         {
           "path": "LICENSE",
