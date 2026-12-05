@@ -16,6 +16,10 @@ Depends on: [Earlier ticket IDs or none.]
 
 [Observable acceptance tied to the approved flow, including relevant empty and error behavior.]
 
+## Human actions
+
+[Steps only the learner can take for this ticket, such as a sign-in, an approval or a check on their phone, each with its PREREQUISITES.md ID and when it is needed. Or: None.]
+
 ## Verification
 
 [Smallest meaningful check. Separate build, availability, layout, and actual behavior; note agent check versus learner report. Real-device checks not yet performed stay pending.]

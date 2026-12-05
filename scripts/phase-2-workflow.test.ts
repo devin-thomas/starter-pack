@@ -141,9 +141,10 @@ test("one Grill to Build and one Quick Build: the reusable skills plus one plann
   const versions = JSON.parse(await text("public/skills/versions.json"));
   for (const id of ["grill-to-build", "quick-build"]) {
     const entry = versions.skills.find((skill: { id: string }) => skill.id === id);
+    const version = { "grill-to-build": "1.2.0", "quick-build": "1.1.0" }[id];
     assert.deepEqual(entry, {
-      id, version: "1.1.0",
-      current: `/skills/${id}/current/SKILL.md`, versioned: `/skills/${id}/1.1.0/SKILL.md`,
+      id, version,
+      current: `/skills/${id}/current/SKILL.md`, versioned: `/skills/${id}/${version}/SKILL.md`,
     });
     const skill = await text(`public/skills/${id}/current/SKILL.md`);
     assert.match(skill, new RegExp(`^name: ${id}$`, "m"));
