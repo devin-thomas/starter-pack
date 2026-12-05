@@ -8,5 +8,6 @@ Version: 0.2.0. Use these when the [Grill to Build skill](https://starter.upperc
 - [Ideas.md](https://starter.uppercut-labs.com/artifacts/grill-to-build/Ideas.md): good ideas deliberately left out of this build.
 - [SPEC.md](https://starter.uppercut-labs.com/artifacts/grill-to-build/SPEC.md): observable behavior and acceptance, written after discovery settles.
 - [TICKET.md](https://starter.uppercut-labs.com/artifacts/grill-to-build/TICKET.md): copy into ordered files in `tickets/`, written after the specification settles.
+- [PREREQUISITES.md](https://starter.uppercut-labs.com/artifacts/grill-to-build/PREREQUISITES.md): what each ticket needs from outside the project and every step only the learner can take, written by the prerequisite scout after the tickets.
 
 Keep confidential plans in private storage. The learner can read these files without studying their formats first. Show a concise plain-English summary and wait for an explicit go-ahead before implementation. Record build checks, availability, layout, and real-device behavior separately; unperformed human checks stay pending. On delivery use the [progress guide](https://starter.uppercut-labs.com/artifacts/progress/README.md) for revision-aware closeout and the final private save; these templates are not a second graduation registry.
