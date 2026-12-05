@@ -4,9 +4,9 @@ import siteOrigins from "../src/site-origin.json";
 
 const pages: Record<string, [title: string, description: string, ...sources: string[]]> = {
   "/": ["Starter Pack", "Make your first working app, then build and deploy something meaningful with your own agent.", "public/prompts/get-started.txt"],
-  "/guide": ["Browse the guide", "Follow the pack with your agent, or browse each phase at your own pace.", "content/pages/guide.md"],
+  "/guide": ["Starter Pack guide: make your first app with an AI agent", "A phase-by-phase guide for making your first working app with your own AI coding agent, from Uppercut Labs.", "content/pages/guide.md"],
   "/style": ["Style guides", "Coding conventions for Uppercut Labs projects and agent-directed work.", "content/style"],
-  "/recommendations": ["Recommendations", "Browse the required tools, instant builders, and optional hosting choices in Starter Pack.", "content/recommendations.json"],
+  "/recommendations": ["Starter Pack recommendations: tools, builders, and hosting", "Required tools, instant app builders, and optional hosting for Devin Thomas's Starter Pack, so you can make and deploy a first working app.", "content/recommendations.json"],
   "/resources": ["Skills and agent resources", "Find the companion instructions, phase guides, and setup resources for your current step.", "public/agent/resource-links.md"],
   "/artifacts": ["Project templates", "Get progress templates, project files, and the downloadable Progress Workbench.", "public/artifacts"],
   "/about": ["About this pack", "Why Devin Thomas put together Starter Pack and how it helps you build with an AI agent.", "content/pages/about.md"],
