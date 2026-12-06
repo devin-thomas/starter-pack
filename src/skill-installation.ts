@@ -59,7 +59,7 @@ function productInstallation(entry: SkillEntry): SkillInstallation {
   const steps: readonly ProductInstall[] = product.install;
   return {
     package: product.title,
-    description: `${entry.title} ships with ${product.title}, separately from ${skillsPackage}. Follow ${product.title}'s own install steps below.`,
+    description: `The ${entry.title} skill ships with ${product.title}, separately from ${skillsPackage}. Follow ${product.title}'s own install steps below.`,
     command: (steps.find(isCommandStep) ?? steps[0])?.text ?? "",
     prompt: `Help me install and use ${product.title} and its agent skill. ${steps
       .map(

@@ -9,6 +9,7 @@ import { App } from "../src/App";
 import type { SiteData, SkillEntry, SkillLesson } from "../src/site-data";
 import { buildSkillEntries } from "../src/skill-catalog";
 import { loadContent } from "./content";
+import { curly } from "../src/typography";
 
 test("skill links resolve lessons by ID when the URL slug differs", async (): Promise<void> => {
   const data: SiteData = await loadContent();
@@ -133,8 +134,23 @@ test("a catalog skill with no lesson still has a complete page", async (): Promi
   assert.ok(entry);
   const bare: SiteData = { ...data, skills: { ...data.skills, lessons: {} } };
   const html: string = renderToStaticMarkup(createElement(App, { path: `/skills/${entry.slug}`, data: bare }));
-  assert.ok(html.includes(entry.summary.replace(/&/g, "&amp;")));
+  assert.ok(html.includes(curly(entry.summary).replace(/&/g, "&amp;")));
   assert.ok(html.includes(`id="get-skills"`));
+});
+
+test("skill summaries and install text read with curly apostrophes on skill pages and the skills page", async (): Promise<void> => {
+  const data: SiteData = await loadContent();
+  const withApostrophe: readonly SkillEntry[] = data.skills.manifest.filter((entry: SkillEntry): boolean => entry.summary.includes("'"));
+  assert.ok(withApostrophe.length > 0, "the catalog has a summary with an apostrophe");
+  const hub: string = renderToStaticMarkup(createElement(App, { path: "/skills", data }));
+  for (const entry of withApostrophe) {
+    const page: string = renderToStaticMarkup(createElement(App, { path: `/skills/${entry.slug}`, data }));
+    assert.ok(page.includes(curly(entry.summary).replace(/&/g, "&amp;")), `${entry.id} page`);
+    assert.ok(hub.includes(curly(entry.summary).replace(/&/g, "&amp;")), `${entry.id} on the skills page`);
+  }
+  const cappy: string = renderToStaticMarkup(createElement(App, { path: "/skills/cappy", data }));
+  assert.ok(!cappy.includes("Cappy ships with Cappy"));
+  assert.ok(!/<p>[^<]*&#x27;/.test(cappy), "install text uses curly apostrophes");
 });
 
 test("Cappy compatibility keeps every platform and application subject beside its requirement", async (): Promise<void> => {

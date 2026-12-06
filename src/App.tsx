@@ -775,7 +775,7 @@ function SkillInstall({ entry }: SkillInstallProps): ReactElement {
       <h2>
         {entry ? `Get ${entry.title}` : "Get the skills with Uppercut Labs"}
       </h2>
-      <p>{installation.description}</p>
+      <p>{curly(installation.description)}</p>
       <p>
         {product ? (
           <ExternalLink href={product.homepage}>
@@ -842,7 +842,7 @@ function SkillInstall({ entry }: SkillInstallProps): ReactElement {
             --project .
           </code>
           . Each skill page has a ready-to-copy command. Skills that ship with a
-          product give that product's install steps on their own page.
+          product give that product’s install steps on their own page.
         </p>
       )}
       <h3>Install with your agent</h3>
@@ -877,12 +877,12 @@ function SkillSource({ entry }: { readonly entry: SkillEntry }): ReactElement {
       {product ? (
         <>
           <p>
-            {entry.title} ships with{" "}
+            The {entry.title} skill ships with{" "}
             <ExternalLink href={product.homepage}>
               {product.title}
               <Icon name="arrow-up-right" size={13} />
             </ExternalLink>
-            . Its skill files live in the product's own repository.
+            . Its skill files live in the product’s own repository.
           </p>
           <ul>
             {product.skills.map(
@@ -952,7 +952,7 @@ function SkillPage({
 
   return (
     <>
-      <PageHeading title={entry.title} description={entry.summary} />
+      <PageHeading title={entry.title} description={curly(entry.summary)} />
       {entry.kind === "retired" && entry.product && (
         <p className="muted" role="note">
           {`${entry.id} left the Uppercut Labs skills catalog in ${entry.retiredIn}. It ships with ${entry.product.title}, which is where to get it now.`}
@@ -1047,7 +1047,8 @@ function SkillPage({
                 {relatedEntries.map(
                   (s: SkillEntry): ReactElement => (
                     <li key={s.id}>
-                      <a href={`/skills/${s.slug}`}>{s.title}</a> — {s.summary}
+                      <a href={`/skills/${s.slug}`}>{s.title}</a> —{" "}
+                      {curly(s.summary)}
                     </li>
                   ),
                 )}
@@ -1069,7 +1070,7 @@ function SkillCard({ entry }: { readonly entry: SkillEntry }): ReactElement {
   return (
     <a href={`/skills/${entry.slug}`} className="recommendation skill-card">
       <h3>{entry.title}</h3>
-      <p>{entry.summary}</p>
+      <p>{curly(entry.summary)}</p>
     </a>
   );
 }
