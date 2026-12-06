@@ -1,6 +1,8 @@
 import { useId, useLayoutEffect, useRef, useState } from "react";
 import type { Dispatch, ReactElement, RefObject, SetStateAction } from "react";
 import { Icon } from "./Icons";
+import { buttonVariants } from "@/components/ui/button";
+import { cn } from "@/lib/utils";
 
 type CopyTextProps = {
   readonly text: string;
@@ -116,7 +118,10 @@ export function CopyText({
       <div className="prompt-controls">
         <button
           type="button"
-          className={alwaysVisible ? "secondary-action" : "primary-action"}
+          className={cn(
+            buttonVariants({ variant: "outline", size: "lg" }),
+            alwaysVisible ? "secondary-action" : "copy-action",
+          )}
           onClick={copy}
           aria-label={alwaysVisible ? `${buttonLabel}: ${label}` : undefined}
         >
@@ -132,7 +137,7 @@ export function CopyText({
       >
         {status === "copied" && `${copiedLabel}. ${instruction}`}
         {status === "failed" &&
-          "Copy did not work. Select the text and copy it using your device's menu."}
+          "Copy did not work. Select the text and copy it using your device’s menu."}
       </div>
       {!alwaysVisible && (
         <details className="copy-disclosure" ref={disclosure}>

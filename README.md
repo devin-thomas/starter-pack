@@ -10,7 +10,7 @@ The course has three phases:
 
 ## Start the course
 
-Open [starter.uppercut-labs.com](https://starter.uppercut-labs.com) and copy the starting prompt into the AI app you use. Your agent takes it from there.
+Open [starter.uppercut-labs.com](https://starter.uppercut-labs.com) and press **Get Started**. Phase 1 is a series of short pages, one task each. Starter Bot, powered by Claude, answers questions beside every step. At the end you save one progress file and give it to the agent on your computer for Phase 2.
 
 ### Claude Code plugin
 
@@ -27,6 +27,8 @@ Then run `/starterpack:start` to begin or resume the course. In Claude on the we
 
 Any MCP client can connect to `https://starter.uppercut-labs.com/mcp`. It is read-only and needs no sign-in. It answers what each phase requires, what to do next and which skills are available.
 
+An agent with a browser can also walk you through Phase 1 on the site itself. Each step page has a Markdown copy at `/start/<step>.md` that names its questions, and [`/AGENTS.md`](https://starter.uppercut-labs.com/AGENTS.md) explains how.
+
 ## Style guides
 
 The site publishes coding style guides your agent can follow: [TypeScript](https://starter.uppercut-labs.com/style/TypeScript), [JavaScript](https://starter.uppercut-labs.com/style/JavaScript), [React + TypeScript](https://starter.uppercut-labs.com/style/React-TypeScript), [Python](https://starter.uppercut-labs.com/style/Python), [Rust](https://starter.uppercut-labs.com/style/Rust), [Swift + SwiftUI](https://starter.uppercut-labs.com/style/Swift-SwiftUI), [Dart + Flutter](https://starter.uppercut-labs.com/style/Dart-Flutter), [Kotlin](https://starter.uppercut-labs.com/style/Kotlin) and [Godot](https://starter.uppercut-labs.com/style/Godot). Each page also has Markdown and JSON versions for agents, for example `/style/TypeScript.md` and `/style/TypeScript.json`, and `/style/catalog.json` lists them all.
@@ -42,11 +44,11 @@ For private feedback, feature requests or a project you'd like to share, use the
 | Path | Contents |
 | --- | --- |
 | `content/` | Course text: phases, lessons, pages, style guides and the requirement registry (`workbench-steps.json`) |
-| `public/` | Files served as-is: hosted skills and their numbered releases, startup packets, templates, schemas and setup guides |
-| `src/` | The website, the Cloudflare Worker that serves it, the MCP server, the contact form handler and the Progress Workbench |
-| `scripts/` | The site build, content checks and tests |
+| `public/` | Files served as-is: hosted skills and their numbered releases, startup packets, templates, schemas, brand and interface icons, and setup guides |
+| `src/` | The website and its guided Phase 1, Starter Bot, the Cloudflare Worker that serves it, the MCP server, the contact form handler and the Progress Workbench |
+| `scripts/` | The site build, content checks, tests and browser checks |
 | `skills/`, `commands/`, `.claude-plugin/` | The `starterpack` Claude Code plugin; [STARTERPACK-SOURCES.md](STARTERPACK-SOURCES.md) records where each bundled skill comes from |
-| `examples/` | `lantern-tools`, the command-line example for the Phase 3 Level 2 lessons |
+| `desktop/` | The Starter Pack desktop app for macOS and Windows: the course in its own window ([desktop/README.md](desktop/README.md)) |
 
 ## Run it locally
 
@@ -57,20 +59,21 @@ npm ci
 npm run dev
 ```
 
-`npm run check` runs the tests, the full build and the link and style checks. The build writes every page as HTML, Markdown and JSON into `dist/`, which is not committed.
+`npm run check` runs the tests, the full build and the link and style checks. The build writes every page as HTML, Markdown and JSON into `dist/`, which is not committed. The browser checks (`npm run test:step-ask-browser` and the other `*-browser` scripts) need a built `dist/` and Playwright's Chromium.
 
 A few parts of the repository change in specific ways:
 
 - **Skills** are edited only in [devin-thomas/skills](https://github.com/devin-thomas/skills), including the Starter Pack companion and Computer Setup; its release command generates every copy this repository serves or bundles. Do not edit a file under `public/skills/` or `skills/` here. Released numbered folders under `public/skills/<id>/` are never edited.
 - **Startup packets** in `public/agent/packets/` are named by content hash and kept for learners who already started. After changing any packet source, run `npm run prepare:startup` and commit the new packet with the updated prompt.
 - **The plugin bundle** is rebuilt with `scripts/build-starterpack-plugin.mjs`, which records every bundled file in `starterpack.lock.json`.
+- **Starter Bot** reaches Claude through the Uppercut AI Gateway service binding; the site never holds a provider key.
 
-Changes merged to `main` deploy to the live site automatically.
+Changes merged to `main` deploy to the live site automatically. Releases are listed in [CHANGELOG.md](CHANGELOG.md).
 
 ## License
 
 Copyright (c) 2026 Devin Thomas. All rights reserved. You may read, reference and follow Starter Pack for your own learning. You may not resell, commercially reuse, redistribute or publish a copied or adapted version of the course without written permission. See [LICENSE](LICENSE) for the full terms, including your rights to the projects you build. The source is public, but this is not an open-source project.
 
-## Icon credits
+## Credits
 
-The site includes a small set of SVG icons from Lucide (ISC and MIT), Lobe Icons (MIT) and Simple Icons (CC0). Provider marks identify their own products. Sources, licenses and file hashes are in [`public/icons/interface`](public/icons/interface) and [`public/icons/brands`](public/icons/brands).
+The site includes a small set of SVG icons from Lucide (ISC and MIT), Lobe Icons (MIT) and Simple Icons (CC0). Provider marks identify their own products. Sources, licenses and file hashes are in [`public/icons/interface`](public/icons/interface) and [`public/icons/brands`](public/icons/brands). Graduation confetti uses [canvas-confetti](https://github.com/catdad/canvas-confetti) (ISC). Starter Bot's "Wait, what?" rule adapts [wait-what](https://github.com/mattpocock/skills) by Matt Pocock (MIT).

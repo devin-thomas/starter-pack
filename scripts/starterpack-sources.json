@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "pluginName": "starterpack",
-  "pluginVersion": "1.7.0",
+  "pluginVersion": "1.8.0",
   "publicSkillsCount": 29,
   "sources": {
     "devin-thomas/skills": {

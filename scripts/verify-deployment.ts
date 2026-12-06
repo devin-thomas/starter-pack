@@ -52,7 +52,7 @@ async function read(route: string, expectedType: RegExp) {
 }
 
 const html = await read("/", /text\/html/);
-if (!html.includes('id="site-data"') || !html.includes('id="starterpack-use"')) {
+if (!html.includes('id="site-data"') || !html.includes('href="/start/ai-app"')) {
   throw new Error("The response is not the rendered Starter Pack homepage.");
 }
 const skillsHtml = await read("/skills", /text\/html/);
@@ -159,5 +159,5 @@ for (const [collection, manifest] of [
   );
 }
 console.log(
-  `Verified ${base.origin}: ${local ? "local HTTP asset routing (not deployment; GitHub packet fetch skipped)" : "normal DNS, HTTPS and GitHub packet"}, rendered homepage, exact package section, all skill installation sections and Markdown/JSON resources, all published style guides, JS/CSS, exact current skills/style/setup/schema/requirements resources, Google learner-resource robots policy, exact startup packet and prompts, all 35 icon hashes, exact Workbench download bytes, catalog CORS, and six private-path denials. Provider-app acceptance is separate.`,
+  `Verified ${base.origin}: ${local ? "local HTTP asset routing (not deployment; GitHub packet fetch skipped)" : "normal DNS, HTTPS and GitHub packet"}, rendered homepage, exact package section, all skill installation sections and Markdown/JSON resources, all published style guides, JS/CSS, exact current skills/style/setup/schema/requirements resources, Google learner-resource robots policy, exact startup packet and prompts, all ${brandManifest.icons.length + interfaceManifest.icons.length} icon hashes, exact Workbench download bytes, catalog CORS, and six private-path denials. Provider-app acceptance is separate.`,
 );

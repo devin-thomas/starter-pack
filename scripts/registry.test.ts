@@ -131,7 +131,8 @@ test("instant-builder alternatives preserve the approved recommendation IDs", as
   const recommendations: { id: string; category: string }[] = JSON.parse(await readFile("content/recommendations.json", "utf8"));
   const approved = recommendations.filter(item => item.category === "instant-builder").map(item => item.id).sort();
   assert.deepEqual([...source.groups["instant-builder-choice"].members].sort(), approved);
-  assert.equal(has(source.steps, "v0"), false);
+  assert.equal(has(source.steps, "base44"), false);
+  assert.equal(has(source.steps, "v0"), true);
 });
 
 test("registry metadata and guides reject mistyped or unsafe fields", () => {

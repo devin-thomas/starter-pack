@@ -7,7 +7,7 @@ Every public skill, including the Starter Pack companion (`starter-pack`) and Co
 | Source | Material | Revision |
 | --- | --- | --- |
 | `devin-thomas/skills` | The Starter Pack companion and Computer Setup, edited only in `devin-thomas/skills` (`starter-pack/` and `computer-setup/`) | The copies in this repository's `public/skills/<id>/current/` are the last ones published here; versions are listed in `public/skills/versions.json` |
-| `devin-thomas/skills` | Twenty-six public skills with their references, assets, templates and scripts, including Grill to Build, Quick Build and Kits | `995f716ed92bcffed082ac607abcd30d9b9870b1` (Grill to Build 1.2.0, the prerequisite scout) |
+| `devin-thomas/skills` | Twenty-six public skills with their references, assets, templates and scripts, including Grill to Build, Quick Build and Kits | `995f716ed92bcffed082ac607abcd30d9b9870b1` (Grill to Build prerequisite scout) |
 | `devin-thomas/vid-chopper` | The `vidchopper-cli` skill and its supporting files | `428963b6db87e47f98209c92bc59aca41b5f997a` |
 
 The plugin contains the 29 skills of the public catalog. Its Grill to Build and Quick Build are byte-identical to the copies the site serves at `/skills/grill-to-build/current/` and `/skills/quick-build/current/`. The Phase 2 course rules for planning are in the [Phase 2 planning reference](https://starter.uppercut-labs.com/phases/2/planning), not in a skill. No bundled skill is modified; the `/starterpack:start` command is the only file written for the plugin.

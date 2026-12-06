@@ -159,7 +159,10 @@ try {
   const options = { target: "ES2022", module: "Node16", moduleResolution: "Node16", lib: ["ES2022", "DOM"], types: [], strict: true, noUncheckedIndexedAccess: true, exactOptionalPropertyTypes: true, noImplicitOverride: true, noFallthroughCasesInSwitch: true, noImplicitReturns: true, noPropertyAccessFromIndexSignature: true, noEmit: true };
   async function compile(extra = {}) {
     await writeFile(path.join(directory, "tsconfig.json"), JSON.stringify({compilerOptions: {...options,...extra},include:["**/*.ts"]}));
-    const run = spawnSync(compiler, ["--project", path.join(directory, "tsconfig.json"), "--pretty", "false"], {encoding:"utf8", shell:process.platform === "win32"});
+    const args = ["--project", path.join(directory, "tsconfig.json"), "--pretty", "false"];
+    // cmd.exe splits an unquoted path. The compiler lives under the repo, which may contain a space.
+    const quote = (value) => (process.platform === "win32" && value.includes(" ") ? `"${value}"` : value);
+    const run = spawnSync(quote(compiler), args.map(quote), {encoding:"utf8", shell:process.platform === "win32"});
     assert.equal(run.status, 0, `${run.stdout}\n${run.stderr}`);
   }
   await compile();

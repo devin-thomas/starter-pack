@@ -1,0 +1,129 @@
+{
+  "id": "cappy-local",
+  "launch": "cappy mcp -C <game folder>",
+  "transport": "stdio",
+  "authentication": "OBS password from the server process environment (obs.passwordEnv), never a prompt",
+  "repository": "uppercut-labs/cappy",
+  "commit": "9805b358adf4f7b4836f33fcee614a627371b820",
+  "docs": "site/content/mcp.md",
+  "package": "@uppercut-labs/cappy@1.0.3",
+  "recordedAt": "2026-12-04T21:38:10-06:00",
+  "method": "tools/list",
+  "serverInfo": {
+    "name": "cappy",
+    "version": "1.0.3"
+  },
+  "instructions": "Cappy controls this server's configured local project. Run cappy_doctor first, then discover scenarios or inventory IDs. Recording launches the configured game and may use OBS. Hosted guidance cannot capture a visitor's machine. Clean previews by default; deletion requires cappy_delete with confirmDelete=true. Only one tool operation can run at a time. Cancel a request to cancel an active recording and wait for cleanup.",
+  "tools": [
+    {
+      "name": "cappy_doctor",
+      "description": "Check this project's configuration, game, workspace, FFmpeg, and OBS. May initialize the managed workspace; does not launch the game or capture.",
+      "annotations": {
+        "readOnlyHint": false,
+        "destructiveHint": false,
+        "idempotentHint": false,
+        "openWorldHint": true
+      }
+    },
+    {
+      "name": "cappy_scenarios",
+      "description": "Launch the configured local game, list its adapter's authored scenarios, then close the game. Records nothing.",
+      "annotations": {
+        "readOnlyHint": false,
+        "destructiveHint": false,
+        "idempotentHint": false,
+        "openWorldHint": true
+      }
+    },
+    {
+      "name": "cappy_inventory",
+      "description": "List managed capture, session, comparison, and log IDs and their files. An empty workspace returns an empty list without creating files.",
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "cappy_run",
+      "description": "Capture an authored scenario using the configured local game and OBS; create derivatives and a manifest. Use cappy_scenarios to discover scenario IDs.",
+      "annotations": {
+        "readOnlyHint": false,
+        "destructiveHint": false,
+        "idempotentHint": false,
+        "openWorldHint": true
+      }
+    },
+    {
+      "name": "cappy_record",
+      "description": "Launch the game and record a replayable freeform session for a bounded duration (0.001 to 3600 seconds). Set capture to also create an OBS master. Cancel the request to abort.",
+      "annotations": {
+        "readOnlyHint": false,
+        "destructiveHint": false,
+        "idempotentHint": false,
+        "openWorldHint": true
+      }
+    },
+    {
+      "name": "cappy_replay",
+      "description": "Replay a stored session in the local game and capture it through OBS, or set noCapture to verify playback without video.",
+      "annotations": {
+        "readOnlyHint": false,
+        "destructiveHint": false,
+        "idempotentHint": false,
+        "openWorldHint": true
+      }
+    },
+    {
+      "name": "cappy_compare",
+      "description": "Compare two compatible captures, write a triptych and SSIM/PSNR report, and evaluate optional regression gates. A regressed comparison returns isError with its report.",
+      "annotations": {
+        "readOnlyHint": false,
+        "destructiveHint": false,
+        "idempotentHint": false,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "cappy_compare_builds",
+      "description": "Capture a scenario or stored session with two configured named builds (base means the default game), then compare the results and optional regression gates.",
+      "annotations": {
+        "readOnlyHint": false,
+        "destructiveHint": false,
+        "idempotentHint": false,
+        "openWorldHint": true
+      }
+    },
+    {
+      "name": "cappy_timeline",
+      "description": "Read a capture or session timeline as JSON, CSV, or WebVTT. Returns the content without writing an export file.",
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "cappy_clean",
+      "description": "Preview cleanup of selected managed items and report protected or modified files. Always a dry run; use cappy_delete only after reviewing this report.",
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "cappy_delete",
+      "description": "Delete the selected Cappy-managed items immediately. Requires explicit confirmDelete=true; preview the same selection with cappy_clean first. Unmanaged or modified files remain protected.",
+      "annotations": {
+        "readOnlyHint": false,
+        "destructiveHint": true,
+        "idempotentHint": false,
+        "openWorldHint": false
+      }
+    }
+  ]
+}

@@ -1,7 +1,9 @@
 import { hydrateRoot } from "react-dom/client";
 import { App } from "./App";
 import type { SiteData } from "./site-data";
+import "./ui.css";
 import "./index.css";
+import "./step-ask.css";
 
 let root: HTMLElement | null = document.getElementById("root");
 let payload: HTMLElement | null = document.getElementById("site-data");

@@ -1,4 +1,4 @@
-import { readFile, stat } from "node:fs/promises";
+import { readFile, stat, writeFile } from "node:fs/promises";
 import path from "node:path";
 import { build } from "vite";
 import { createElement } from "react";
@@ -6,11 +6,10 @@ import { renderToString } from "react-dom/server";
 import { App } from "../src/App";
 import { addPageHead } from "./page-head";
 import { buildWorkbench } from "./workbench";
-import { exampleRoutedPaths } from "../src/example-sites";
-import { exampleApiBase } from "../src/example-api";
 import { jsonResourceReferences, markdownResourceReferences } from "./style-guide-links";
 import { Ajv2020 } from "ajv/dist/2020.js";
 import addFormats from "ajv-formats";
+import { deployStamp, gitHead } from "./deploy-stamp";
 import {
   files,
   generateResources,
@@ -24,6 +23,10 @@ const data = await loadContent();
 await build();
 await generateResources(data, "dist");
 await buildWorkbench("dist", data);
+await writeFile(
+  "dist/deploy.json",
+  JSON.stringify(deployStamp(process.env, gitHead), null, 2) + "\n",
+);
 const ajv = new Ajv2020({ allErrors: true });
 addFormats(ajv);
 for (const [schemaName, instancePaths] of [
@@ -215,10 +218,6 @@ for (const file of outputFiles.filter(
     const url = new URL(decodeHtml(reference), baseUrl);
     if (url.origin !== origin) continue;
     const pathname = decodeURIComponent(url.pathname);
-    // Moved (301) and withdrawn (410) example pages are answered by the Worker, not a file.
-    if (exampleRoutedPaths().has(pathname)) continue;
-    // The Level 2 example API is answered by the Worker, not a file.
-    if (pathname.startsWith(`${exampleApiBase}/`)) continue;
     // The read-only course MCP endpoint is answered by the Worker, not a file.
     if (pathname === "/mcp") continue;
     const candidate = path.resolve("dist", "." + pathname);
@@ -238,7 +237,11 @@ for (const file of outputFiles.filter(
       file.endsWith(".html") && url.hash && destination.endsWith(".html")
     ) {
       const fragment = decodeURIComponent(url.hash.slice(1));
-      if (!(await destinationIds(destination)).has(fragment))
+      // The live-site SKILL.md instruction packet still links /#starting-prompt; the v2 preview moved it to /guide#starting-prompt.
+      if (
+        !(pathname === "/" && fragment === "starting-prompt") &&
+        !(await destinationIds(destination)).has(fragment)
+      )
         broken.add(`${file}: missing fragment ${reference}`);
     }
   }

@@ -8,7 +8,7 @@ label: PHASE 03 / LEVEL 2
 summary: Give software that runs on a computer one documented command an agent can run, read as JSON, and see fail clearly.
 route: /phases/3/agent-cli
 status: current
-updated: 2026-11-08
+updated: 2026-12-04
 ---
 
 # Level 2: Give your project a command
@@ -42,8 +42,8 @@ Readable text is fine by default. Add `--json` for agents, and keep that output 
 ```json
 {
   "api_version": "1",
-  "catalog_updated": "2026-11-08",
-  "tool": { "id": "cordless-drill", "name": "Cordless drill", "category": "Power tools", "loan_days": 14, "available": true }
+  "updated": "2026-11-08",
+  "book": { "id": "42", "title": "Example title", "status": "reading" }
 }
 ```
 
@@ -128,33 +128,84 @@ Save only these short notes, never logs, keys or private data. With your confirm
 
 ## See it in an example
 
-`lantern-tools` is a small command for the [Lantern Street Tool Library](/examples/agent-ready-website/), the fictional library from the Level 1 lesson. It answers one question, "which tools does the library have, and can I borrow them now?", and it is read-only. Install it in an empty folder (Node.js 20 or newer):
+Song2Vid is also a command for Terminal and PowerShell, for scripts and for agents. It comes with the app on Mac and on Windows, and makes the same video as the window does. The commands and output lines below are copied from Song2Vid's [docs page](https://song2vid.pages.dev/docs/). That page is `site/docs.md` in song2vid-app at commit `599e3bcb51c8823a17784989e37724c18ed6ddc2`.
+
+Download Song2Vid for your system from [the download page](https://song2vid.pages.dev/). The command is inside the app. Both systems use the command name `song2vid`.
+
+### On a Mac
+
+Move Song2Vid to Applications and open it once (see the first-open step below). Then link the command onto your path:
 
 ```sh
-curl -fLO https://starter.uppercut-labs.com/examples/lantern-tools/lantern-tools-0.1.0.tgz
-curl -fLO https://starter.uppercut-labs.com/examples/lantern-tools/lantern-tools-0.1.0.tgz.sha256
-shasum -a 256 -c lantern-tools-0.1.0.tgz.sha256
-npm install --no-save ./lantern-tools-0.1.0.tgz
-npx --no-install lantern-tools --help
+mkdir -p ~/.local/bin
+ln -sf /Applications/Song2Vid.app/Contents/Helpers/song2vid ~/.local/bin/song2vid
+song2vid --version
 ```
 
-On Windows PowerShell, compare `(Get-FileHash lantern-tools-0.1.0.tgz -Algorithm SHA256).Hash` with the first word of the `.sha256` file instead of running `shasum`.
-
-Then try:
+If Terminal says `command not found`, add the folder to your path for zsh, then open a new Terminal window:
 
 ```sh
-npx --no-install lantern-tools list --available true
-npx --no-install lantern-tools show cordless-drill --json
-npx --no-install lantern-tools show chainsaw --json; echo "exit status $?"
+echo 'export PATH="$HOME/.local/bin:$PATH"' >> ~/.zshrc
 ```
 
-Look at:
+**First open.** The app is not signed with a paid Apple developer account. The first time, macOS says "Song2Vid.app Not Opened". Go to System Settings → Privacy & Security and click **Open Anyway**. The command works after that.
 
-- `--help`, which lists usage, examples and the exit statuses `0`, `1`, `2` and `3`;
-- `show … --json`, which prints the same JSON the library's [HTTP API](/phases/3/agent-api) returns for the same question;
-- `show chainsaw`, which exits with status `1` and a `not_found` error;
-- `list --catalog FILE`, which reads the library's own catalog file. That file also holds where each tool is stored and staff notes, and the command never prints them;
-- the archive's `lib/catalog.mjs`, the one module both the command and the API use. The command adds only argument parsing and printing.
+### On Windows
+
+Unzip the download and run `Install Song2Vid.cmd`. It copies the app to `%LOCALAPPDATA%\Programs\Song2Vid`, adds a Start menu shortcut and needs no administrator rights. It stops with a message if Song2Vid is running. To remove the app and its shortcut, run `Uninstall Song2Vid.cmd` in the installed folder. It never removes your data or videos.
+
+**First open.** The app is not signed, so Windows SmartScreen warns about a downloaded copy. Click **More info**, then **Run anyway**.
+
+The installer does not change your path. To run the command from any terminal, run this line once in PowerShell:
+
+```powershell
+[Environment]::SetEnvironmentVariable('Path', [Environment]::GetEnvironmentVariable('Path','User') + ";$env:LOCALAPPDATA\Programs\Song2Vid\resources\bin\win32-x64", 'User')
+```
+
+Then open a new terminal and run `song2vid --version`. The command is the file `%LOCALAPPDATA%\Programs\Song2Vid\resources\bin\win32-x64\song2vid.exe`, so you can also run it by that full path before you change your path.
+
+The docs page lists the commands this way. `--help` prints help. After a command it prints that command's help. `--skill` prints the agent instructions at `https://song2vid.pages.dev/agent.md`.
+
+```text
+song2vid check <audio> <image> [-j]
+song2vid check <file> [-j]
+song2vid make  <audio> <image> [-o <file.mp4>] [-s <shape>] [-r <resolution>] [-c <h,v>] [-C <codec>] [-w] [-n] [-j] [-q] [-E]
+song2vid encoders [-j]
+song2vid preview <image> -o <file.png> [-w] [-j] [-E]
+song2vid -h | -v | -S | -R | -u
+```
+
+`check` reads a song and an image and reports what Song2Vid would make from them. It writes nothing. With one file, it reports only that file: the song's facts, or the image's size and every output size. The kind comes from what is inside the file.
+
+`--dry-run` checks everything and reports what would be made. Writes nothing.
+
+```sh
+# What would Song2Vid make from these two files?
+song2vid check song.mp3 cover.png
+
+# Plan it without writing anything, as JSON
+song2vid make song.mp3 cover.png --dry-run --json
+```
+
+With `--json`, every line has `"api_version":"1"` and a `"type"` of `progress`, `result` or `error`. The last line of a run is exactly one `result` or `error`.
+
+```text
+{"api_version":"1","type":"progress","stage":"encoding","percent":52.0,"elapsed_seconds":4.1,"remaining_seconds":3.8,"encoder":"apple"}
+{"api_version":"1","type":"result","command":"make","output":{"name":"song.mp4","width":1920,"height":1080,"duration_seconds":144.0,"bytes":6153216},"placement":"fit","enlarged":false,"dry_run":false,"codec":"h264","encoder":"apple","encoder_fallback":false}
+{"api_version":"1","type":"error","error":{"code":"output_exists","message":"The output file already exists. Use --overwrite to replace it."}}
+```
+
+| Status | Meaning | Error codes |
+| --- | --- | --- |
+| 0 | Success, including `--dry-run` and `check`. |  |
+| 1 | An input file does not exist. | `audio_not_found`, `image_not_found` |
+| 2 | Usage error. | `usage` |
+| 3 | An input can't be used or the chosen Codec is unavailable. | `audio_unreadable`, `image_unreadable`, `image_too_small`, `codec_unavailable` |
+| 4 | The output can't be written. | `output_exists`, `output_not_writable`, `output_not_mp4`, `disk_full`, `output_in_use` (Windows only: another program holds the existing output open, so `--overwrite` could not replace it within 2 seconds; nothing changed) |
+| 5 | Making the video or preview failed, or `--update` could not reach GitHub. | `export_failed`, `network` |
+| 130 | Cancelled by a signal or by standard input with `--cancel-on-eof`. The unfinished file is deleted. | `cancelled` |
+
+An agent can read `https://song2vid.pages.dev/agent.md`, or run `song2vid --skill` for the same text. It covers both routes, the window and the command, on Mac and on Windows, and the rules an agent follows: ask before `--overwrite`, leave the input files alone, report only what the command printed, and leave the first-open step to the person.
 
 ## Go deeper when it helps
 
@@ -162,7 +213,7 @@ These are optional. Choose one only when your project needs it.
 
 - **Your language's CLI library.** Libraries such as Commander for Node.js or Typer for Python generate help text and check arguments for you.
 - **Shell completion and a man page,** once the command has settled.
-- **A test that runs the installed command** and fails when output keys change or a private field appears, like the one behind this example.
+- **A test that runs the installed command** and fails when output keys change or a private field appears.
 - **Uppercut Agent Native.** The released `@uppercut-labs/agent-native` package, version 1.1.0, describes an operation once and serves it as an HTTP API, a command or an MCP tool. It is an optional accelerator. Installing it is not the finish line; a working command that passes the checks is.
 
 When your milestone is recorded, return to [Phase 3](/phases/3#choose-what-an-agent-should-do). You can stop here, or add an [HTTP API](/phases/3/agent-api) or an MCP tool when your project needs one.

@@ -9,11 +9,11 @@ These public templates help your agent preserve your work. Filled-in personal pr
 - [Setup state example](https://starter.uppercut-labs.com/setup/state.example.json)
 - [Versioned skills](https://starter.uppercut-labs.com/skills/versions.json)
 
-Phase 3 examples, each a small fictional project:
+Phase 3 examples:
 
-- [Agent-ready example website](https://starter.uppercut-labs.com/examples/agent-ready-website/) for Level 1
-- [Command lesson](https://starter.uppercut-labs.com/phases/3/agent-cli.md) and [HTTP API lesson](https://starter.uppercut-labs.com/phases/3/agent-api.md) for Level 2, with the [example command archive](https://starter.uppercut-labs.com/examples/lantern-tools/lantern-tools-0.1.0.tgz) and the example API's [OpenAPI document](https://starter.uppercut-labs.com/examples/lantern-tools/v1/openapi.json)
-- [MCP workshop and read-only example server](https://starter.uppercut-labs.com/examples/mcp-tool-library/README.md) for Level 3
+- [Song2Vid's site](https://song2vid.pages.dev/) for Level 1, with its [llms.txt](https://song2vid.pages.dev/llms.txt), Markdown copies ([index.md](https://song2vid.pages.dev/index.md), [docs.md](https://song2vid.pages.dev/docs.md)) and [Agent Guide](https://song2vid.pages.dev/agent.md)
+- [Command lesson](https://starter.uppercut-labs.com/phases/3/agent-cli.md) and [HTTP API lesson](https://starter.uppercut-labs.com/phases/3/agent-api.md) for Level 2. The command lesson's example is Song2Vid. The API lesson's example is Perfect Playlist.
+- [MCP workshop](https://starter.uppercut-labs.com/examples/mcp-tool-library/README.md) for Level 3, using EditBay's hosted server and Cappy's local server
 - [Agent Native 1.1.0 example](https://starter.uppercut-labs.com/artifacts/agent-native-example/README.md) for Level 4
 
 To begin with your companion, use [Get Started](https://starter.uppercut-labs.com/agent/start.md).

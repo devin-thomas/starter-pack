@@ -1,0 +1,77 @@
+{
+  "id": "editbay-hosted",
+  "address": "https://editbay.uppercut-labs.com/mcp",
+  "transport": "Streamable HTTP",
+  "authentication": "No sign-in or API key",
+  "repository": "devin-thomas/editbay",
+  "commit": "3ba1d7b95984687fba3d09104d2ce79c8281b708",
+  "docs": "docs/REMOTE-MCP.md and mcp/README.md",
+  "recordedAt": "2026-12-04T21:38:10-06:00",
+  "method": "tools/list",
+  "serverInfo": {
+    "name": "editbay",
+    "version": "0.1.0"
+  },
+  "tools": [
+    {
+      "name": "list_skills",
+      "description": "Browse every editbay skill with its purpose and document path. Start with video-director for an end-to-end editing runbook.",
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "search_editbay",
+      "description": "Search editbay skills, reference runbooks and documentation. Space-separated terms must all match. Returns excerpts and exact paths for read_document.",
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "get_skill",
+      "description": "Load a complete editbay skill and list its supporting reference documents. Read those documents separately as needed. Instructions describe work performed by the calling agent, not server execution.",
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "read_document",
+      "description": "Read an exact published document path. Pagination uses JavaScript string character offsets; follow nextOffset until null. Returns source revision, hash and a public citation URL.",
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "list_tools",
+      "description": "List the editbay Python scripts served as source text, each with a one-line purpose, SHA-256 and size. Nothing runs on this server: save the scripts together in one local folder (some call their siblings) and run them with uv run.",
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "get_tool",
+      "description": "Return one editbay script's complete source with its SHA-256 and source revision. Source text only: nothing runs on this server. Save it as $EB/tools/<name> on the caller's machine, verify the SHA-256 of the saved bytes, read it, then run it locally with uv run. Usage is in the script's docstring.",
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      }
+    }
+  ]
+}

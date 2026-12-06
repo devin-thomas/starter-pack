@@ -76,11 +76,32 @@ test("Worker and real static-assets pipeline preserve the legacy routing contrac
   for (const host of [origins.canonicalOrigin, origins.workerOrigin, "https://starter.devthomas.site.evil.example", "https://unrelated.example"]) {
     assert.equal((await fetch(host, "/guide")).status, 200, host);
   }
-  for (const path of ["/missing", "/skills/missing", "/style/missing.md", "/artifacts/progress-workbench/missing.html", "/guide/extra"]) {
+  for (const path of ["/missing", "/skills/missing", "/style/missing.md", "/artifacts/progress-workbench/missing.html", "/guide/extra", "/start/unknown"]) {
     const response = await fetch(origins.legacyOrigin, path);
     assert.equal(response.status, 404, path);
     assert.equal(response.headers.get("Location"), null);
   }
+  const missingPage = await fetch(origins.legacyOrigin, "/missing");
+  const missingText = await missingPage.text();
+  const withdrawn = "/examples/" + "lant" + "ern-tools/v1";
+  for (const path of [
+    withdrawn,
+    `${withdrawn}/`,
+    `${withdrawn}/tools/cordless-drill`,
+    `${withdrawn}/tools?available=false`,
+    `${withdrawn}/tools/chainsaw`,
+    `${withdrawn}/openapi.json`,
+    `${withdrawn}/loans`,
+  ]) {
+    const response = await fetch(origins.legacyOrigin, path);
+    assert.equal(response.status, missingPage.status, path);
+    assert.equal(response.headers.get("content-type"), missingPage.headers.get("content-type"), path);
+    assert.equal(await response.text(), missingText, path);
+  }
+  const missingPost = await fetch(origins.legacyOrigin, "/missing", "POST");
+  const loansPost = await fetch(origins.legacyOrigin, `${withdrawn}/loans`, "POST");
+  assert.equal(loansPost.status, missingPost.status);
+  assert.equal(await loansPost.text(), await missingPost.text());
   const encoded = await fetch(origins.legacyOrigin, "/%67uide");
   assert.equal(encoded.status, 307, "platform normalization precedes Worker dispatch");
   assert.equal(new URL(encoded.headers.get("Location")!, origins.legacyOrigin).href, origins.legacyOrigin + "/guide");

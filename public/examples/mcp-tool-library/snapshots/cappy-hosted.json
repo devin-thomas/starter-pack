@@ -1,0 +1,59 @@
+{
+  "id": "cappy-hosted",
+  "address": "https://cappy.uppercut-labs.com/mcp",
+  "transport": "Streamable HTTP",
+  "authentication": "No account or token",
+  "repository": "uppercut-labs/cappy",
+  "commit": "9805b358adf4f7b4836f33fcee614a627371b820",
+  "docs": "site/content/mcp.md",
+  "package": "@uppercut-labs/cappy@1.0.3",
+  "recordedAt": "2026-12-04T21:38:10-06:00",
+  "method": "tools/list",
+  "serverInfo": {
+    "name": "cappy-guidance",
+    "version": "1.0.3",
+    "websiteUrl": "https://cappy.uppercut-labs.com"
+  },
+  "tools": [
+    {
+      "name": "search_docs",
+      "description": "Find the relevant official Cappy guide for installation, Godot, capture, replay, comparison, presets, skills, MCP or troubleshooting. Returns a bounded list of guides; use read_guide for complete instructions.",
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "read_guide",
+      "description": "Read complete official setup, operation or troubleshooting instructions, including the bundled Cappy agent skill. Does not run commands or inspect the user's machine.",
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "read_skill",
+      "description": "Retrieve the complete public Cappy operating skill or one of its declared configuration, Godot adapter or troubleshooting references. Read main first, then any references needed for the user's task.",
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "setup_cappy",
+      "description": "Return installation and MCP configuration instructions. Hosted mode needs no local server and only provides guidance. Local mode controls the user's own game/OBS/files; it requires Node.js 24+ and an absolute existing game project path. This tool does not install software or modify client settings.",
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      }
+    }
+  ]
+}

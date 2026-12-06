@@ -1,0 +1,36 @@
+node_modules/
+dist/
+out/
+build/icon.ico
+build/icon.icns
+build/icon.png
+build/icon-*.png
+!build/icon-source.png
+build/icons/
+src/styles/tokens.css
+
+# Helper binaries for the packager (scripts/stage.mjs) and the tool's own builds.
+staging/
+tool/dist/
+tool/build/
+
+# QA and measurement output.
+qa/shots/
+qa/evidence/*
+!qa/evidence/darwin-arm64/
+qa/evidence/darwin-arm64/*
+!qa/evidence/darwin-arm64/*.txt
+!qa/evidence/darwin-arm64/*.json
+!qa/evidence/darwin-arm64/*.md
+!qa/evidence/win32-x64/
+qa/evidence/win32-x64/*
+!qa/evidence/win32-x64/*.txt
+!qa/evidence/win32-x64/*.json
+!qa/evidence/win32-x64/*.md
+qa/audit.json
+qa/data/
+measure/out/
+*.log
+qa/visual/
+# Screenshot baselines (qa/visual.ts). The starter keeps none; an app deletes this line and commits its own.
+qa/baselines/

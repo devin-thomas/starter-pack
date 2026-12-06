@@ -7,6 +7,8 @@ import type {
   RefObject,
   SetStateAction,
 } from "react";
+import { buttonVariants } from "@/components/ui/button";
+import { cn } from "@/lib/utils";
 
 type FeedbackKind = "feedback" | "feature" | "story";
 type SubmissionIdle = { readonly kind: "idle" };
@@ -225,7 +227,10 @@ export function Feedback(): ReactElement {
       </div>
       {state.kind === "success" ? (
         <button
-          className="secondary-action"
+          className={cn(
+            buttonVariants({ variant: "outline", size: "lg" }),
+            "secondary-action",
+          )}
           type="button"
           onClick={(): void => {
             setState({ kind: "idle" });
@@ -254,7 +259,7 @@ export function Feedback(): ReactElement {
             </legend>
             <div className="feedback-row">
               <label htmlFor={`${id}-kind`}>
-                I'd like to
+                I’d like to
                 <select
                   id={`${id}-kind`}
                   name="kind"
@@ -366,6 +371,7 @@ export function Feedback(): ReactElement {
                   name="email"
                   type="email"
                   autoComplete="email"
+                  spellCheck={false}
                   maxLength={254}
                 />
               </label>
@@ -394,7 +400,7 @@ export function Feedback(): ReactElement {
             </div>
             <p id={`${id}-privacy`} className="feedback-privacy">
               Your submission is processed by Cloudflare and emailed through
-              Resend to Devin's Starter Pack inbox. It stays private unless you
+              Resend to Devin’s Starter Pack inbox. It stays private unless you
               give permission to feature your story. Nothing is published
               automatically. Please leave out passwords, API keys, private
               conversations, and progress files.{" "}
@@ -402,7 +408,10 @@ export function Feedback(): ReactElement {
                 How submissions are handled
               </a>
             </p>
-            <button className="primary-action" type="submit">
+            <button
+              className={cn(buttonVariants({ size: "lg" }), "primary-action")}
+              type="submit"
+            >
               {state.kind === "sending" ? "Sending..." : "Send message"}
             </button>
           </fieldset>

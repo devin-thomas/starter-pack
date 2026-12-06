@@ -1,12 +1,11 @@
 import siteOrigins from "./site-origin.json";
-import skillManifest from "../content/skills/manifest.json";
-import { readingRoutes } from "./reading-routes";
 import {
-  exampleSites,
-  exampleSiteResponse,
-  type ExampleSiteRoutes,
-} from "./example-sites";
-import { lanternToolsResponse } from "./example-api";
+  canonicalRoute,
+  guidedRoutes,
+  pageFileForRoute,
+  workbenchIndexFile,
+} from "./page-routes";
+import { chatPath, handleChat, type ChatEnv } from "./chat";
 import { handleMcp, mcpPath } from "./mcp";
 import { handleOAuth } from "./oauth";
 
@@ -33,8 +32,10 @@ type FeedbackNotification = {
   readonly html: string;
   readonly text: string;
 };
-export interface FeedbackEnv {
+export interface FeedbackEnv extends ChatEnv {
   LEGACY_HUMAN_REDIRECTS?: string;
+  /** Set to "enabled" on preview Workers so search engines skip them. */
+  PREVIEW_NOINDEX?: string;
   ASSETS: { fetch(request: Request): Promise<Response> };
   FEEDBACK_RESEND_API_KEY?: string;
   FEEDBACK_DEDUP?: {
@@ -446,87 +447,74 @@ export async function handleFeedback(
   }
 }
 
-type ManifestSkill = (typeof skillManifest.skills)[number];
-
-let humanRoutes: ReadonlyMap<string, string> = new Map<string, string>(
-  readingRoutes(
-    skillManifest.skills
-      .filter(
-        (skill: ManifestSkill): boolean =>
-          skill.public && !skill.recommendationOnly,
-      )
-      .map((skill: ManifestSkill): string => skill.slug),
-  ).flatMap((route: string): readonly (readonly [string, string])[] =>
-    [
-      ...new Set([
-        route,
-        route === "/" ? "/index.html" : `${route}.html`,
-        route === "/" ? "/" : `${route}/`,
-      ]),
-    ].map((alias: string): readonly [string, string] => [alias, route]),
-  ),
-);
+const pageRoutes: readonly string[] = guidedRoutes();
 
 export function readingRoute(pathname: string): string | undefined {
-  return humanRoutes.get(pathname);
+  return canonicalRoute(pathname, pageRoutes);
 }
+
+async function withPreviewHeaders(
+  response: Promise<Response>,
+  env: FeedbackEnv,
+): Promise<Response> {
+  const result: Response = await response;
+  if (env.PREVIEW_NOINDEX !== "enabled") return result;
+  const headers: Headers = new Headers(result.headers);
+  headers.set("X-Robots-Tag", "noindex, nofollow");
+  return new Response(result.body, {
+    status: result.status,
+    statusText: result.statusText,
+    headers,
+  });
+}
+
+const movedRoutes: Readonly<Record<string, string>> = {
+  "/start/try": "/start/make",
+  "/start/try.md": "/start/make.md",
+};
 
 export default {
   fetch(request: Request, env: FeedbackEnv): Promise<Response> {
-    let url: URL = new URL(request.url);
-    if (url.pathname === "/api/feedback") return handleFeedback(request, env);
-    if (url.pathname === mcpPath) return handleMcp(request, env);
-    const oauth: Promise<Response> | undefined = handleOAuth(request);
-    if (oauth !== undefined) return oauth;
-    if (url.pathname.startsWith("/api/"))
-      return Promise.resolve(reply(404, "Not found."));
-    const lanternTools: Promise<Response> | undefined = lanternToolsResponse(
-      request,
-      env.ASSETS,
-    );
-    if (lanternTools !== undefined) return lanternTools;
-    if (request.method !== "GET" && request.method !== "HEAD")
-      return Promise.resolve(reply(405, "Use GET or HEAD."));
-    if (
-      url.pathname === "/artifacts/progress-workbench" ||
-      url.pathname === "/artifacts/progress-workbench/"
-    ) {
-      url.pathname = "/artifacts/progress-workbench/index.html";
-      return env.ASSETS.fetch(new Request(url, request));
-    }
+    return withPreviewHeaders(handleRequest(request, env), env);
+  },
+};
+
+function handleRequest(request: Request, env: FeedbackEnv): Promise<Response> {
+  let url: URL = new URL(request.url);
+  if (url.pathname === "/api/feedback") return handleFeedback(request, env);
+  if (url.pathname === chatPath) return handleChat(request, env);
+  if (url.pathname === mcpPath) return handleMcp(request, env);
+  const oauth: Promise<Response> | undefined = handleOAuth(request);
+  if (oauth !== undefined) return oauth;
+  if (url.pathname.startsWith("/api/"))
+    return Promise.resolve(reply(404, "Not found."));
+  if (request.method !== "GET" && request.method !== "HEAD")
+    return Promise.resolve(reply(405, "Use GET or HEAD."));
+  // "Try it" joined "Make your first app" (2026-12-06); old links still land.
+  const moved: string | undefined = movedRoutes[url.pathname];
+  if (moved !== undefined) {
+    let target: URL = new URL(url.href);
+    target.pathname = moved;
+    return Promise.resolve(Response.redirect(target.href, 301));
+  }
+  const workbench: string | undefined = workbenchIndexFile(url.pathname);
+  if (workbench !== undefined) {
+    url.pathname = workbench;
+    return env.ASSETS.fetch(new Request(url, request));
+  }
+  const route: string | undefined = readingRoute(url.pathname);
+  if (route !== undefined) {
     if (
       url.origin === siteOrigins.legacyOrigin &&
-      env.LEGACY_HUMAN_REDIRECTS === "enabled" &&
-      exampleSites.some((site: ExampleSiteRoutes): boolean =>
-        `${url.pathname}/`.startsWith(site.base),
-      ) &&
-      // Human example pages move to the canonical host; machine files stay direct.
-      (!/\.[a-z0-9]+$/i.test(url.pathname) || url.pathname.endsWith(".html"))
+      env.LEGACY_HUMAN_REDIRECTS === "enabled"
     ) {
       let target: URL = new URL(siteOrigins.canonicalOrigin);
       target.pathname = url.pathname;
       target.search = url.search;
       return Promise.resolve(Response.redirect(target.href, 301));
     }
-    const example: Promise<Response> | undefined = exampleSiteResponse(
-      request,
-      env.ASSETS,
-    );
-    if (example !== undefined) return example;
-    const route: string | undefined = readingRoute(url.pathname);
-    if (route !== undefined) {
-      if (
-        url.origin === siteOrigins.legacyOrigin &&
-        env.LEGACY_HUMAN_REDIRECTS === "enabled"
-      ) {
-        let target: URL = new URL(siteOrigins.canonicalOrigin);
-        target.pathname = url.pathname;
-        target.search = url.search;
-        return Promise.resolve(Response.redirect(target.href, 301));
-      }
-      url.pathname = route === "/" ? "/index.html" : `${route}.html`;
-      return env.ASSETS.fetch(new Request(url, request));
-    }
-    return env.ASSETS.fetch(request);
-  },
-};
+    url.pathname = pageFileForRoute(route);
+    return env.ASSETS.fetch(new Request(url, request));
+  }
+  return env.ASSETS.fetch(request);
+}

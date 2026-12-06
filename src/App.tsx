@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import type {
   ChangeEvent,
   Dispatch,
@@ -16,7 +16,15 @@ import {
   skillsPackageUrl,
 } from "./skill-installation";
 import type { SkillHost, SkillInstallation } from "./skill-installation";
-import { motion, useReducedMotion } from "motion/react";
+import { AnimatePresence, motion, useReducedMotion } from "motion/react";
+import { GuidedPhase, GuidedStart } from "./Guided";
+import { StepFinishPage, StepPage } from "./StepPage";
+import { applyFlowEvent, phase1Steps, placePath, stepPath } from "./flow";
+import type { FlowEvent } from "./flow";
+import type { FlowState, Step } from "./flow";
+import { useFlowStore } from "./flow-store";
+import { guidedPhase } from "./guided-steps";
+import type { GuidedPhaseDefinition } from "./guided-steps";
 import {
   Icon,
   AgentBrands,
@@ -30,7 +38,6 @@ import type {
   LessonEntry,
   PackageEntry,
   PhaseEntry,
-  PhaseOutlineEntry,
   RecommendationEntry,
   SiteData,
   SiteSkills,
@@ -49,6 +56,10 @@ export type {
   SkillEntry,
   SkillLesson,
 } from "./site-data";
+import { buttonVariants } from "@/components/ui/button";
+import { SiteMenu, ThemeToggle } from "./SiteMenu";
+import { curly } from "./typography";
+import { cn } from "@/lib/utils";
 
 type PhaseSummary = {
   readonly number: number;
@@ -94,14 +105,6 @@ const phaseSummaries: readonly PhaseSummary[] = [
 type NavigationLink = readonly [href: string, label: string];
 
 // The heading id of the guide's optional connector section, from content/pages/guide.md.
-const guideConnectorHref: string =
-  "/guide#optional-connect-the-starter-pack-to-claude-or-chatgpt";
-const starterpackMcpUrl: string = "https://starter.uppercut-labs.com/mcp";
-const starterpackInstallCommands: string =
-  "claude plugin marketplace add devin-thomas/starter-pack\n" +
-  "claude plugin install starterpack@starterpack";
-// Keep this false until the public plugin is installed and accepted on real Claude Code.
-const starterpackPluginPublished: boolean = false;
 
 const nav: readonly NavigationLink[] = [
   ["/guide", "Guide"],
@@ -125,13 +128,6 @@ type ExternalLinkProps = {
   readonly label?: string;
 };
 
-type PhaseContentProps = {
-  readonly phase: PhaseEntry;
-  readonly prompt: string;
-  readonly phase2Prompt: string;
-  readonly instructionPacket: string;
-};
-
 type ResourceListProps = {
   readonly items: readonly Resource[];
 };
@@ -146,6 +142,8 @@ type AgentFilesProps = {
 
 type RecommendationCardProps = {
   readonly item: RecommendationEntry;
+  /** Position among the four agents, in order of preference. */
+  readonly rank?: number;
 };
 
 type ContextRailProps = {
@@ -253,7 +251,7 @@ function Prompt({
               section.scrollIntoView({ block: "start", behavior: "instant" });
           }}
         >
-          <summary>Can't open the guide? Copy instruction packet</summary>
+          <summary>Can’t open the guide? Copy instruction packet</summary>
           <CopyText
             text={instructionPacket}
             label="Phase 1 instruction packet"
@@ -299,76 +297,6 @@ function ExternalLink({
   );
 }
 
-function PhaseContent({
-  phase,
-  prompt,
-  phase2Prompt,
-  instructionPacket,
-}: PhaseContentProps): ReactElement {
-  const boundary: string =
-    phase.order === 1 ? "use-the-setup-you-have" : "complete-computer-setup";
-  const split: number =
-    phase.order < 3 ? phase.html.indexOf(`<h2 id="${boundary}"`) : -1;
-  if (phase.order < 3 && split < 0)
-    throw new Error(`Missing phase ${phase.order} handoff position`);
-  return (
-    <div className={`phase-content phase-${phase.order}`}>
-      <nav className="phase-outline" aria-label="On this page">
-        <details>
-          <summary>Steps and lessons in this phase</summary>
-          <ol>
-            {phase.outline.map(
-              (item: PhaseOutlineEntry): ReactElement => (
-                <li
-                  key={item.id}
-                  className={item.lesson ? "outline-lesson" : undefined}
-                >
-                  <a href={`#${item.id}`}>
-                    {item.lesson && (
-                      <span className="outline-label">Lesson</span>
-                    )}
-                    <span
-                      dangerouslySetInnerHTML={{ __html: item.labelHtml }}
-                    />
-                  </a>
-                </li>
-              ),
-            )}
-          </ol>
-        </details>
-      </nav>
-      <article
-        className="prose"
-        dangerouslySetInnerHTML={{
-          __html: split < 0 ? phase.html : phase.html.slice(0, split),
-        }}
-      />
-      {split >= 0 && (
-        <>
-          <Prompt
-            prompt={phase.order === 1 ? prompt : phase2Prompt}
-            phase2={phase.order === 2}
-            instructionPacket={instructionPacket}
-          />
-          {phase.order === 2 && (
-            <p className="prose">
-              Want to see your saved progress?{" "}
-              <a href="/artifacts#workbench-download">
-                Download the Progress Workbench
-              </a>
-              .
-            </p>
-          )}
-          <article
-            className="prose"
-            dangerouslySetInnerHTML={{ __html: phase.html.slice(split) }}
-          />
-        </>
-      )}
-    </div>
-  );
-}
-
 function PhaseCards(): ReactElement {
   return (
     <div className="phase-cards">
@@ -382,11 +310,11 @@ function PhaseCards(): ReactElement {
             <span className="concept-icon">
               <Icon name={summary.icon} size={24} />
             </span>
-            <h3>
+            <h2>
               Phase {summary.number}
               {summary.number === 3 && " (optional)"}: {summary.title}
-            </h3>
-            <p>{summary.description}</p>
+            </h2>
+            <p>{curly(summary.description)}</p>
             <span className="card-link">
               Open phase
               <Icon name="arrow-right" size={16} />
@@ -540,9 +468,25 @@ function AgentFiles({ phase }: AgentFilesProps): ReactElement {
   );
 }
 
-function RecommendationCard({ item }: RecommendationCardProps): ReactElement {
-  const devinsPick: boolean =
-    item.id === "chatgpt" || item.id === "google-ai-studio";
+const choiceOrdinals: readonly string[] = ["1st", "2nd", "3rd", "4th"];
+
+function RecommendationCard({
+  item,
+  rank,
+}: RecommendationCardProps): ReactElement {
+  const devinsPick: boolean = item.id === "google-ai-studio";
+  const badgeLabel: string =
+    rank !== undefined && choiceOrdinals[rank] !== undefined
+      ? `${choiceOrdinals[rank]} choice`
+      : item.category === "harness" && item.status === "recommended"
+        ? "Recommended"
+        : item.status === "alternative"
+          ? "Option"
+          : item.status === "deprecated"
+            ? "Deprecated"
+            : devinsPick
+              ? "Devin’s Pick"
+              : item.requirement.replaceAll("_", " ");
   const internal: boolean =
     new URL(item.url, resourceOrigin).origin === resourceOrigin;
   return (
@@ -551,11 +495,7 @@ function RecommendationCard({ item }: RecommendationCardProps): ReactElement {
         <span
           className={`requirement ${devinsPick ? "devin-pick" : `requirement-${item.requirement}`}`}
         >
-          {devinsPick
-            ? "Devin's Pick"
-            : item.status === "deprecated"
-              ? "Deprecated"
-              : item.requirement.replaceAll("_", " ")}
+          {badgeLabel}
         </span>
       </div>
       <h2>
@@ -578,17 +518,19 @@ function RecommendationCard({ item }: RecommendationCardProps): ReactElement {
         (paragraph: string, index: number): ReactElement => (
           <p key={index}>
             {item.id === "primary-ai-phone-app"
-              ? paragraph
-                  .split(/(ChatGPT|Claude|Grok Build)/g)
+              ? curly(paragraph)
+                  .split(/(ChatGPT|Claude|Grok Bot|Grok Build|Antigravity)/g)
                   .map(
                     (part: string, partIndex: number): ReactElement | string =>
-                      /^(ChatGPT|Claude|Grok Build)$/.test(part) ? (
+                      /^(ChatGPT|Claude|Grok Bot|Grok Build|Antigravity)$/.test(
+                        part,
+                      ) ? (
                         <strong key={partIndex}>{part}</strong>
                       ) : (
                         part
                       ),
                   )
-              : paragraph}
+              : curly(paragraph)}
           </p>
         ),
       )}
@@ -662,19 +604,14 @@ function ContextRail({
               className="rail-agent-options"
               aria-label="Common AI agent options"
             >
-              {commonAgents
-                .filter(
-                  ({ name }: CommonAgent): boolean =>
-                    phase === 2 || name !== "antigravity",
-                )
-                .map(
-                  ({ name, label }: CommonAgent): ReactElement => (
-                    <li key={name}>
-                      <BrandIcon name={name} size={20} />
-                      <span>{label}</span>
-                    </li>
-                  ),
-                )}
+              {commonAgents.map(
+                ({ name, label, harness }: CommonAgent): ReactElement => (
+                  <li key={name}>
+                    <BrandIcon name={name} size={20} />
+                    <span>{phase === 2 ? harness : label}</span>
+                  </li>
+                ),
+              )}
             </ul>
           </div>
         </div>
@@ -697,6 +634,15 @@ function ContextRail({
             </p>
           </div>
         </div>
+        <p className="account-summary">
+          On Antigravity, open antigravity.google.com on your phone: Remote
+          Control reaches your own computer, and Remote Agents run on a Google
+          cloud computer.
+        </p>
+        <p className="account-summary">
+          One paid plan: Claude Pro, X Premium for Grok, Google AI Pro or
+          ChatGPT Plus.
+        </p>
         <p className="account-summary">
           Required phone apps: your primary AI app and GitHub Mobile.
         </p>
@@ -774,7 +720,7 @@ function SkillInstall({ entry }: SkillInstallProps): ReactElement {
       <h2>
         {entry ? `Get ${entry.title}` : "Get the skills with Uppercut Labs"}
       </h2>
-      <p>{installation.description}</p>
+      <p>{curly(installation.description)}</p>
       <p>
         <ExternalLink href={skillsPackageUrl}>
           Meet @uppercut-labs/skills on npm
@@ -871,7 +817,7 @@ function SkillPage({
 
   return (
     <>
-      <PageHeading title={entry.title} description={entry.summary} />
+      <PageHeading title={entry.title} description={curly(entry.summary)} />
       <section
         className="skill-handoff"
         aria-label="Use this skill with your agent"
@@ -959,7 +905,7 @@ function SkillPage({
                       ) : (
                         <strong>{s.title}</strong>
                       )}{" "}
-                      — {s.summary}
+                      — {curly(s.summary)}
                     </li>
                   ),
                 )}
@@ -1078,12 +1024,12 @@ function SkillsHub({ skills, packages }: SkillsHubProps): ReactElement {
                       className="recommendation skill-card"
                     >
                       <h3>{s.title}</h3>
-                      <p>{s.summary}</p>
+                      <p>{curly(s.summary)}</p>
                     </a>
                   ) : (
                     <div key={s.id} className="recommendation skill-card">
                       <h3>{s.title}</h3>
-                      <p>{s.summary}</p>
+                      <p>{curly(s.summary)}</p>
                     </div>
                   );
                 })}
@@ -1105,7 +1051,7 @@ function SkillsHub({ skills, packages }: SkillsHubProps): ReactElement {
                 className="recommendation skill-card package-card"
               >
                 <h3>{entry.title}</h3>
-                <p>{entry.summary}</p>
+                <p>{curly(entry.summary)}</p>
                 <code>{entry.name}</code>
                 <div className="package-links">
                   <ExternalLink
@@ -1164,7 +1110,7 @@ function SkillRecommendations({
                 (item: SkillRecommendation): ReactElement => (
                   <div key={item.name} className="recommendation skill-card">
                     <h3>{item.title}</h3>
-                    <p>{item.description}</p>
+                    <p>{curly(item.description)}</p>
                     <span className="metadata">By {item.author}</span>
                   </div>
                 ),
@@ -1303,7 +1249,46 @@ function findSkillPage(
 }
 
 export function App({ path, data }: AppProps): ReactElement {
-  const normalized: string = path.replace(/\/$/, "") || "/";
+  const [currentPath, setCurrentPath] = useState<string>(
+    (): string => path.replace(/\/$/, "") || "/",
+  );
+  const [transition, setTransition] = useState<{
+    readonly direction: 1 | -1;
+    readonly focusHeading: boolean;
+  }>({ direction: 1, focusHeading: false });
+  useEffect((): void => {
+    setCurrentPath(path.replace(/\/$/, "") || "/");
+  }, [path]);
+  useEffect((): (() => void) => {
+    function onPopState(): void {
+      const nextPath = window.location.pathname.replace(/\/$/, "") || "/";
+      setTransition((prev) => ({ ...prev, focusHeading: true }));
+      setCurrentPath(nextPath);
+    }
+    window.addEventListener("popstate", onPopState);
+    return (): void => window.removeEventListener("popstate", onPopState);
+  }, []);
+  const normalized: string = currentPath;
+  const flowStore = useFlowStore();
+  function navigateFlow(
+    at: "start" | "finish" | Step["key"],
+    direction: 1 | -1,
+  ): void {
+    const target: string = placePath(at);
+    flowStore.dispatch({ type: "visit", at });
+    setTransition({ direction, focusHeading: true });
+    if (typeof window !== "undefined")
+      window.history.pushState(null, "", target);
+    setCurrentPath(target);
+  }
+  function resumeFlow(state: FlowState): void {
+    flowStore.replace(state);
+    const target: string = placePath(state.at);
+    setTransition({ direction: 1, focusHeading: true });
+    if (typeof window !== "undefined")
+      window.history.pushState(null, "", target);
+    setCurrentPath(target);
+  }
   const phaseNumber: number = /^\/phases\/[123]$/.test(normalized)
     ? Number(normalized.at(-1))
     : 0;
@@ -1328,6 +1313,169 @@ export function App({ path, data }: AppProps): ReactElement {
   const styleRoute: boolean =
     normalized === "/style" || normalized.startsWith("/style/");
   const reducedMotion: boolean | null = useReducedMotion();
+  const stepIndex: number = phase1Steps.findIndex(
+    (step: Step): boolean => stepPath(step.key) === normalized,
+  );
+  const activeStep: Step | undefined =
+    stepIndex >= 0 ? phase1Steps[stepIndex] : undefined;
+  const previousStep: Step | undefined =
+    stepIndex > 0 ? phase1Steps[stepIndex - 1] : undefined;
+  const stepBackHref: string = previousStep ? stepPath(previousStep.key) : "/";
+  const guidedDefinition: GuidedPhaseDefinition | undefined = phase
+    ? guidedPhase(phase.order)
+    : undefined;
+  const nextPhase: readonly [href: string, label: string] =
+    phaseNumber === 1
+      ? ["/phases/2", "Start Phase 2"]
+      : phaseNumber === 2
+        ? ["/phases/3", "Start Phase 3 (optional)"]
+        : ["/", "Back to the start"];
+  const isStepFinish: boolean = normalized === "/start/finish";
+  const lastStep: Step | undefined = phase1Steps.at(-1);
+  const stepFinishBackHref: string = lastStep ? stepPath(lastStep.key) : "/";
+  const guidedView: ReactElement | null =
+    activeStep || isStepFinish ? (
+      <main id="main" className="step-workspace">
+        <AnimatePresence
+          mode="wait"
+          custom={transition.direction}
+          initial={false}
+        >
+          {activeStep ? (
+            <StepPage
+              key={activeStep.key}
+              step={activeStep}
+              backHref={stepBackHref}
+              checked={flowStore.state.checked}
+              choices={flowStore.state.choices}
+              recommendations={data.recommendations}
+              direction={transition.direction}
+              focusHeading={transition.focusHeading}
+              history={flowStore.state.history}
+              onToggle={(checkId: string, done: boolean): void =>
+                flowStore.dispatch({
+                  type: done ? "check" : "uncheck",
+                  check: checkId,
+                  by: "learner",
+                })
+              }
+              onUndo={(changeId: string): void =>
+                flowStore.dispatch({ type: "undo", change: changeId })
+              }
+              onAgentProgress={(checkId: string, done: boolean): void =>
+                flowStore.dispatch({
+                  type: done ? "check" : "uncheck",
+                  check: checkId,
+                  by: "agent",
+                })
+              }
+              onChoose={(field: "aiApp" | "builder", value: string): void =>
+                flowStore.dispatch({ type: "choose", field, value })
+              }
+              onFlowEvent={(event: FlowEvent): void =>
+                flowStore.dispatch(event)
+              }
+              onContinue={(): void => {
+                const next = applyFlowEvent(
+                  { ...flowStore.state, at: activeStep.key },
+                  { type: "continue" },
+                );
+                navigateFlow(next.at, 1);
+              }}
+              onBack={(): void => {
+                const prev = applyFlowEvent(
+                  { ...flowStore.state, at: activeStep.key },
+                  { type: "back" },
+                );
+                navigateFlow(prev.at, -1);
+              }}
+            />
+          ) : (
+            <StepFinishPage
+              key="finish"
+              checked={flowStore.state.checked}
+              choices={flowStore.state.choices}
+              agentPrompt={data.phase2Prompt}
+              onFlowEvent={(event: FlowEvent): void =>
+                flowStore.dispatch(event)
+              }
+              backHref={stepFinishBackHref}
+              direction={transition.direction}
+              focusHeading={transition.focusHeading}
+              onBack={(): void => {
+                const prev = applyFlowEvent(
+                  { ...flowStore.state, at: "finish" },
+                  { type: "back" },
+                );
+                navigateFlow(prev.at, -1);
+              }}
+            />
+          )}
+        </AnimatePresence>
+      </main>
+    ) : normalized === "/" ? (
+      <GuidedStart
+        firstStepHref={stepPath(phase1Steps[0]?.key ?? "ai-app")}
+        phases={<PhaseCards />}
+        rail={<ContextRail phase={0} recommendations={data.recommendations} />}
+        saved={flowStore.state}
+        ready={flowStore.loaded}
+        onResume={resumeFlow}
+      />
+    ) : phase && guidedDefinition ? (
+      <GuidedPhase
+        phase={phase}
+        definition={guidedDefinition}
+        heading={
+          <>
+            <PageHeading
+              title={`Phase ${phaseNumber}: ${phase.title}`}
+              description={phase.summary}
+            />
+            {phaseNumber === 3 && (
+              <div className="notice">
+                <Icon name="book-open" size={18} />
+                <p>
+                  Phase 3 is optional. It works best with something you built in
+                  Phase 2; if you haven’t finished Phase 2,{" "}
+                  <a href="/phases/2">continue with Phase 2</a>.
+                </p>
+              </div>
+            )}
+          </>
+        }
+        insertBefore={
+          phaseNumber === 1
+            ? {
+                "use-the-setup-you-have": (
+                  <Prompt
+                    prompt={data.prompt}
+                    instructionPacket={data.instructionPacket}
+                  />
+                ),
+              }
+            : {}
+        }
+        after={
+          phaseNumber === 2
+            ? {
+                "bring-progress": <Prompt prompt={data.phase2Prompt} phase2 />,
+                computer: (
+                  <p className="prose">
+                    Want to see your saved progress?{" "}
+                    <a href="/artifacts#workbench-download">
+                      Download the Progress Workbench
+                    </a>
+                    .
+                  </p>
+                ),
+              }
+            : {}
+        }
+        agentFiles={<AgentFiles phase={phaseNumber} />}
+        next={{ href: nextPhase[0], label: nextPhase[1] }}
+      />
+    ) : null;
   return (
     <div className="app-shell">
       <a className="skip-link" href="#main">
@@ -1335,14 +1483,9 @@ export function App({ path, data }: AppProps): ReactElement {
       </a>
       <header className="brand-header">
         <div className="brand">
-          <span className="brand-mark">
-            <img
-              src="/uppercut-labs-logo.png"
-              alt="Sol"
-              width="32"
-              height="32"
-            />
-          </span>
+          <a className="brand-mark" href="/" aria-label="Starter Pack home">
+            <img src="/uppercut-labs-logo.png" alt="" width="32" height="32" />
+          </a>
           <div className="brand-wordmark">
             <a className="brand-name" href="/">
               Starter Pack
@@ -1356,12 +1499,18 @@ export function App({ path, data }: AppProps): ReactElement {
           </div>
         </div>
         <div className="header-status">
-          <span className="status-dot" />
           Free to use
-          <span className="status-divider" />
+          <span aria-hidden="true">·</span>
           No account required
         </div>
         <nav className="header-links" aria-label="Site links">
+          <a
+            className="header-guide"
+            href="/guide"
+            aria-current={path === "/guide" ? "page" : undefined}
+          >
+            Guide
+          </a>
           <a
             className="header-guide"
             href={styleRoute ? "/style" : "/skills"}
@@ -1373,9 +1522,11 @@ export function App({ path, data }: AppProps): ReactElement {
           <a className="header-guide" href="/contact">
             Feedback
           </a>
+          <SiteMenu links={nav} current={normalized} />
         </nav>
+        <ThemeToggle />
       </header>
-      {!styleRoute && (
+      {!styleRoute && !activeStep && !isStepFinish && normalized !== "/" && (
         <nav className="progress-rail" aria-label="The three phases">
           {phaseSummaries.map(
             (summary: PhaseSummary): ReactElement => (
@@ -1406,550 +1557,434 @@ export function App({ path, data }: AppProps): ReactElement {
           )}
         </nav>
       )}
-      <div className={`workspace${styleRoute ? " style-workspace" : ""}`}>
-        <main id="main" className="workspace-main">
-          <motion.div
-            initial={false}
-            animate={{ x: 0, opacity: 1 }}
-            transition={{ duration: reducedMotion ? 0 : 0.24 }}
-          >
-            {normalized === "/" ? (
-              <>
-                <div className="page-heading">
-                  <h1>Starter Pack</h1>
-                  <p>
-                    A practical pack for making things with an AI agent, from
-                    your first working idea to a project you can put online.
-                  </p>
-                </div>
-                <Prompt
-                  prompt={data.prompt}
-                  instructionPacket={data.instructionPacket}
-                />
-                <a className="browse-link" href="/guide">
-                  <Icon name="book-open" size={17} />
-                  Prefer to look around? Browse the guide
-                  <Icon name="arrow-right" size={16} />
-                </a>
-                <section
-                  className="content-section how-it-works starter-connectivity"
-                  aria-labelledby="starterpack-use"
-                >
-                  <h2 id="starterpack-use">Use Starter Pack</h2>
-                  <div className="starter-connectivity-method">
-                    <h3>MCP</h3>
-                    <p>
-                      Read-only course steps, next actions and skill listings
-                      over Streamable HTTP. No sign-in or personal progress
-                      upload. It does not install software or run builds.
-                    </p>
-                    <code className="starter-connectivity-address">
-                      {starterpackMcpUrl}
-                    </code>
-                    <CopyText
-                      text={starterpackMcpUrl}
-                      label="Starter Pack MCP URL"
-                      buttonLabel="Copy URL"
-                      copiedLabel="URL copied"
-                      instruction=""
-                      disclosureLabel="Select URL manually"
-                    />
-                    <a className="text-link" href={guideConnectorHref}>
-                      Connect MCP
-                      <Icon name="arrow-right" size={15} />
-                    </a>
-                  </div>
-                  <div className="starter-connectivity-method">
-                    <h3>Plugin</h3>
-                    <pre className="starter-connectivity-commands" tabIndex={0}>
-                      <code>{starterpackInstallCommands}</code>
-                    </pre>
-                    <CopyText
-                      text={starterpackInstallCommands}
-                      label="Claude Code plugin installation commands"
-                      buttonLabel="Copy commands"
-                      copiedLabel="Commands copied"
-                      instruction=""
-                      disclosureLabel="Select commands manually"
-                    />
-                    <p>
-                      One install brings the 29 public Uppercut Labs skills,
-                      including the Starter Pack companion, computer setup,
-                      Grill to Build and Quick Build, and the read-only MCP
-                      connection into Claude Code. Start a new session after
-                      installation. Other agents can still use the original
-                      starting prompt.
-                    </p>
-                    {!starterpackPluginPublished && (
-                      <p className="starter-connectivity-pending" role="status">
-                        Plugin preview: the public installation is not available
-                        until the release is approved.
-                      </p>
-                    )}
-                    <a
-                      className="text-link"
-                      href="/guide#install-the-starterpack-claude-code-plugin"
-                    >
-                      Install guide
-                      <Icon name="arrow-right" size={15} />
-                    </a>
-                  </div>
-                </section>
-                <section className="content-section">
-                  <div className="section-heading">
-                    <h2>Phases</h2>
-                  </div>
-                  <PhaseCards />
-                </section>
-                <section className="content-section how-it-works">
-                  <h2 className="icon-heading">
-                    <Icon name="route" size={23} />
-                    How it works
-                  </h2>
-                  <p>
-                    Paste the prompt into your agent. It figures out where you
-                    are, reads the guidance for your next step, and keeps a
-                    record you own. You make the decisions and tell it what is
-                    working.
-                  </p>
-                  <a className="text-link" href="/guide">
-                    How the companion works
-                    <Icon name="arrow-right" size={15} />
-                  </a>
-                </section>
-              </>
-            ) : normalized === "/guide" ? (
-              <>
-                <PageHeading
-                  title="Guide"
-                  description="Follow the pack with your agent, or browse each phase at your own pace."
-                />
-                <section className="content-section">
-                  <div className="section-heading">
-                    <h2>Phases</h2>
-                  </div>
-                  <PhaseCards />
-                </section>
-                <article
-                  className="content-section prose"
-                  dangerouslySetInnerHTML={{ __html: data.pages.guide }}
-                />
+      {guidedView ?? (
+        <div className={`workspace${styleRoute ? " style-workspace" : ""}`}>
+          <main id="main" className="workspace-main">
+            <motion.div
+              initial={false}
+              animate={{ x: 0, opacity: 1 }}
+              transition={{ duration: reducedMotion ? 0 : 0.24 }}
+            >
+              {normalized === "/guide" ? (
+                <>
+                  <PageHeading
+                    title="Guide"
+                    description="Follow the pack with your agent, or browse each phase at your own pace."
+                  />
+                  <section className="content-section">
+                    <div className="section-heading">
+                      <h2>Phases</h2>
+                    </div>
+                    <PhaseCards />
+                  </section>
+                  <article
+                    className="content-section prose"
+                    dangerouslySetInnerHTML={{ __html: data.pages.guide }}
+                  />
 
-                <Prompt
-                  prompt={data.prompt}
-                  instructionPacket={data.instructionPacket}
-                />
-              </>
-            ) : normalized === "/help/cloudflare-iphone" ? (
-              <>
-                <PageHeading
-                  title="Deploy a static site to Cloudflare from your iPhone"
-                  description="Phase 1 extra credit: turn website files from your agent into a public site using Files and Safari."
-                />
-                <div className="phase-content help-guide">
-                  <article
-                    className="prose"
-                    dangerouslySetInnerHTML={{
-                      __html: data.pages.cloudflareIphone,
-                    }}
+                  <Prompt
+                    prompt={data.prompt}
+                    instructionPacket={data.instructionPacket}
                   />
-                </div>
-                <div className="step-actions">
-                  <a
-                    className="secondary-action"
-                    href="/phases/1#extra-credit-put-your-app-online"
-                  >
-                    Back to Phase 1 extra credit
-                  </a>
-                </div>
-              </>
-            ) : lesson ? (
-              <>
-                <PageHeading
-                  title={lesson.title}
-                  description={lesson.summary}
-                />
-                <div className="phase-content help-guide">
-                  <article
-                    className="prose"
-                    dangerouslySetInnerHTML={{ __html: lesson.html }}
+                </>
+              ) : normalized === "/help/cloudflare-iphone" ? (
+                <>
+                  <PageHeading
+                    title="Deploy a static site to Cloudflare from your iPhone"
+                    description="Phase 1 extra credit: turn website files from your agent into a public site using Files and Safari."
                   />
-                </div>
-                <div className="step-actions">
-                  <a
-                    className="secondary-action"
-                    href={`/phases/${lesson.phase.at(-1)}`}
-                  >
-                    Back to Phase {lesson.phase.at(-1)}
-                  </a>
-                </div>
-              </>
-            ) : phase ? (
-              <>
-                <PageHeading
-                  title={`Phase ${phaseNumber}: ${phase.title}`}
-                  description={phase.summary}
-                />
-                {phaseNumber === 3 && (
-                  <div className="notice">
-                    <Icon name="book-open" size={18} />
-                    <p>
-                      Phase 3 is optional. It works best with something you
-                      built in Phase 2; if you haven&apos;t finished Phase 2,{" "}
-                      <a href="/phases/2">continue with Phase 2</a>.
-                    </p>
+                  <div className="phase-content help-guide">
+                    <article
+                      className="prose"
+                      dangerouslySetInnerHTML={{
+                        __html: data.pages.cloudflareIphone,
+                      }}
+                    />
                   </div>
-                )}
-                <PhaseContent
-                  phase={phase}
-                  prompt={data.prompt}
-                  phase2Prompt={data.phase2Prompt}
-                  instructionPacket={data.instructionPacket}
-                />
-                <AgentFiles phase={phaseNumber} />
-                <div className="step-actions">
-                  <a
-                    href={
-                      phaseNumber === 1
-                        ? "/guide"
-                        : `/phases/${phaseNumber - 1}`
-                    }
-                    className="secondary-action"
+                  <div className="step-actions">
+                    <a
+                      className={cn(
+                        buttonVariants({ variant: "outline", size: "lg" }),
+                        "secondary-action",
+                      )}
+                      href="/phases/1#extra-credit-put-your-app-online"
+                    >
+                      Back to Phase 1 extra credit
+                    </a>
+                  </div>
+                </>
+              ) : lesson ? (
+                <>
+                  <PageHeading
+                    title={lesson.title}
+                    description={lesson.summary}
+                  />
+                  <div className="phase-content help-guide">
+                    <article
+                      className="prose"
+                      dangerouslySetInnerHTML={{ __html: lesson.html }}
+                    />
+                  </div>
+                  <div className="step-actions">
+                    <a
+                      className={cn(
+                        buttonVariants({ variant: "outline", size: "lg" }),
+                        "secondary-action",
+                      )}
+                      href={`/phases/${lesson.phase.at(-1)}`}
+                    >
+                      Back to Phase {lesson.phase.at(-1)}
+                    </a>
+                  </div>
+                </>
+              ) : normalized === "/recommendations" ? (
+                <>
+                  <PageHeading
+                    title="Recommendations"
+                    description="Start with the required tools, choose one instant builder, and keep Vercel as an optional hosting path."
+                  />
+                  <p className="muted">
+                    Tool links open in a new tab so you can return to the pack.
+                  </p>
+                  <div className="recommendation-groups">
+                    <section
+                      id="choose-your-agent"
+                      className="recommendation-group"
+                    >
+                      <div className="recommendation-group-heading">
+                        <h2>Choose your development harness</h2>
+                        <p>
+                          Your primary agent helps across Phase 1 and works on
+                          project files and development tools during Phase 2.
+                          Pick one of these four, listed in order of preference.
+                          Each card names the plan Starter Pack expects and what
+                          it includes. Your phone companion below comes with the
+                          same plan.
+                        </p>
+                      </div>
+                      <div className="recommendation-list">
+                        {data.recommendations
+                          .filter(
+                            (item: RecommendationEntry): boolean =>
+                              item.category === "harness",
+                          )
+                          .map(
+                            (
+                              item: RecommendationEntry,
+                              rank: number,
+                            ): ReactElement => (
+                              <RecommendationCard
+                                item={item}
+                                rank={rank}
+                                key={item.id}
+                              />
+                            ),
+                          )}
+                      </div>
+                    </section>
+                    <section
+                      id="choose-your-ide"
+                      className="recommendation-group sr-only"
+                    >
+                      <div className="recommendation-group-heading">
+                        <h2>IDE for your harness</h2>
+                        <p>
+                          Your agent installs and configures it as part of the
+                          approved setup batch.
+                        </p>
+                      </div>
+                      <ul>
+                        <li>
+                          <strong>Antigravity:</strong>{" "}
+                          <ExternalLink href="https://antigravity.google/download">
+                            Antigravity IDE
+                          </ExternalLink>
+                        </li>
+                        <li>
+                          <strong>Grok Build:</strong>{" "}
+                          <ExternalLink href="https://grok.com/product/download">
+                            Grok Build desktop app
+                          </ExternalLink>
+                        </li>
+                        <li>
+                          <strong>
+                            All other routes, including ChatGPT/Codex and Claude
+                            Code:
+                          </strong>{" "}
+                          <ExternalLink href="https://code.visualstudio.com/">
+                            VS Code
+                          </ExternalLink>
+                        </li>
+                      </ul>
+                    </section>
+                    <section className="recommendation-group">
+                      <div className="recommendation-group-heading">
+                        <h2>Required accounts and tools</h2>
+                        <p>
+                          Start with a companion on your phone, then prepare
+                          these apps and accounts.
+                        </p>
+                      </div>
+                      <div className="recommendation-list">
+                        {data.recommendations
+                          .filter(
+                            (item: RecommendationEntry): boolean =>
+                              item.requirement === "required",
+                          )
+                          .map(
+                            (item: RecommendationEntry): ReactElement => (
+                              <RecommendationCard item={item} key={item.id} />
+                            ),
+                          )}
+                      </div>
+                    </section>
+                    <section className="recommendation-group">
+                      <div className="recommendation-group-heading">
+                        <h2>Choose one instant builder</h2>
+                        <p>
+                          Google AI Studio is my pick. These are all recommended
+                          options for making your first working thing.
+                        </p>
+                      </div>
+                      <div className="recommendation-list">
+                        {data.recommendations
+                          .filter(
+                            (item: RecommendationEntry): boolean =>
+                              item.category === "instant-builder",
+                          )
+                          .sort(
+                            (
+                              a: RecommendationEntry,
+                              b: RecommendationEntry,
+                            ): number =>
+                              a.id === "google-ai-studio"
+                                ? -1
+                                : b.id === "google-ai-studio"
+                                  ? 1
+                                  : 0,
+                          )
+                          .map(
+                            (item: RecommendationEntry): ReactElement => (
+                              <RecommendationCard item={item} key={item.id} />
+                            ),
+                          )}
+                      </div>
+                    </section>
+                    <section className="recommendation-group">
+                      <div className="recommendation-group-heading">
+                        <h2>Optional hosting: Vercel</h2>
+                        <p>
+                          Vercel is an alternate deployment option, not a
+                          required account.
+                        </p>
+                      </div>
+                      <div className="recommendation-list">
+                        {data.recommendations
+                          .filter(
+                            (item: RecommendationEntry): boolean =>
+                              item.category === "hosting" &&
+                              item.requirement === "optional",
+                          )
+                          .map(
+                            (item: RecommendationEntry): ReactElement => (
+                              <RecommendationCard item={item} key={item.id} />
+                            ),
+                          )}
+                      </div>
+                    </section>
+                  </div>
+                </>
+              ) : normalized === "/style" ? (
+                <StyleHub guides={data.styles.guides} />
+              ) : styleGuide ? (
+                <StyleGuidePage guide={styleGuide} />
+              ) : normalized === "/resources" ? (
+                <>
+                  <PageHeading
+                    title="Agent resources"
+                    description="These addresses are for your agent to read. Copy one when it asks for a specific file."
+                  />
+                  <p className="muted">
+                    Reading on your own?{" "}
+                    <a className="text-link" href="/guide">
+                      Open the guide
+                    </a>
+                    . To begin with an agent,{" "}
+                    <a className="text-link" href="/guide#starting-prompt">
+                      go to the starting prompt
+                    </a>
+                    .
+                  </p>
+                  <p className="muted">
+                    Addresses are selectable text. On iPhone, touch and hold an
+                    address to copy it, or use Copy address.
+                  </p>
+                  <Resources />
+                  <p>
+                    <a className="text-link" href="/artifacts">
+                      Progress and planning templates{" "}
+                      <Icon name="arrow-right" size={15} />
+                    </a>
+                  </p>
+                  <section className="content-section">
+                    <h2>Phase guides</h2>
+                    {phaseSummaries.map(
+                      (summary: PhaseSummary): ReactElement => (
+                        <details
+                          className="phase-resource agent-files"
+                          key={summary.number}
+                        >
+                          <summary>
+                            Phase {summary.number}: {summary.title}
+                          </summary>
+                          <p>
+                            <a
+                              className="text-link"
+                              href={`/phases/${summary.number}`}
+                            >
+                              Read Phase {summary.number}{" "}
+                              <Icon name="arrow-right" size={15} />
+                            </a>
+                          </p>
+                          <Resources phase={summary.number} />
+                        </details>
+                      ),
+                    )}
+                  </section>
+                </>
+              ) : normalized === "/artifacts" ? (
+                <>
+                  <PageHeading
+                    title="Progress and planning templates"
+                    description="Your agent uses these starter files to keep your progress and prepare your project. You review its summaries and decide what to do next."
+                  />
+                  <p className="muted">
+                    Copy an address into your agent if it asks for a template.
+                    Your completed progress and private project notes stay in
+                    your own storage.
+                  </p>
+                  <section
+                    className="field-lesson"
+                    aria-labelledby="workbench-download"
                   >
-                    {phaseNumber === 1 ? "Back to guide" : "Previous phase"}
+                    <h2 id="workbench-download">
+                      See your progress on your own computer
+                    </h2>
+                    <p>
+                      Download the Workbench, then open it with your saved
+                      progress JSON. Your agent keeps the record up to date.
+                      This site stays a shared guide.
+                    </p>
+                    <a
+                      className={cn(
+                        buttonVariants({ size: "lg" }),
+                        "primary-action",
+                      )}
+                      href="/artifacts/progress-workbench/index.html"
+                      download="index.html"
+                    >
+                      Download Progress Workbench{" "}
+                      <Icon name="download" size={18} />
+                    </a>
+                  </section>
+                  <ResourceList items={templateResources} />
+                  <p>
+                    <a className="text-link" href="/resources">
+                      All agent resources
+                    </a>
+                  </p>
+                  <a className="text-link" href="/guide#starting-prompt">
+                    Go to the starting prompt
                   </a>
+                </>
+              ) : normalized === "/contact" ? (
+                <Feedback />
+              ) : normalized === "/about" ? (
+                <>
+                  <PageHeading
+                    title="About Starter Pack"
+                    description="I’m Devin Thomas. This is the collection of tools and guidance I would give a friend who wants to start building with an AI agent."
+                  />
+                  <article
+                    className="prose"
+                    dangerouslySetInnerHTML={{ __html: data.pages.about }}
+                  />
+
                   <a
-                    className="primary-action"
-                    href={phaseNumber < 3 ? `/phases/${phaseNumber + 1}` : "/"}
+                    href="/"
+                    className={cn(
+                      buttonVariants({ size: "lg" }),
+                      "primary-action",
+                    )}
                   >
-                    {phaseNumber < 3
-                      ? phaseNumber === 2
-                        ? "Continue to Phase 3"
-                        : "Continue to Phase 2"
-                      : "Get Started"}
+                    Get Started
                     <Icon name="arrow-right" size={16} />
                   </a>
-                </div>
-              </>
-            ) : normalized === "/recommendations" ? (
-              <>
-                <PageHeading
-                  title="Recommendations"
-                  description="Start with the required tools, choose one instant builder, and keep Vercel as an optional hosting path."
+                </>
+              ) : normalized === "/skills" ? (
+                <SkillsHub skills={data.skills} packages={data.packages} />
+              ) : normalized === "/skills/recommendations" ? (
+                <SkillRecommendations groups={data.skills.recommendations} />
+              ) : normalized.startsWith("/skills/") && skillPage ? (
+                <SkillPage
+                  entry={skillPage.entry}
+                  lesson={skillPage.lesson}
+                  manifest={data.skills.manifest}
+                  lessons={data.skills.lessons}
                 />
-                <p className="muted">
-                  Tool links open in a new tab so you can return to the pack.
-                </p>
-                <div className="recommendation-groups">
-                  <section
-                    id="choose-your-agent"
-                    className="recommendation-group"
-                  >
-                    <div className="recommendation-group-heading">
-                      <h2>Choose your development harness</h2>
-                      <p>
-                        Your harness is where your agent works on project files
-                        and runs development tools during Phase 2. I use Codex.
-                        Your phone companion is a separate choice below.
-                      </p>
-                    </div>
-                    <div className="recommendation-list">
-                      {data.recommendations
-                        .filter(
-                          (item: RecommendationEntry): boolean =>
-                            item.category === "harness",
-                        )
-                        .map(
-                          (item: RecommendationEntry): ReactElement => (
-                            <RecommendationCard item={item} key={item.id} />
-                          ),
-                        )}
-                    </div>
-                  </section>
-                  <section
-                    id="choose-your-ide"
-                    className="recommendation-group sr-only"
-                  >
-                    <div className="recommendation-group-heading">
-                      <h2>IDE for your harness</h2>
-                      <p>
-                        Your agent installs and configures it as part of the
-                        approved setup batch.
-                      </p>
-                    </div>
-                    <ul>
-                      <li>
-                        <strong>Antigravity:</strong>{" "}
-                        <ExternalLink href="https://antigravity.google/download">
-                          Antigravity IDE
-                        </ExternalLink>
-                      </li>
-                      <li>
-                        <strong>Grok Build:</strong>{" "}
-                        <ExternalLink href="https://grok.com/product/download">
-                          Grok Build desktop app
-                        </ExternalLink>
-                      </li>
-                      <li>
-                        <strong>
-                          All other routes, including ChatGPT/Codex and Claude
-                          Code:
-                        </strong>{" "}
-                        <ExternalLink href="https://code.visualstudio.com/">
-                          VS Code
-                        </ExternalLink>
-                      </li>
-                    </ul>
-                  </section>
-                  <section className="recommendation-group">
-                    <div className="recommendation-group-heading">
-                      <h2>Required accounts and tools</h2>
-                      <p>
-                        Start with a companion on your phone, then prepare these
-                        apps and accounts.
-                      </p>
-                    </div>
-                    <div className="recommendation-list">
-                      {data.recommendations
-                        .filter(
-                          (item: RecommendationEntry): boolean =>
-                            item.requirement === "required",
-                        )
-                        .map(
-                          (item: RecommendationEntry): ReactElement => (
-                            <RecommendationCard item={item} key={item.id} />
-                          ),
-                        )}
-                    </div>
-                  </section>
-                  <section className="recommendation-group">
-                    <div className="recommendation-group-heading">
-                      <h2>Choose one instant builder</h2>
-                      <p>
-                        Google AI Studio is my pick. These are all recommended
-                        options for making your first working thing.
-                      </p>
-                    </div>
-                    <div className="recommendation-list">
-                      {data.recommendations
-                        .filter(
-                          (item: RecommendationEntry): boolean =>
-                            item.category === "instant-builder",
-                        )
-                        .sort(
-                          (
-                            a: RecommendationEntry,
-                            b: RecommendationEntry,
-                          ): number =>
-                            a.id === "google-ai-studio"
-                              ? -1
-                              : b.id === "google-ai-studio"
-                                ? 1
-                                : 0,
-                        )
-                        .map(
-                          (item: RecommendationEntry): ReactElement => (
-                            <RecommendationCard item={item} key={item.id} />
-                          ),
-                        )}
-                    </div>
-                  </section>
-                  <section className="recommendation-group">
-                    <div className="recommendation-group-heading">
-                      <h2>Optional hosting: Vercel</h2>
-                      <p>
-                        Vercel is an alternate deployment option, not a required
-                        account.
-                      </p>
-                    </div>
-                    <div className="recommendation-list">
-                      {data.recommendations
-                        .filter(
-                          (item: RecommendationEntry): boolean =>
-                            item.requirement === "optional",
-                        )
-                        .map(
-                          (item: RecommendationEntry): ReactElement => (
-                            <RecommendationCard item={item} key={item.id} />
-                          ),
-                        )}
-                    </div>
-                  </section>
-                </div>
-              </>
-            ) : normalized === "/style" ? (
-              <StyleHub guides={data.styles.guides} />
-            ) : styleGuide ? (
-              <StyleGuidePage guide={styleGuide} />
-            ) : normalized === "/resources" ? (
-              <>
-                <PageHeading
-                  title="Agent resources"
-                  description="These addresses are for your agent to read. Copy one when it asks for a specific file."
-                />
-                <p className="muted">
-                  Reading on your own?{" "}
-                  <a className="text-link" href="/guide">
-                    Open the guide
-                  </a>
-                  . To begin with an agent,{" "}
-                  <a className="text-link" href="/guide#starting-prompt">
-                    go to the starting prompt
-                  </a>
-                  .
-                </p>
-                <p className="muted">
-                  Addresses are selectable text. On iPhone, touch and hold an
-                  address to copy it, or use Copy address.
-                </p>
-                <Resources />
-                <p>
-                  <a className="text-link" href="/artifacts">
-                    Progress and planning templates{" "}
-                    <Icon name="arrow-right" size={15} />
-                  </a>
-                </p>
-                <section className="content-section">
-                  <h2>Phase guides</h2>
-                  {phaseSummaries.map(
-                    (summary: PhaseSummary): ReactElement => (
-                      <details
-                        className="phase-resource agent-files"
-                        key={summary.number}
-                      >
-                        <summary>
-                          Phase {summary.number}: {summary.title}
-                        </summary>
-                        <p>
-                          <a
-                            className="text-link"
-                            href={`/phases/${summary.number}`}
-                          >
-                            Read Phase {summary.number}{" "}
-                            <Icon name="arrow-right" size={15} />
-                          </a>
-                        </p>
-                        <Resources phase={summary.number} />
-                      </details>
-                    ),
-                  )}
-                </section>
-              </>
-            ) : normalized === "/artifacts" ? (
-              <>
-                <PageHeading
-                  title="Progress and planning templates"
-                  description="Your agent uses these starter files to keep your progress and prepare your project. You review its summaries and decide what to do next."
-                />
-                <p className="muted">
-                  Copy an address into your agent if it asks for a template.
-                  Your completed progress and private project notes stay in your
-                  own storage.
-                </p>
-                <section
-                  className="field-lesson"
-                  aria-labelledby="workbench-download"
-                >
-                  <h2 id="workbench-download">
-                    See your progress on your own computer
-                  </h2>
-                  <p>
-                    Download the Workbench, then open it with your saved
-                    progress JSON. Your agent keeps the record up to date. This
-                    site stays a shared guide.
-                  </p>
+              ) : (
+                <>
+                  <PageHeading
+                    title="Page not found"
+                    description="This page is not in the pack. The guide is a good place to pick up again."
+                  />
                   <a
-                    className="primary-action"
-                    href="/artifacts/progress-workbench/index.html"
-                    download="index.html"
+                    href="/guide"
+                    className={cn(
+                      buttonVariants({ size: "lg" }),
+                      "primary-action",
+                    )}
                   >
-                    Download Progress Workbench{" "}
-                    <Icon name="download" size={18} />
+                    Open the guide
+                    <Icon name="arrow-right" size={16} />
                   </a>
-                </section>
-                <ResourceList items={templateResources} />
-                <p>
-                  <a className="text-link" href="/resources">
-                    All agent resources
-                  </a>
-                </p>
-                <a className="text-link" href="/guide#starting-prompt">
-                  Go to the starting prompt
-                </a>
-              </>
-            ) : normalized === "/contact" ? (
-              <Feedback />
-            ) : normalized === "/about" ? (
-              <>
-                <PageHeading
-                  title="About Starter Pack"
-                  description="I'm Devin Thomas. This is the collection of tools and guidance I would give a friend who wants to start building with an AI agent."
-                />
-                <article
-                  className="prose"
-                  dangerouslySetInnerHTML={{ __html: data.pages.about }}
-                />
-
-                <a href="/" className="primary-action">
-                  Get Started
-                  <Icon name="arrow-right" size={16} />
-                </a>
-              </>
-            ) : normalized === "/skills" ? (
-              <SkillsHub skills={data.skills} packages={data.packages} />
-            ) : normalized === "/skills/recommendations" ? (
-              <SkillRecommendations groups={data.skills.recommendations} />
-            ) : normalized.startsWith("/skills/") && skillPage ? (
-              <SkillPage
-                entry={skillPage.entry}
-                lesson={skillPage.lesson}
-                manifest={data.skills.manifest}
-                lessons={data.skills.lessons}
-              />
-            ) : (
-              <>
-                <PageHeading
-                  title="Page not found"
-                  description="This page is not in the pack. The guide is a good place to pick up again."
-                />
-                <a href="/guide" className="primary-action">
-                  Open the guide
-                  <Icon name="arrow-right" size={16} />
-                </a>
-              </>
-            )}
-          </motion.div>
-        </main>
-        {!styleRoute && (
-          <ContextRail
-            phase={phaseNumber}
-            recommendations={data.recommendations}
-          />
-        )}
-      </div>
-      <footer className="site-footer">
-        <div>
-          <strong>Starter Pack</strong>
-          <span>By Devin Thomas / Uppercut Labs</span>
-        </div>
-        <nav aria-label="Footer">
-          {nav.map(
-            ([href, label]: NavigationLink): ReactElement => (
-              <a
-                key={href}
-                href={href}
-                aria-current={normalized === href ? "page" : undefined}
-              >
-                {label}
-              </a>
-            ),
+                </>
+              )}
+            </motion.div>
+          </main>
+          {!styleRoute && (
+            <ContextRail
+              phase={phaseNumber}
+              recommendations={data.recommendations}
+            />
           )}
-          <a href="/prompts/get-started.txt" download>
-            <Icon name="download" size={13} />
-            Download prompt (.txt)
-          </a>
-        </nav>
-      </footer>
+        </div>
+      )}
+      {!activeStep && !isStepFinish && (
+        <footer className="site-footer">
+          <div>
+            <strong>Starter Pack</strong>
+            <span>By Devin Thomas / Uppercut Labs</span>
+          </div>
+          <nav aria-label="Footer">
+            {nav.map(
+              ([href, label]: NavigationLink): ReactElement => (
+                <a
+                  key={href}
+                  href={href}
+                  aria-current={normalized === href ? "page" : undefined}
+                >
+                  {label}
+                </a>
+              ),
+            )}
+            <a href="/prompts/get-started.txt" download>
+              <Icon name="download" size={13} />
+              Download prompt (.txt)
+            </a>
+          </nav>
+        </footer>
+      )}
     </div>
   );
 }

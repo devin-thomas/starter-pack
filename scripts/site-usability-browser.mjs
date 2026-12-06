@@ -27,7 +27,7 @@ const plaintextConsumers = [
   { route: "/help/cloudflare-iphone", source: "content/pages/cloudflare-iphone.md" },
 ];
 const allCases = [
-  "starting-prompt:/", "starting-prompt:/guide",
+  "starting-prompt:/guide",
   "skill-prompt:/skills", "skill-prompt:/skills/quick-build", "contact:320",
   ...[320, 390].flatMap((width) => plaintextConsumers.map(({ route }) => `plaintext:${route}:${width}`)),
   "program-code:TypeScript:320", "resources:entry-point",
@@ -171,7 +171,7 @@ try {
   page.on("requestfailed", (request) => report.failed_requests.push({ case: currentCase, url: request.url(), error: request.failure()?.errorText }));
   page.on("response", (response) => { if (response.status() >= 400) report.http_errors.push({ case: currentCase, url: response.url(), status: response.status() }); });
 
-  for (const route of ["/", "/guide"]) {
+  for (const route of ["/guide"]) {
     await testCase(`starting-prompt:${route}`, async () => {
       await navigate(route);
       const primary = page.locator("#starting-prompt > .copy-text");

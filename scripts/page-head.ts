@@ -1,9 +1,11 @@
 import { spawnSync } from "node:child_process";
 import type { SiteData } from "../src/site-data";
+import { phase1Steps, stepPath } from "../src/flow";
 import siteOrigins from "../src/site-origin.json";
 
 const pages: Record<string, [title: string, description: string, ...sources: string[]]> = {
   "/": ["Starter Pack", "Make your first working app, then build and deploy something meaningful with your own agent.", "public/prompts/get-started.txt"],
+  "/start/finish": ["You finished Phase 1", "Save your progress file, then start Phase 2 on your computer.", "src/StepPage.tsx"],
   "/guide": ["Starter Pack guide: make your first app with an AI agent", "A phase-by-phase guide for making your first working app with your own AI coding agent, from Uppercut Labs.", "content/pages/guide.md"],
   "/style": ["Style guides", "Coding conventions for Uppercut Labs projects and agent-directed work.", "content/style"],
   "/recommendations": ["Starter Pack recommendations: tools, builders, and hosting", "Required tools, instant app builders, and optional hosting for Devin Thomas's Starter Pack, so you can make and deploy a first working app.", "content/recommendations.json"],
@@ -32,15 +34,16 @@ function escapeHtml(value: string) {
 
 export function addPageHead(template: string, route: string, data: SiteData) {
   const phase = data.phases.find(item => route === `/phases/${item.order}`);
+  const step = phase1Steps.find(item => route === stepPath(item.key));
   const guide = data.styles.guides.find(item => route === item.route);
   const skill = data.skills.manifest.find(item => route === `/skills/${item.slug}`);
   const lesson = data.lessons.find(item => route === item.route);
   const page = pages[route];
-  const title = guide ? `${guide.title} Style Guide` : phase?.title ?? lesson?.title ?? skill?.title ?? page?.[0];
-  const description = guide?.humanSummary ?? phase?.summary ?? lesson?.summary ?? skill?.summary ?? page?.[1];
+  const title = guide ? `${guide.title} Style Guide` : step?.title ?? phase?.title ?? lesson?.title ?? skill?.title ?? page?.[0];
+  const description = guide?.humanSummary ?? (step ? `${step.what} ${step.why}` : undefined) ?? phase?.summary ?? lesson?.summary ?? skill?.summary ?? page?.[1];
   if (!title || !description) throw new Error(`Missing page metadata for ${route}`);
   const updated = guide?.updated ?? phase?.updated ?? lesson?.updated ?? (skill && data.skills.lessons[skill.id]?.updated);
-  const dateModified = updated ? new Date(updated).toISOString().slice(0, 10) : page && sourceDate(page.slice(2));
+  const dateModified = updated ? new Date(updated).toISOString().slice(0, 10) : step ? sourceDate(["src/flow.ts"]) : page && sourceDate(page.slice(2));
   const origin = siteOrigins.canonicalOrigin;
   const url = origin + route;
   const article = Boolean(phase || lesson || guide || skill || route === "/help/cloudflare-iphone");

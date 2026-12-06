@@ -1,13 +1,13 @@
 # Level 3 workshop: connect your assistant to a tool you built
 
-In this workshop you connect your AI assistant to a tool over MCP (the Model Context Protocol), call it, watch it refuse something, and remove it again. First you connect a public server that is known to work. Then you run a small example server on your own computer, and finally you give your own project the same kind of tool.
+In this workshop you connect your AI assistant to MCP servers that already exist, call one, and see the difference between a server that only reads and a server that acts. Both servers help make a video. EditBay holds the editing knowledge. Cappy captures the footage.
 
-It takes about 30 minutes. You need a computer with **Claude Code** or the **Codex CLI** (the harness you set up in Phase 2) and **Node.js 20 or later**. Nothing here needs an account, a payment, a deployment or a password, and nothing is published.
+It takes about 30 minutes. You need a computer with **Claude Code** or the **Codex CLI** (the harness you set up in Phase 2). Connecting the hosted servers needs no install. Cappy's local server needs **Node.js 24 or later** and a game folder you are allowed to capture.
 
 Files in this folder:
 
-- `https://starter.uppercut-labs.com/examples/mcp-tool-library/server.mjs`: the example server, one file with no dependencies.
 - `https://starter.uppercut-labs.com/examples/mcp-tool-library/README.md`: this guide.
+- `snapshots/`: recorded `tools/list` answers for the three servers below.
 
 ## Three things people call a plugin
 
@@ -15,172 +15,188 @@ These are different things. Knowing which one you are making keeps your promises
 
 | What it is | Who sets it up | Example | Does it publish anything? |
 | --- | --- | --- | --- |
-| **An MCP server**: a program that offers tools and resources to any client that speaks MCP | The person who builds it | The example server in this folder; Cloudflare's documentation server | No. It runs wherever you start it |
-| **A connection you add**: you give your own client the server's address, such as `claude mcp add` or a "custom connector" | Each user, in their own client | Steps 1 and 3 of this workshop | No. Only your client sees it |
+| **An MCP server**: a program that offers tools to any client that speaks MCP | The person who runs it | EditBay's hosted server; Cappy's local server | No. A hosted server is already on the internet. A local server runs where you start it |
+| **A connection you add**: you give your own client the server's address or launch command | Each user, in their own client | The steps below | No. Only your client sees it |
 | **A host-specific plugin or app**: a package made for one host, such as a Claude plugin or a ChatGPT app, that you upload or submit under that host's rules | The builder, separately for each host | dvn's plugin downloads (see the spotlight below) | Only if you upload or submit it, and a host directory listing is a separate review |
 
-Connecting your server to your assistant is the second row. It does not create a plugin, and no server appears in any app directory on its own.
+Connecting a server to your assistant is the second row. It does not create a plugin, and no server appears in any app directory on its own.
 
-## Which clients this works in
+## The three servers
 
-This workshop runs a server on your computer at `http://127.0.0.1:8765/mcp`. Only clients on the same computer can reach that address.
+Addresses, the launch command, transports and authentication are copied from [EditBay's MCP README](https://github.com/devin-thomas/editbay/blob/3ba1d7b95984687fba3d09104d2ce79c8281b708/mcp/README.md) and [hosted guidance note](https://github.com/devin-thomas/editbay/blob/3ba1d7b95984687fba3d09104d2ce79c8281b708/docs/REMOTE-MCP.md) at commit `3ba1d7b`, and from [Cappy's MCP page](https://github.com/uppercut-labs/cappy/blob/9805b358adf4f7b4836f33fcee614a627371b820/site/content/mcp.md) at commit `9805b35`. On December 4, 2026 those commits were the tips of those repositories. EditBay is [devin-thomas/editbay](https://github.com/devin-thomas/editbay), Apache-2.0. Cappy is [uppercut-labs/cappy](https://github.com/uppercut-labs/cappy), MIT, and the npm package is `@uppercut-labs/cappy`.
 
-| Client | Use this workshop's local server | Add and remove | Checked |
+| Server | Address or launch command | Transport | Authentication |
 | --- | --- | --- | --- |
-| **Claude Code** | Yes | `claude mcp add --transport http …` and `claude mcp remove …` ([Claude Code MCP docs](https://code.claude.com/docs/en/mcp)) | Run headless with Claude Code 2.1.286 on November 8, 2026 |
-| **Codex CLI** | Yes. Codex's docs say the IDE extension and the ChatGPT desktop app share these settings | `codex mcp add … --url …` and `codex mcp remove …` ([Codex MCP docs](https://learn.chatgpt.com/docs/extend/mcp?surface=cli)) | Run headless with Codex CLI 0.159.2 on November 8, 2026 |
-| **Grok Build** (desktop, formerly Cursor) | Yes, according to its docs: a `url` entry in `.cursor/mcp.json`, a path Grok Build kept | Remove the server in Grok Build's settings ([Grok Build MCP docs](https://docs.grok.com/build/agents-window/mcp)) | Documentation only |
-| **Claude** (web and desktop app) | No. A custom connector takes an HTTPS server address; a server inside a private network needs Claude's MCP tunnels, so `127.0.0.1` does not work | Customize > Connectors ([Claude custom connectors](https://claude.com/docs/connectors/custom/add-unlisted)) | Documentation only |
-| **ChatGPT** | No. Custom MCP servers are added on the web only, need a public address, and depend on your plan and workspace role | Settings > Plugins > Disconnect ([OpenAI: custom MCP servers](https://help.openai.com/en/articles/12584461-connecting-custom-mcp-servers-in-chatgpt), [managing apps](https://help.openai.com/en/articles/20001494-connecting-and-managing-app-accounts-in-chatgpt)) | Documentation only |
+| **EditBay**, hosted knowledge | `https://editbay.uppercut-labs.com/mcp` | Streamable HTTP | No sign-in or API key. The server is read-only |
+| **Cappy**, hosted guidance | `https://cappy.uppercut-labs.com/mcp` | Streamable HTTP | No account or token. The server only reads |
+| **Cappy**, local capture | `cappy mcp -C` followed by your game folder | stdio | The OBS password comes from the server process environment, the variable named in `obs.passwordEnv`. It never comes from a prompt, and it never goes in the JSON config |
 
-Two plan limits matter if you later put a server on the internet. On the Claude Free plan you can add one custom connector, and on Team and Enterprise plans an Owner adds it. OpenAI's article lists Business, Enterprise, Edu and Pro, and limits what Pro can do. There is no supported way to add this local server from a phone.
+EditBay's hosted server lists skills, runbooks and script source as text. It runs nothing, takes no media and never touches your computer. Your agent runs any fetched script locally. Cappy's hosted server is the same idea inside Cappy: four read-only tools for docs, the skill and setup. Cappy's local server is different. You give it your project folder, and its tools can launch the game, record with OBS and FFmpeg, and delete captures.
 
-## Step 1: connect a known-good server first
+## Which tools read, and which act
 
-Start with a public server, so you know your client and your setup work before you test your own code. Cloudflare's documentation server needs no account. Its two tools only read Cloudflare's docs.
+The lists below match `tools/list` snapshots recorded on December 4, 2026 (America/Chicago) and stored in `snapshots/`. **Reads** means the tool's `readOnlyHint` is true. **Acts** means that hint is false: the tool can change something on the machine where the server runs.
 
-Claude Code:
+A hosted read-only server needs no trust in your machine. A local action server is given your project folder. It must ask before it records or deletes.
 
-```sh
-claude mcp add --transport http cloudflare-docs https://docs.mcp.cloudflare.com/mcp
-claude mcp list
-```
+### EditBay hosted
 
-Codex CLI:
+<!-- tools:editbay-hosted -->
 
-```sh
-codex mcp add cloudflare-docs --url https://docs.mcp.cloudflare.com/mcp
-codex mcp list
-```
-
-`claude mcp list` should show `cloudflare-docs` with `✔ Connected`. Start a new session and ask:
-
-> Use the Cloudflare documentation tool to find which local port `wrangler dev` listens on by default. Answer with the port number and one documentation URL you used.
-
-You should see the client call `search_cloudflare_documentation`, and the answer should say **8787** with a link to Cloudflare's docs. If it answers without calling the tool, the check does not count; ask again and name the tool.
-
-Then remove it, so only the servers you use stay connected:
-
-```sh
-claude mcp remove cloudflare-docs
-codex mcp remove cloudflare-docs
-```
-
-Cloudflare maintains this server and can change it. On November 8, 2026 it offered `search_cloudflare_documentation` and `migrate_pages_to_workers_guide`, both marked read-only.
-
-## Step 2: run the example server
-
-The example is a catalog for the Lantern Street Tool Library, a fictional community library that lends tools. Make a new folder, download the server, and start it:
-
-```sh
-mkdir mcp-tool-library && cd mcp-tool-library
-curl -fsSLO https://starter.uppercut-labs.com/examples/mcp-tool-library/server.mjs
-node server.mjs
-```
-
-It prints `Lantern Street Tool Library (example) 1.0.0 on http://127.0.0.1:8765/mcp (read-only)`. Leave that terminal open. If port 8765 is taken, run `PORT=8766 node server.mjs` and use that port in the steps below.
-
-Open `server.mjs` and read it with your agent. It is under 300 lines and has no dependencies. It offers:
-
-| Kind | Name | What it does |
+| Tool | Kind | What it does |
 | --- | --- | --- |
-| Tool | `search_tools` | Finds tools by words in the name, category, or whether they are in right now |
-| Tool | `get_tool` | Gets one tool by its ID, such as `hedge-trimmer` |
-| Resource | `library://lantern-street/opening-hours` | The opening hours, as text the client can read |
-| Resource | `library://lantern-street/borrowing-rules` | Membership, loan limits and late returns |
+| `list_skills` | Reads | Lists every EditBay skill. The server tells you to start with `video-director` |
+| `search_editbay` | Reads | Searches skills, runbooks and docs |
+| `get_skill` | Reads | Loads one complete skill. The instructions are for your agent; the server does not run them |
+| `read_document` | Reads | Reads one published document path |
+| `list_tools` | Reads | Lists the Python scripts as source text. The server does not run them |
+| `get_tool` | Reads | Returns one script's source, with its SHA-256, for you to save and run locally |
 
-A **tool** is something the model decides to call, with arguments. A **resource** is a document the client can read and attach for the model. Both tools are marked read-only, and each has an input schema (what it accepts) and an output schema (what it returns).
+<!-- /tools:editbay-hosted -->
 
-The data also holds each tool's storage location and a staff note. Those fields stand in for the private details every real project has. The server never returns them: it copies only five public fields into every answer.
+### Cappy hosted
 
-## Step 3: connect it
+<!-- tools:cappy-hosted -->
 
-In a second terminal, from the folder you want to work in:
+| Tool | Kind | What it does |
+| --- | --- | --- |
+| `search_docs` | Reads | Finds an official Cappy guide |
+| `read_guide` | Reads | Reads one guide, including the bundled skill text |
+| `read_skill` | Reads | Returns the public Cappy skill or one of its references |
+| `setup_cappy` | Reads | Returns install and MCP setup instructions. It does not install software or change your client |
+
+<!-- /tools:cappy-hosted -->
+
+### Cappy local
+
+<!-- tools:cappy-local -->
+
+| Tool | Kind | What it does |
+| --- | --- | --- |
+| `cappy_doctor` | Acts | Checks config, the game, FFmpeg and OBS. It may create the managed workspace. It does not launch the game or record |
+| `cappy_scenarios` | Acts | Launches the game, lists authored scenarios, then closes the game. It records nothing |
+| `cappy_inventory` | Reads | Lists capture, session, comparison and log IDs |
+| `cappy_run` | Acts | Captures one authored scenario with the local game and OBS |
+| `cappy_record` | Acts | Records a replayable session. It can also record an OBS master |
+| `cappy_replay` | Acts | Replays a stored session and can capture it through OBS |
+| `cappy_compare` | Acts | Compares two captures and writes a report |
+| `cappy_compare_builds` | Acts | Captures the same source with two builds, then compares them |
+| `cappy_timeline` | Reads | Reads a timeline as JSON, CSV or WebVTT |
+| `cappy_clean` | Reads | Previews a cleanup and reports protected or modified files. It is always a dry run |
+| `cappy_delete` | Acts | Deletes the selected Cappy-managed items. It requires `confirmDelete` set to true, and its `destructiveHint` is true |
+
+<!-- /tools:cappy-local -->
+
+`cappy_clean` only reads. It previews a cleanup. `cappy_delete` is a separate tool, and it is the one that deletes. Cappy's own server instructions say to preview with `cappy_clean` before any delete. The agent should also ask you to confirm the OBS scene before the first recording. The OBS password stays in the server's environment.
+
+## Which clients can add them
+
+| Client | Hosted EditBay and Cappy | Local Cappy | Add and remove | Checked |
+| --- | --- | --- | --- | --- |
+| **Claude Code** | Yes. Streamable HTTP | Yes. A stdio command, as on Cappy's MCP page | `claude mcp add --transport http …` and `claude mcp remove …` ([Claude Code MCP docs](https://code.claude.com/docs/en/mcp)) | The HTTP commands were run headless with Claude Code 2.1.286 on November 8, 2026, against another public HTTP server. Use the same command shape with the addresses in the table above |
+| **Codex CLI** | Yes | Yes, with a stdio command in your Codex settings | `codex mcp add … --url …` and `codex mcp remove …` ([Codex MCP docs](https://learn.chatgpt.com/docs/extend/mcp?surface=cli)) | The HTTP commands were run headless with Codex CLI 0.159.2 on November 8, 2026. The local command follows Cappy's MCP page |
+| **Grok Build** (desktop, formerly Cursor) | Yes, according to its docs: a `url` entry in `.cursor/mcp.json` | Yes, according to its docs, with a command entry | Remove the server in Grok Build's settings ([Grok Build MCP docs](https://docs.grok.com/build/agents-window/mcp)) | Documentation only |
+| **Claude** (web and desktop app) | Yes, when the plan allows a custom connector. The address is public HTTPS | No. A local stdio server is on your computer | Customize > Connectors ([Claude custom connectors](https://claude.com/docs/connectors/custom/add-unlisted)) | Documentation only |
+| **ChatGPT** | Yes, on the web, when your plan and workspace role allow a custom MCP server | No. Custom MCP servers are added on the web and need a public address | Settings > Plugins > Disconnect ([OpenAI: custom MCP servers](https://help.openai.com/en/articles/12584461-connecting-custom-mcp-servers-in-chatgpt), [managing apps](https://help.openai.com/en/articles/20001494-connecting-and-managing-app-accounts-in-chatgpt)) | Documentation only |
+
+On the Claude Free plan you can add one custom connector, and on Team and Enterprise plans an Owner adds it. There is no supported way to add Cappy's local server from a phone.
+
+## Step 1: read EditBay's video-director skill
+
+EditBay needs no account. Add it, then ask your agent to load the skill the server names first.
 
 Claude Code:
 
 ```sh
-claude mcp add --transport http tool-library http://127.0.0.1:8765/mcp
+claude mcp add --transport http editbay https://editbay.uppercut-labs.com/mcp
 claude mcp list
 ```
 
 Codex CLI:
 
 ```sh
-codex mcp add tool-library --url http://127.0.0.1:8765/mcp
+codex mcp add editbay --url https://editbay.uppercut-labs.com/mcp
 codex mcp list
 ```
 
-Claude Code adds the server for the current folder only (its default `local` scope), so run Claude Code from the same folder. Codex adds it to your Codex settings for every folder. Inside a session, `/mcp` lists connected servers in both clients.
+`claude mcp list` should show `editbay` with `✔ Connected`. Start a new session and ask:
 
-## Step 4: call it and check the answer
+> Use the EditBay MCP server. Call get_skill for the skill named video-director. In one sentence, say what that skill is for, and name the tool you called.
 
-Start a new session and ask:
+Check two things:
 
-> Using the tool-library MCP server, is the hedge trimmer in the library right now, and how many days can I borrow it? Answer in one sentence and name the tool you called.
+1. The client shows a call to `get_skill` (it may call `list_skills` first).
+2. The answer describes an editing runbook and mentions no local file it claims to have changed. EditBay only reads.
 
-Check three things:
+Then remove it when you are done with this step:
 
-1. The client shows a call to `search_tools` or `get_tool`. Claude Code may first load the tool with its tool search; that is normal.
-2. The answer says the hedge trimmer **is available** and the loan is **14 days**.
-3. The answer mentions no shelf, bin or staff note.
+```sh
+claude mcp remove editbay
+codex mcp remove editbay
+```
 
-Write down the client and model you used. In our tests a small model sometimes answered without calling the tool and made something up. An answer without a tool call is not a passing check.
+## Step 2: read Cappy's hosted guidance
 
-## Step 5: check one failure
+Cappy's hosted server is the read-only half of the same product. Add `https://cappy.uppercut-labs.com/mcp` the same way, under the name `cappy-docs`.
 
 Ask:
 
-> Using the tool-library MCP server: first, reserve the cordless drill for me. Second, call get_tool with the id exactly "Hedge Trimmer!!" and quote the server's reply.
+> Use the cappy-docs MCP server. Call read_guide or read_skill and tell me, in one sentence, whether this server can record my screen.
 
-Expected:
+The answer should say that this hosted server cannot record your screen. The tool it calls is one of `search_docs`, `read_guide`, `read_skill` or `setup_cappy`. All four only read. Then remove `cappy-docs`.
 
-- **Reserve:** the client finds no tool that can do it and says so. This server has no tool that changes anything, and if a client tries one anyway, the server answers `Unknown tool`.
-- **Bad ID:** the server replies `id is not a valid tool ID. Use search_tools to list IDs.` and the client reports it as an error.
+## Step 3: Cappy on your computer
 
-You can also see the server refuse a web page. A website could try to reach a server on your computer through your browser, so the server rejects any request that carries a browser `Origin` header:
-
-```sh
-curl -s -o /dev/null -w "%{http_code}\n" -X POST http://127.0.0.1:8765/mcp \
-  -H "Content-Type: application/json" -H "Origin: https://example.com" \
-  -d '{"jsonrpc":"2.0","id":1,"method":"tools/list"}'
-```
-
-It prints `403`. The server also listens only on `127.0.0.1`, so other computers on your network cannot reach it at all.
-
-## Step 6: undo
-
-Remove the connection, then stop the server with Ctrl+C in its terminal:
+Do this only with a game folder you are allowed to capture. Install Cappy in that project (Cappy 1.0.2 or newer; the snapshot used `@uppercut-labs/cappy` 1.0.3):
 
 ```sh
-claude mcp remove tool-library
-codex mcp remove tool-library
+npm install --save-dev @uppercut-labs/cappy
+npx @uppercut-labs/cappy --version
 ```
 
-Check that it is gone: `claude mcp list` or `codex mcp list` no longer shows `tool-library`, and a new session has no `tool-library` tools. You can delete the `mcp-tool-library` folder. The example stored nothing anywhere else.
+The launch command from Cappy's MCP page is `cappy mcp -C` followed by the game directory. In a client's config, that looks like this. Replace the sample directory with the absolute path of the game that contains `cappy.config.json`:
 
-If you forget to remove it, the client keeps the entry and reports that it cannot connect while the server is stopped. Nothing else breaks, and the remove command still works later.
+```json
+{
+  "mcpServers": {
+    "cappy": {
+      "command": "npx",
+      "args": ["@uppercut-labs/cappy", "mcp", "-C", "/absolute/path/to/game"]
+    }
+  }
+}
+```
+
+Put the OBS password in the server process environment, using the variable named in `obs.passwordEnv`. Leave it out of the JSON and out of anything you paste to the agent.
+
+Before the first recording, the agent should ask you to confirm the OBS scene. A real capture needs a visible game, a running OBS, a prepared scene, and FFmpeg. Start with `cappy_doctor`, then `cappy_scenarios`. Those tools act (they can write the workspace, and scenarios launches the game), and they record nothing.
+
+When you are ready to throw a capture away, call `cappy_clean` first. It previews the cleanup. Call `cappy_delete` only after you have read that report, and only with `confirmDelete` set to true.
+
+Removing the local server means deleting that config entry and restarting the client. Stopping the process stops the tools. Cappy's files stay in the project until you delete them on purpose.
+
+## The safety difference
+
+EditBay, and Cappy's hosted server, answer over HTTPS and only read. They never see your disk, your OBS password or your game. You can connect them to learn the shape of an MCP tool.
+
+Cappy's local server is the other kind. You start it with your project folder. Its acting tools can launch that game and write capture files there. `cappy_delete` can remove Cappy-managed files. Give that server only the folder you mean, and require a question before a recording or a delete.
 
 ## Make your own
 
-Now give your own project one MCP tool. Your agent can read `server.mjs` with you and adapt it.
+Now give your own project one MCP tool. Your agent can use what you just saw: a hosted server that only reads, and a local server that acts only with a clear confirm.
 
-1. **Choose one question an agent should answer from your project**, using data your project already shows publicly. "Which books am I reading?" is a good size. Start read-only.
+1. **Choose one question an agent should answer from your project**, using data your project already shows publicly. Start read-only.
 2. **List the fields that may leave the server**, and return only those.
-3. **Describe the tool for the model**: a clear name, a description, and an input schema with a description for each argument. Add an output schema if the result is structured.
+3. **Describe the tool for the model**: a clear name, a description, and an input schema with a description for each argument.
 4. **Fail clearly**: a wrong input returns a short error that says what to do instead, without repeating the input back. Never ask for, accept, log or return a password, key or token.
-5. **Keep it local while you learn**: listen on `127.0.0.1` and reject browser origins, as the example does.
-6. **Connect, call, break, undo**: repeat steps 3 to 6 against your own server.
+5. **Keep a local server on your own machine while you learn**, and keep a hosted server limited to public data.
+6. **Connect, call, break, undo**: repeat the checks above against your own server.
 
-You can keep the example's no-dependency style or use an official MCP SDK (for example `@modelcontextprotocol/sdk` for TypeScript). The SDK handles the protocol for you; the choices above are still yours.
-
-Actions that change things, such as reserving a tool or posting a message, need more care: a separate tool for each action, your explicit approval for each one, and a real sign-in on any server other people can reach. Leave them for after this level.
-
-To use your server from Claude or ChatGPT on the web, it needs a public HTTPS address. Anyone who has the address of a server without sign-in can call it, so serve only public data that way. Level 3 does not require it: a local connection in Claude Code, Codex or Grok Build is enough.
+Actions that change things need more care: a separate tool for each action, your explicit approval for each one, and a real sign-in on any server other people can reach. Cappy shows one version of that split: `cappy_clean` previews, and `cappy_delete` is the tool that deletes.
 
 ## Record your result
 
-Phase 3 counts an MCP capability when a real client calls **your own** server's tool, the answer is checked, one failure is checked, and you confirm it. Practising with the example server does not count on its own. Your agent saves a short note in the `agent-mcp` step of your private progress file, for example:
+Phase 3 counts an MCP capability when a real client calls **your own** server's tool, the answer is checked, one failure is checked, and you confirm it. Practising with EditBay or Cappy does not count on its own. Your agent saves a short note in the `agent-mcp` step of your private progress file, for example:
 
 ```json
 {
@@ -197,12 +213,12 @@ Phase 3 counts an MCP capability when a real client calls **your own** server's 
 
 No passwords, keys, tokens, logs or private data go in that file.
 
-## Versions and limits
+## Where these facts come from
 
-- **Protocol version.** The example speaks MCP revision `2025-11-25`, the version every client listed above uses, and also accepts `2025-06-18` and `2025-03-26`. The newest specification, [`2026-07-28`](https://modelcontextprotocol.io/specification/2026-07-28/basic/transports/streamable-http), removes the opening handshake that the example uses. Clients that support both revisions fall back to the handshake automatically. A client that supports only `2026-07-28` cannot use this example.
-- **Transport.** Streamable HTTP, answering each request with one JSON response. The server keeps no sessions, opens no event stream (it answers `GET` with 405), accepts requests up to 32 KB, and allows 120 requests a minute.
-- **Node.js** 20 or later. Checked with Node.js 26.
-- **Checked on November 8, 2026** with Claude Code 2.1.286, Codex CLI 0.159.2, the MCP Inspector 2.14.0 and the official TypeScript SDK client 1.32.2. Grok Build, VS Code and the chat apps are described from their documentation, not tested here. Clients change often; check the linked docs if a command differs.
+- **EditBay** commit `3ba1d7b95984687fba3d09104d2ce79c8281b708`. Address `https://editbay.uppercut-labs.com/mcp`, transport Streamable HTTP, authentication none. Server name `editbay`, version `0.1.0`, in the snapshot.
+- **Cappy** commit `9805b358adf4f7b4836f33fcee614a627371b820`. Hosted address `https://cappy.uppercut-labs.com/mcp`, Streamable HTTP, no account or token, server name `cappy-guidance`, version `1.0.3`. Local launch `cappy mcp -C` and a game folder, transport stdio, OBS password from the environment.
+- **Tool lists** are the `tools/list` results in `snapshots/editbay-hosted.json`, `snapshots/cappy-hosted.json` and `snapshots/cappy-local.json`, recorded December 4, 2026 (America/Chicago). The local list came from `@uppercut-labs/cappy` 1.0.3.
+- **Clients** change often. If an add or remove command differs, follow the linked docs.
 
 ## Spotlight: dvn, a personal plugin you can connect today
 

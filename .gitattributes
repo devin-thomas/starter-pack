@@ -1,15 +1,14 @@
 # Text is stored and checked out with LF on every platform, whatever core.autocrlf says,
 # so working-tree bytes equal the git blobs that starterpack.lock.json and the dvn.json
-# declarations record. A nested .gitattributes can still set eol per file; the only one
-# today is in the vendored desktop starter (skills/desktop-app/starters/), which keeps its
-# Windows scripts CRLF on checkout. The lock scripts hash files as git stores them, so
-# those files still verify.
+# declarations record. A nested .gitattributes can still set eol per file; the only ones
+# today are in the vendored desktop starter (desktop/ and skills/desktop-app/starters/),
+# which keeps its Windows scripts CRLF on checkout. The lock scripts hash files as git
+# stores them, so those files still verify.
 * text=auto eol=lf
 
 # Binary files.
 *.png binary
 *.jpg binary
-*.tgz binary
 
 # Preserve vendored bytes and their recorded hashes across operating systems.
 public/icons/** -text whitespace=cr-at-eol

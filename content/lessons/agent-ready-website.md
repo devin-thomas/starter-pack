@@ -8,7 +8,7 @@ label: PHASE 03 / LEVEL 1
 summary: Help an AI agent find your public pages, answer from them with a link, and leave out anything you have not published.
 route: /phases/3/agent-ready-website
 status: current
-updated: 2026-11-08
+updated: 2026-12-04
 ---
 
 # Level 1: Make your website agent-ready
@@ -126,15 +126,24 @@ Save only these short notes, never logs, keys or private data. This readiness mi
 
 ## See it in an example
 
-The [Lantern Street Tool Library](/examples/agent-ready-website/) is a small fictional site made for this lesson. Look at:
+[Song2Vid](https://song2vid.pages.dev/) is a free app for Mac and Windows that turns one song and one image into an MP4 video. Song2Vid was planned and built in public with the [Starter Pack](https://starter.uppercut-labs.com) course (Phase 2). The claims in this section match the README and SPEC of [song2vid-app](https://github.com/devin-thomas/song2vid-app) at commit `599e3bcb51c8823a17784989e37724c18ed6ddc2`, and the site those files describe.
 
-- the HTML of each page, its canonical link and its visible updated date;
-- its `llms.txt`, `sitemap.xml`, the Markdown copy of each page and the two JSON files, linked at the bottom of every page;
-- `/examples/agent-ready-website/rules`, an old address that redirects to the borrowing page, and `/examples/agent-ready-website/summer-hours`, a withdrawn page that returns 410 Gone;
-- the "open now" badge on the home page, which only a browser running scripts shows, while the opening hours it is based on are plain text;
-- what is missing. Its source holds an unpublished draft announcement and internal notes about each tool, and none of it appears in any page or file.
+The download site is the Level 1 pass in SPEC section 20. Its two HTML pages are the source. `scripts/build-site.py` makes the Markdown copies `index.md` and `docs.md`, plus `llms.txt` and `sitemap.xml`, from those pages. `scripts/check-site.sh` fails if any of them drift. The Agent Guide is the same text the installed command prints with `song2vid --skill`. `scripts/build-agent-md.sh` makes that copy.
 
-Because the example lives inside this site, its `llms.txt` and sitemap sit in its own folder and this site's `robots.txt` points to that sitemap. Put yours at your own site's root.
+Release 1.1.0 added the command and published the Agent Guide. The current release is 1.2.0. The home page says Song2Vid is free, that a Mac needs macOS 14 or later and a PC needs Windows 10 or 11 (64-bit), and that the version is 1.2.0. The repository licence is MIT.
+
+[The site](https://song2vid.pages.dev/) and [the docs page](https://song2vid.pages.dev/docs/) are the two HTML pages. [The sitemap](https://song2vid.pages.dev/sitemap.xml) lists both. `llms.txt`, the Markdown copies `index.md` and `docs.md`, and the Agent Guide are files an agent fetches, so their addresses are here to copy:
+
+```text
+https://song2vid.pages.dev/
+https://song2vid.pages.dev/llms.txt
+https://song2vid.pages.dev/index.md
+https://song2vid.pages.dev/docs.md
+https://song2vid.pages.dev/sitemap.xml
+https://song2vid.pages.dev/agent.md
+https://github.com/devin-thomas/song2vid-app/blob/599e3bcb51c8823a17784989e37724c18ed6ddc2/README.md
+https://github.com/devin-thomas/song2vid-app/blob/599e3bcb51c8823a17784989e37724c18ed6ddc2/SPEC.md
+```
 
 ## Go deeper when it helps
 
@@ -142,7 +151,7 @@ These are optional. Choose one only when your project needs it.
 
 - **Your framework's own tools.** Many site frameworks can generate sitemaps, canonical links and page metadata. Ask your agent to check your framework's current documentation before adding them by hand.
 - **Structured data.** Schema.org markup can describe things such as events, products or opening hours in a form search tools understand.
-- **A publication check.** A test that fails your build when a draft or internal field reaches the output, like the one behind this example.
+- **A publication check.** A test that fails your build when a generated file drifts, or when the output holds a file you did not list for publication.
 - **Uppercut Agent Native.** The released `@uppercut-labs/agent-native` package, version 1.1.0, describes an operation once and serves it as an HTTP API, a command or an MCP tool. It is the optional accelerator for Levels 2 to 4. It does not convert a website, and Level 1 does not need it.
 
 When your milestone is recorded, return to [Phase 3](/phases/3#choose-what-an-agent-should-do) to choose a command, API or MCP tool for your project.
