@@ -2,9 +2,11 @@
 
 The `starterpack` Claude Code plugin bundles existing public skills. It does not relicense the Starter Pack course or the work of the skills' authors.
 
+Every public skill, including the Starter Pack companion (`starter-pack`) and Computer Setup (`computer-setup`), is edited only in [devin-thomas/skills](https://github.com/devin-thomas/skills), and its release command generates the copies this repository serves and bundles. Do not edit a skill file here: change it in `devin-thomas/skills` and take the release.
+
 | Source | Material | Revision |
 | --- | --- | --- |
-| `devin-thomas/starter-pack` | The Starter Pack companion and Computer Setup | This repository; versions are listed in `public/skills/versions.json` |
+| `devin-thomas/skills` | The Starter Pack companion and Computer Setup, edited only in `devin-thomas/skills` (`starter-pack/` and `computer-setup/`) | The copies in this repository's `public/skills/<id>/current/` are the last ones published here; versions are listed in `public/skills/versions.json` |
 | `devin-thomas/skills` | Twenty-six public skills with their references, assets, templates and scripts, including Grill to Build, Quick Build and Kits | `995f716ed92bcffed082ac607abcd30d9b9870b1` (Grill to Build 1.2.0, the prerequisite scout) |
 | `devin-thomas/vid-chopper` | The `vidchopper-cli` skill and its supporting files | `428963b6db87e47f98209c92bc59aca41b5f997a` |
 
