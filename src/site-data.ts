@@ -1,9 +1,3 @@
-export type SkillPackage = {
-  readonly registry: "npm";
-  readonly name: string | null;
-  readonly skillPath: string;
-};
-
 export type SkillPrerequisite = {
   readonly skillId?: string;
   readonly platform?: string;
@@ -11,26 +5,68 @@ export type SkillPrerequisite = {
   readonly reason?: string;
 };
 
-export type SkillEntry = {
+/** How a product that ships a skill is installed (SPEC: pointer entries). */
+export type InstallKind =
+  | "pypi"
+  | "npm"
+  | "app-download"
+  | "plugin-marketplace"
+  | "repository";
+
+export type ProductInstall = {
+  readonly kind: InstallKind;
+  readonly text: string;
+  readonly url: string;
+};
+
+export type ProductSkill = {
   readonly id: string;
+  readonly repository: string;
+  readonly path: string;
+  readonly dvnSelector: string | null;
+  readonly hostedUrl: string | null;
+};
+
+/** The product behind a pointer entry or a retired skill. */
+export type ProductInfo = {
+  readonly id: string;
+  readonly title: string;
+  readonly summary: string;
+  readonly homepage: string;
+  readonly skills: readonly ProductSkill[];
+  readonly install: readonly ProductInstall[];
+};
+
+export type SkillKind = "skill" | "pointer" | "retired";
+
+/** One page of /skills/<id>: a catalog skill, a pointer entry or a retired id. */
+export type SkillEntry = {
+  readonly kind: SkillKind;
+  readonly id: string;
+  /** The page's address segment; always the id. */
   readonly slug: string;
   readonly title: string;
   readonly summary: string;
+  /** Empty for a pointer entry the overlay does not place in a category. */
   readonly category: string;
   readonly order: number;
-  /** Public source fields are absent for skills delivered only inside a package. */
-  readonly sourceRepo?: string;
-  readonly sourcePath?: string;
-  readonly sourceVersion: string | null;
-  readonly sourceRevision?: string;
-  readonly sourceRef?: string;
-  /** The package name stays null until the package is published. */
-  readonly package?: SkillPackage;
-  readonly public: boolean;
-  readonly ownedBy: string;
+  /** Catalog skills only. */
+  readonly version: string | null;
+  /** The repository the skill's files come from; catalog skills only. */
+  readonly source: string | null;
   readonly relatedSkills: readonly string[];
   readonly prerequisites: readonly SkillPrerequisite[];
-  readonly recommendationOnly: boolean;
+  /** The hosted file addresses of a catalog skill that has hosted files. */
+  readonly hosted: {
+    readonly current: string;
+    readonly versioned: string;
+  } | null;
+  /** The product for a pointer entry, or for a retired id. */
+  readonly product: ProductInfo | null;
+  /** The release that dropped a retired id. */
+  readonly retiredIn: string | null;
+  /** The dvn slugs (dvn.pw/<slug>) that serve this page's skills. */
+  readonly dvnSlugs: readonly string[];
 };
 
 export type SkillVideo = {
@@ -121,7 +157,10 @@ export type SkillRecommendationGroup = {
 };
 
 export type SiteSkills = {
+  /** Every page the catalog produces: catalog skills, pointer entries and retired ids. */
   readonly manifest: readonly SkillEntry[];
+  /** How many skills the starterpack plugin bundles. */
+  readonly bundledCount: number;
   readonly lessons: Readonly<Record<string, SkillLesson>>;
   readonly recommendations: readonly SkillRecommendationGroup[];
 };

@@ -63,9 +63,9 @@ npm run dev
 
 A few parts of the repository change in specific ways:
 
-- **Skills** are edited only in [devin-thomas/skills](https://github.com/devin-thomas/skills), including the Starter Pack companion and Computer Setup; its release command generates every copy this repository serves or bundles. Do not edit a file under `public/skills/` or `skills/` here. Released numbered folders under `public/skills/<id>/` are never edited.
+- **Skills** are edited only in [devin-thomas/skills](https://github.com/devin-thomas/skills), including the Starter Pack companion and Computer Setup. After a release there, run `npm run sync-skills -- <version>` on a new branch: it writes the plugin bundle, the lock, the skill catalog (`content/skills/catalog.generated.json`) and the hosted skill folders from that release, and makes one commit. Do not edit a generated file or a file under `public/skills/` or `skills/` here; `npm run check` fails if one differs from the recorded sync. Released numbered folders under `public/skills/<id>/` are never edited. [STARTERPACK-SOURCES.md](STARTERPACK-SOURCES.md) lists what the command writes.
 - **Startup packets** in `public/agent/packets/` are named by content hash and kept for learners who already started. After changing any packet source, run `npm run prepare:startup` and commit the new packet with the updated prompt.
-- **The plugin bundle** is rebuilt with `scripts/build-starterpack-plugin.mjs`, which records every bundled file in `starterpack.lock.json`.
+- **The plugin bundle** is written by the sync above, which records every bundled file in `starterpack.lock.json`.
 - **Starter Bot** reaches Claude through the Uppercut AI Gateway service binding; the site never holds a provider key.
 
 Changes merged to `main` deploy to the live site automatically. Releases are listed in [CHANGELOG.md](CHANGELOG.md).

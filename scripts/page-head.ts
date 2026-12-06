@@ -1,5 +1,6 @@
 import { spawnSync } from "node:child_process";
 import type { SiteData } from "../src/site-data";
+import { pageEntry } from "../src/skill-catalog";
 import { phase1Steps, stepPath } from "../src/flow";
 import siteOrigins from "../src/site-origin.json";
 
@@ -14,7 +15,7 @@ const pages: Record<string, [title: string, description: string, ...sources: str
   "/about": ["About this pack", "Why Devin Thomas put together Starter Pack and how it helps you build with an AI agent.", "content/pages/about.md"],
   "/contact": ["Feedback and project stories", "Share feedback, suggest a feature, or tell Uppercut Labs what you built.", "src/Feedback.tsx"],
   "/help/cloudflare-iphone": ["Deploy a static site to Cloudflare from your iPhone", "Put a static site online from your iPhone using Files, Safari, and Cloudflare.", "content/pages/cloudflare-iphone.md"],
-  "/skills": ["Skills", "Find and install agent skills for planning, building, maintaining, and shipping software.", "content/skills/manifest.json", "content/packages.json"],
+  "/skills": ["Skills", "Find and install agent skills for planning, building, maintaining, and shipping software.", "content/skills/catalog.generated.json", "content/packages.json"],
   "/skills/recommendations": ["Skill recommendations", "Browse third-party skills and resources that complement the Starter Pack collection.", "content/skills/recommendations.json"],
 };
 
@@ -36,14 +37,14 @@ export function addPageHead(template: string, route: string, data: SiteData) {
   const phase = data.phases.find(item => route === `/phases/${item.order}`);
   const step = phase1Steps.find(item => route === stepPath(item.key));
   const guide = data.styles.guides.find(item => route === item.route);
-  const skill = data.skills.manifest.find(item => route === `/skills/${item.slug}`);
+  const skill = route.startsWith("/skills/") ? pageEntry(data.skills.manifest, route.slice("/skills/".length)) : undefined;
   const lesson = data.lessons.find(item => route === item.route);
   const page = pages[route];
   const title = guide ? `${guide.title} Style Guide` : step?.title ?? phase?.title ?? lesson?.title ?? skill?.title ?? page?.[0];
   const description = guide?.humanSummary ?? (step ? `${step.what} ${step.why}` : undefined) ?? phase?.summary ?? lesson?.summary ?? skill?.summary ?? page?.[1];
   if (!title || !description) throw new Error(`Missing page metadata for ${route}`);
   const updated = guide?.updated ?? phase?.updated ?? lesson?.updated ?? (skill && data.skills.lessons[skill.id]?.updated);
-  const dateModified = updated ? new Date(updated).toISOString().slice(0, 10) : step ? sourceDate(["src/flow.ts"]) : page && sourceDate(page.slice(2));
+  const dateModified = updated ? new Date(updated).toISOString().slice(0, 10) : step ? sourceDate(["src/flow.ts"]) : page ? sourceDate(page.slice(2)) : skill ? sourceDate(["content/skills/catalog.generated.json"]) : undefined;
   const origin = siteOrigins.canonicalOrigin;
   const url = origin + route;
   const article = Boolean(phase || lesson || guide || skill || route === "/help/cloudflare-iphone");

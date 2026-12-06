@@ -90,23 +90,25 @@ test("readiness notes stay nonsecret and older harness records remain schema-val
 test("readiness guide, skills, version catalog, and setup manifest agree", async () => {
   const versions = JSON.parse(await readFile("public/skills/versions.json", "utf8"));
   const setup = JSON.parse(await readFile("public/setup/computer-setup.manifest.json", "utf8"));
-  const skills = JSON.parse(await readFile("content/skills/manifest.json", "utf8"));
+  const skills = JSON.parse(await readFile("content/skills/catalog.generated.json", "utf8"));
   assert.equal(setup.focused_guides.codex_readiness, "https://starter.uppercut-labs.com/setup/codex-readiness.md");
-  assert.equal(setup.skill_version, "1.1.3");
+  assert.equal(setup.skill_version, skills.skills.find((item: { id: string }) => item.id === "computer-setup").version);
   for (const skill of versions.skills) {
     const current = await readFile(`public${skill.current}`, "utf8");
     const numbered = await readFile(`public${skill.versioned}`, "utf8");
     assert.equal(current, numbered, `${skill.id} current and numbered skill contents match`);
-    // Grill to Build and Quick Build are imported byte for byte from devin-thomas/skills,
-    // which carries no version frontmatter; their course release number lives in versions.json.
-    if (skill.id !== "grill-to-build" && skill.id !== "quick-build")
-      assert.match(current, new RegExp(`^version: ${skill.version}$`, "m"));
+    // Skills carry no version frontmatter unless their author gave one; the release's version is the catalog's.
+    // The two course companions always declare theirs.
+    const frontmatter: string = /^---\n([\s\S]*?)\n---/.exec(current)?.[1] ?? "";
+    const declared: string | undefined = /^version: (\S+)$/m.exec(frontmatter)?.[1];
+    if (declared !== undefined) assert.equal(declared, skill.version, `${skill.id} frontmatter version matches the catalog`);
+    if (skill.id === "starter-pack" || skill.id === "computer-setup") assert.ok(declared, `${skill.id} declares its version`);
   }
   for (const id of ["starter-pack", "computer-setup"]) {
     const entry = skills.skills.find((item: { id: string }) => item.id === id);
     const release = versions.skills.find((item: { id: string }) => item.id === id);
     assert.ok(entry && release, `${id} is present in both skill catalogs`);
-    assert.equal(entry.sourceVersion, release.version);
+    assert.equal(entry.version, release.version);
   }
 });
 

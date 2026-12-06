@@ -2,16 +2,45 @@
 
 The `starterpack` Claude Code plugin bundles existing public skills. It does not relicense the Starter Pack course or the work of the skills' authors.
 
-Every public skill, including the Starter Pack companion (`starter-pack`) and Computer Setup (`computer-setup`), is edited only in [devin-thomas/skills](https://github.com/devin-thomas/skills), and its release command generates the copies this repository serves and bundles. Do not edit a skill file here: change it in `devin-thomas/skills` and take the release.
+Every public skill, including the Starter Pack companion (`starter-pack`) and Computer Setup (`computer-setup`), is edited only in [devin-thomas/skills](https://github.com/devin-thomas/skills). Its release command publishes a distribution artifact, and this repository takes everything it serves and bundles from that artifact. Do not edit a skill file here.
 
-| Source | Material | Revision |
-| --- | --- | --- |
-| `devin-thomas/skills` | The Starter Pack companion and Computer Setup, edited only in `devin-thomas/skills` (`starter-pack/` and `computer-setup/`) | The copies in this repository's `public/skills/<id>/current/` are the last ones published here; versions are listed in `public/skills/versions.json` |
-| `devin-thomas/skills` | Twenty-six public skills with their references, assets, templates and scripts, including Grill to Build, Quick Build and Kits | `995f716ed92bcffed082ac607abcd30d9b9870b1` (Grill to Build prerequisite scout) |
-| `devin-thomas/vid-chopper` | The `vidchopper-cli` skill and its supporting files | `428963b6db87e47f98209c92bc59aca41b5f997a` |
+<!-- sync-skills:start -->
+The plugin bundles the 29 skills committed here before the first sync, taken unmodified (plugin version 1.8.0). `npm run sync-skills -- <version>` rewrites this block, the plugin version, the skill ids in `.claude-plugin/plugin.json` and the lock.
 
-The plugin contains the 29 skills of the public catalog. Its Grill to Build and Quick Build are byte-identical to the copies the site serves at `/skills/grill-to-build/current/` and `/skills/quick-build/current/`. The Phase 2 course rules for planning are in the [Phase 2 planning reference](https://starter.uppercut-labs.com/phases/2/planning), not in a skill. No bundled skill is modified; the `/starterpack:start` command is the only file written for the plugin.
+| Source | Skills |
+| --- | --- |
+| `devin-thomas/starter-pack` | 2 |
+| `devin-thomas/skills` | 26 |
+| `devin-thomas/vid-chopper` | 1 |
 
-[`starterpack.lock.json`](starterpack.lock.json) records every bundled file by its Git blob hash, the id `git add` stores, so a checkout's line endings do not change it. `npm run check` re-hashes every bundled file against it. `scripts/build-starterpack-plugin.mjs` rebuilds the bundle from local checkouts of the pinned revisions; it never runs at install time, and installing the plugin does not update sources or install software.
+Release 1.8.0: committed here without an artifact; the next sync replaces it with a published one.
+<!-- sync-skills:end -->
+
+## Take a skills release
+
+After a release of `devin-thomas/skills` is published:
+
+```sh
+git switch -c sync-skills-<version>
+npm ci
+npm run sync-skills -- <version>
+npm run check
+```
+
+`npm run sync-skills -- <version>` downloads `skills-distribution-<version>.tgz` from the GitHub release, checks its SHA-256, and writes:
+
+- the plugin's `skills/` tree and [`starterpack.lock.json`](starterpack.lock.json);
+- the plugin version and `bundledSkillIds` in `.claude-plugin/plugin.json`;
+- `content/skills/catalog.generated.json`, the one list of skills, pointer entries and retired ids that the site, `skills.json`, `skills.md` and the MCP `list_skills` tool read;
+- `public/skills/<id>/<version>/` and `public/skills/<id>/current/` for each hosted skill, and `public/skills/versions.json`;
+- the Computer Setup version in `public/setup/computer-setup.manifest.json`, the Phase 1 startup packet, the block above, and `skills-release.json`, which records the release, the artifact's SHA-256 and a digest of the generated files.
+
+It then makes one commit, `Sync skills <version>`. Open a pull request from that branch. Running it again changes nothing, and `npm run sync-skills -- <version> --verify` checks a checkout against the release without writing.
+
+Version folders already committed under `public/skills/<id>/<version>/` are never edited: the sync stops if the artifact disagrees with one. Page text that is not in a skill, such as the lesson for each skill page, stays hand-written in `content/skills/<id>.md`. The page-only fields of a pointer entry (where it sits on the skills page, its compatibility list) are in `content/skills/overlay.json`, which cannot add or remove an entry.
+
+Its Grill to Build and Quick Build are byte-identical to the copies the site serves at `/skills/grill-to-build/current/` and `/skills/quick-build/current/`. The Phase 2 course rules for planning are in the [Phase 2 planning reference](https://starter.uppercut-labs.com/phases/2/planning), not in a skill. No bundled skill is modified; the `/starterpack:start` command is the only file written for the plugin.
+
+[`starterpack.lock.json`](starterpack.lock.json) records every bundled file by its Git blob hash, the id `git add` stores, so a checkout's line endings do not change it. `npm run check` re-hashes every bundled file against it. Installing the plugin never runs the sync, never updates sources and never installs software.
 
 Each source's license and notices apply as provided in its repository. The Starter Pack [LICENSE](LICENSE) governs the course. The plugin contains no keys, personal progress, private settings or machine-specific paths.
