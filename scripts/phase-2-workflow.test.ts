@@ -141,7 +141,7 @@ test("one Grill to Build and one Quick Build: the reusable skills plus one plann
   const versions = JSON.parse(await text("public/skills/versions.json"));
   for (const id of ["grill-to-build", "quick-build"]) {
     const entry = versions.skills.find((skill: { id: string }) => skill.id === id);
-    const version = { "grill-to-build": "1.2.0", "quick-build": "1.1.0" }[id];
+    const version = JSON.parse(await text("content/skills/catalog.generated.json")).skills.find((skill: { id: string }) => skill.id === id).version;
     assert.deepEqual(entry, {
       id, version,
       current: `/skills/${id}/current/SKILL.md`, versioned: `/skills/${id}/${version}/SKILL.md`,
@@ -172,5 +172,5 @@ test("one Grill to Build and one Quick Build: the reusable skills plus one plann
   assert.ok(directory.includes("## /phases/2/planning.md"));
   assert.ok(templates.includes("(https://starter.uppercut-labs.com/phases/2/planning.md)"));
   const content = await text("scripts/content.ts");
-  assert.match(content, /\["starter-pack", "computer-setup", "grill-to-build", "quick-build"\]/);
+  assert.match(content, /for \(const skill of generatedCatalog\.skills\)[\s\S]*?cp\(`public\/skills\/\$\{skill\.id\}\/current`/, "every hosted skill is also served at /skills/<id>/");
 });

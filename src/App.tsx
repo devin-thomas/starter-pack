@@ -11,10 +11,13 @@ import { CopyText } from "./CopyText";
 import siteOrigins from "./site-origin.json";
 import { Feedback } from "./Feedback";
 import {
+  installKindLabel,
+  isCommandStep,
   skillHosts,
   skillInstallation,
   skillsPackageUrl,
 } from "./skill-installation";
+import { pageEntry } from "./skill-catalog";
 import type { SkillHost, SkillInstallation } from "./skill-installation";
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import { GuidedPhase, GuidedStart } from "./Guided";
@@ -37,7 +40,9 @@ import type { IconName } from "./Icons";
 import type {
   LessonEntry,
   PackageEntry,
+  ProductInstall,
   PhaseEntry,
+  ProductSkill,
   RecommendationEntry,
   SiteData,
   SiteSkills,
@@ -157,7 +162,7 @@ type SkillInstallProps = {
 
 type SkillPageProps = {
   readonly entry: SkillEntry;
-  readonly lesson: SkillLesson;
+  readonly lesson: SkillLesson | undefined;
   readonly manifest: readonly SkillEntry[];
   readonly lessons: Readonly<Record<string, SkillLesson>>;
 };
@@ -193,7 +198,7 @@ type CopyStatus = "idle" | "copied" | "failed";
 
 type ResolvedSkillPage = {
   readonly entry: SkillEntry;
-  readonly lesson: SkillLesson;
+  readonly lesson: SkillLesson | undefined;
 };
 
 function Prompt({
@@ -711,23 +716,80 @@ const categoryLabels: Readonly<Record<string, string>> = {
   fun: "Fun",
 };
 
+function ProductInstallSteps({
+  steps,
+}: {
+  readonly steps: readonly ProductInstall[];
+}): ReactElement {
+  return (
+    <>
+      {steps.map(
+        (step: ProductInstall): ReactElement => (
+          <div key={`${step.kind}:${step.text}`} className="product-install">
+            <h3>{installKindLabel(step.kind)}</h3>
+            {isCommandStep(step) ? (
+              <>
+                <pre className="skill-command">
+                  <code>{step.text}</code>
+                </pre>
+                <CopyText
+                  key={step.text}
+                  text={step.text}
+                  label="Terminal command"
+                  buttonLabel="Copy command"
+                  copiedLabel="Command copied"
+                  disclosureLabel="Read or select the command"
+                  instruction="Run in your project folder."
+                />
+              </>
+            ) : (
+              <p>{step.text}</p>
+            )}
+            <p>
+              {/\.(md|json|txt)$/i.test(step.url) ? (
+                <>
+                  Install details: <code>{step.url}</code>
+                </>
+              ) : (
+                <ExternalLink href={step.url}>
+                  Install details
+                  <Icon name="arrow-up-right" size={12} />
+                </ExternalLink>
+              )}
+            </p>
+          </div>
+        ),
+      )}
+    </>
+  );
+}
+
 function SkillInstall({ entry }: SkillInstallProps): ReactElement {
   const [host, setHost]: [SkillHost, Dispatch<SetStateAction<SkillHost>>] =
     useState<SkillHost>("codex");
   const installation: SkillInstallation = skillInstallation(entry, host);
+  const product: SkillEntry["product"] =
+    entry && entry.kind !== "skill" ? entry.product : null;
   return (
     <section id="get-skills" className="content-section skill-install">
       <h2>
         {entry ? `Get ${entry.title}` : "Get the skills with Uppercut Labs"}
       </h2>
-      <p>{curly(installation.description)}</p>
+      <p>{installation.description}</p>
       <p>
-        <ExternalLink href={skillsPackageUrl}>
-          Meet @uppercut-labs/skills on npm
-          <Icon name="arrow-up-right" size={12} />
-        </ExternalLink>
+        {product ? (
+          <ExternalLink href={product.homepage}>
+            Visit {product.title}
+            <Icon name="arrow-up-right" size={12} />
+          </ExternalLink>
+        ) : (
+          <ExternalLink href={skillsPackageUrl}>
+            Meet @uppercut-labs/skills on npm
+            <Icon name="arrow-up-right" size={12} />
+          </ExternalLink>
+        )}
       </p>
-      {entry && !entry.package && (
+      {entry && entry.kind === "skill" && (
         <label className="skill-host">
           Your agent
           <select
@@ -750,22 +812,28 @@ function SkillInstall({ entry }: SkillInstallProps): ReactElement {
           </select>
         </label>
       )}
-      <pre className="skill-command">
-        <code>{installation.command}</code>
-      </pre>
-      <CopyText
-        key={installation.command}
-        text={installation.command}
-        label="Terminal command"
-        buttonLabel="Copy command"
-        copiedLabel="Command copied"
-        disclosureLabel="Read or select the command"
-        instruction={
-          entry
-            ? "Run in your project folder."
-            : "Run in your terminal to browse available skills."
-        }
-      />
+      {product ? (
+        <ProductInstallSteps steps={product.install} />
+      ) : (
+        <>
+          <pre className="skill-command">
+            <code>{installation.command}</code>
+          </pre>
+          <CopyText
+            key={installation.command}
+            text={installation.command}
+            label="Terminal command"
+            buttonLabel="Copy command"
+            copiedLabel="Command copied"
+            disclosureLabel="Read or select the command"
+            instruction={
+              entry
+                ? "Run in your project folder."
+                : "Run in your terminal to browse available skills."
+            }
+          />
+        </>
+      )}
       {!entry && (
         <p className="muted">
           To install one, use{" "}
@@ -773,8 +841,8 @@ function SkillInstall({ entry }: SkillInstallProps): ReactElement {
             npx @uppercut-labs/skills add &lt;skillname&gt; --host &lt;host&gt;
             --project .
           </code>
-          . Each skill page has a ready-to-copy command. Cappy ships separately
-          in its own package.
+          . Each skill page has a ready-to-copy command. Skills that ship with a
+          product give that product's install steps on their own page.
         </p>
       )}
       <h3>Install with your agent</h3>
@@ -793,6 +861,70 @@ function SkillInstall({ entry }: SkillInstallProps): ReactElement {
   );
 }
 
+/** The folder of a product's skill on GitHub (the repository itself for a SKILL.md at its root). */
+function skillFolderUrl(skill: ProductSkill): string {
+  const folder: string = skill.path.replace(/\/?SKILL\.md$/, "");
+  return folder === ""
+    ? `https://github.com/${skill.repository}`
+    : `https://github.com/${skill.repository}/tree/HEAD/${folder}`;
+}
+
+function SkillSource({ entry }: { readonly entry: SkillEntry }): ReactElement {
+  const product: SkillEntry["product"] = entry.product;
+  return (
+    <section className="skill-meta-section skill-source">
+      <h2>Source</h2>
+      {product ? (
+        <>
+          <p>
+            {entry.title} ships with{" "}
+            <ExternalLink href={product.homepage}>
+              {product.title}
+              <Icon name="arrow-up-right" size={13} />
+            </ExternalLink>
+            . Its skill files live in the product's own repository.
+          </p>
+          <ul>
+            {product.skills.map(
+              (skill: ProductSkill): ReactElement => (
+                <li key={skill.id}>
+                  <code>{skill.id}</code>
+                  {": "}
+                  <ExternalLink href={skillFolderUrl(skill)}>
+                    {skill.repository}
+                    <Icon name="arrow-up-right" size={13} />
+                  </ExternalLink>
+                  {skill.hostedUrl && (
+                    <>
+                      {", skill file "}
+                      <code>{skill.hostedUrl}</code>
+                    </>
+                  )}
+                </li>
+              ),
+            )}
+          </ul>
+        </>
+      ) : (
+        <p>
+          Canonical implementation:{" "}
+          <ExternalLink
+            href={
+              entry.source === "devin-thomas/skills"
+                ? `https://github.com/devin-thomas/skills/tree/main/${entry.id}`
+                : `https://github.com/${entry.source}`
+            }
+          >
+            {entry.source}
+            <Icon name="arrow-up-right" size={13} />
+          </ExternalLink>
+          {entry.version && <span className="metadata"> v{entry.version}</span>}
+        </p>
+      )}
+    </section>
+  );
+}
+
 function SkillPage({
   entry,
   lesson,
@@ -801,11 +933,14 @@ function SkillPage({
 }: SkillPageProps): ReactElement {
   const relatedEntries: readonly SkillEntry[] = entry.relatedSkills
     .map((id: string): SkillEntry | undefined =>
-      manifest.find((skill: SkillEntry): boolean => skill.id === id),
+      manifest.find(
+        (skill: SkillEntry): boolean =>
+          skill.kind === "skill" && skill.id === id,
+      ),
     )
     .filter(
       (skill: SkillEntry | undefined): skill is SkillEntry =>
-        skill !== undefined && skill.public && !skill.recommendationOnly,
+        skill !== undefined,
     );
   const skillPrereqs: readonly SkillPrerequisite[] = entry.prerequisites.filter(
     (prerequisite: SkillPrerequisite): boolean => Boolean(prerequisite.skillId),
@@ -817,7 +952,12 @@ function SkillPage({
 
   return (
     <>
-      <PageHeading title={entry.title} description={curly(entry.summary)} />
+      <PageHeading title={entry.title} description={entry.summary} />
+      {entry.kind === "retired" && entry.product && (
+        <p className="muted" role="note">
+          {`${entry.id} left the Uppercut Labs skills catalog in ${entry.retiredIn}. It ships with ${entry.product.title}, which is where to get it now.`}
+        </p>
+      )}
       <section
         className="skill-handoff"
         aria-label="Use this skill with your agent"
@@ -830,12 +970,18 @@ function SkillPage({
           copiedLabel="Lesson prompt copied"
           disclosureLabel="Read or select the lesson prompt"
         />
-        <ExternalLink href={`https://dvn.pw/${entry.slug}`}>
-          Use with dvn
-        </ExternalLink>
+        {entry.dvnSlugs.map(
+          (slug: string): ReactElement => (
+            <ExternalLink key={slug} href={`https://dvn.pw/${slug}`}>
+              {entry.dvnSlugs.length > 1
+                ? `Use ${slug} with dvn`
+                : "Use with dvn"}
+            </ExternalLink>
+          ),
+        )}
       </section>
       <SkillInstall entry={entry} />
-      {lesson.video && (
+      {lesson?.video && (
         <div className="skill-video">
           <video controls src={lesson.video.url}>
             {lesson.video.title && (
@@ -844,10 +990,12 @@ function SkillPage({
           </video>
         </div>
       )}
-      <article
-        className="prose"
-        dangerouslySetInnerHTML={{ __html: lesson.html }}
-      />
+      {lesson && (
+        <article
+          className="prose"
+          dangerouslySetInnerHTML={{ __html: lesson.html }}
+        />
+      )}
       {platformPrereqs.length > 0 && (
         <section className="skill-meta-section">
           <h2>Compatibility</h2>
@@ -875,14 +1023,13 @@ function SkillPage({
               <ul>
                 {skillPrereqs.map((p: SkillPrerequisite): ReactElement => {
                   const linked: SkillEntry | undefined = manifest.find(
-                    (skill: SkillEntry): boolean => skill.id === p.skillId,
+                    (skill: SkillEntry): boolean =>
+                      skill.kind === "skill" && skill.id === p.skillId,
                   );
                   return (
                     <li key={p.skillId}>
-                      {linked && lessons[linked.id] ? (
+                      {linked ? (
                         <a href={`/skills/${linked.slug}`}>{linked.title}</a>
-                      ) : linked ? (
-                        <strong>{linked.title}</strong>
                       ) : (
                         p.skillId
                       )}
@@ -900,12 +1047,7 @@ function SkillPage({
                 {relatedEntries.map(
                   (s: SkillEntry): ReactElement => (
                     <li key={s.id}>
-                      {lessons[s.id] ? (
-                        <a href={`/skills/${s.slug}`}>{s.title}</a>
-                      ) : (
-                        <strong>{s.title}</strong>
-                      )}{" "}
-                      — {curly(s.summary)}
+                      <a href={`/skills/${s.slug}`}>{s.title}</a> — {s.summary}
                     </li>
                   ),
                 )}
@@ -914,48 +1056,7 @@ function SkillPage({
           )}
         </section>
       )}
-      <section className="skill-meta-section skill-source">
-        <h2>Source</h2>
-        {entry.package ? (
-          <p>
-            Ships with the{" "}
-            {entry.package.name ? (
-              <a
-                href={`https://www.npmjs.com/package/${entry.package.name}`}
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                {entry.package.name}
-                <Icon name="arrow-up-right" size={13} />
-                <span className="sr-only"> (opens in a new tab)</span>
-              </a>
-            ) : (
-              entry.title
-            )}{" "}
-            npm package at <code>{entry.package.skillPath}</code>.
-            {!entry.package.name && " The package is not published yet."}
-            {entry.sourceVersion && (
-              <span className="metadata"> v{entry.sourceVersion}</span>
-            )}
-          </p>
-        ) : (
-          <p>
-            Canonical implementation:{" "}
-            <a
-              href={`https://github.com/${entry.sourceRepo}/tree/${entry.sourceRef}/${(entry.sourcePath ?? "").replace(/\/[^/]+$/, "")}`}
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              {entry.sourceRepo}
-              <Icon name="arrow-up-right" size={13} />
-              <span className="sr-only"> (opens in a new tab)</span>
-            </a>
-            {entry.sourceVersion && (
-              <span className="metadata"> v{entry.sourceVersion}</span>
-            )}
-          </p>
-        )}
-      </section>
+      <SkillSource entry={entry} />
       <a href="/skills" className="text-link">
         All skills
         <Icon name="arrow-right" size={15} />
@@ -964,8 +1065,27 @@ function SkillPage({
   );
 }
 
+function SkillCard({ entry }: { readonly entry: SkillEntry }): ReactElement {
+  return (
+    <a href={`/skills/${entry.slug}`} className="recommendation skill-card">
+      <h3>{entry.title}</h3>
+      <p>{entry.summary}</p>
+    </a>
+  );
+}
+
 function SkillsHub({ skills, packages }: SkillsHubProps): ReactElement {
-  const categories: readonly string[] = skills.manifest.map(
+  // A pointer entry that the overlay places in a category sits there beside the skills.
+  const listed: readonly SkillEntry[] = skills.manifest.filter(
+    (entry: SkillEntry): boolean =>
+      entry.kind === "skill" ||
+      (entry.kind === "pointer" && entry.category !== ""),
+  );
+  const unplaced: readonly SkillEntry[] = skills.manifest.filter(
+    (entry: SkillEntry): boolean =>
+      entry.kind === "pointer" && entry.category === "",
+  );
+  const categories: readonly string[] = listed.map(
     (skill: SkillEntry): string => skill.category,
   );
   const orderedCategories: readonly string[] = [
@@ -1007,35 +1127,41 @@ function SkillsHub({ skills, packages }: SkillsHubProps): ReactElement {
           <section key={cat} className="content-section">
             <h2>{categoryLabels[cat] || cat}</h2>
             <div className="recommendation-list">
-              {skills.manifest
-                .filter(
-                  (s: SkillEntry): boolean =>
-                    s.category === cat && s.public && !s.recommendationOnly,
-                )
+              {listed
+                .filter((s: SkillEntry): boolean => s.category === cat)
                 .sort(
-                  (a: SkillEntry, b: SkillEntry): number => a.order - b.order,
+                  (a: SkillEntry, b: SkillEntry): number =>
+                    a.order - b.order || a.title.localeCompare(b.title),
                 )
-                .map((s: SkillEntry): ReactElement => {
-                  const hasLesson: boolean = Boolean(skills.lessons[s.id]);
-                  return hasLesson ? (
-                    <a
-                      key={s.id}
-                      href={`/skills/${s.slug}`}
-                      className="recommendation skill-card"
-                    >
-                      <h3>{s.title}</h3>
-                      <p>{curly(s.summary)}</p>
-                    </a>
-                  ) : (
-                    <div key={s.id} className="recommendation skill-card">
-                      <h3>{s.title}</h3>
-                      <p>{curly(s.summary)}</p>
-                    </div>
-                  );
-                })}
+                .map(
+                  (s: SkillEntry): ReactElement => (
+                    <SkillCard key={`${s.kind}:${s.id}`} entry={s} />
+                  ),
+                )}
             </div>
           </section>
         ),
+      )}
+      {unplaced.length > 0 && (
+        <section className="content-section">
+          <h2>Ships with its product</h2>
+          <p>
+            These skills come with a product. Each page gives the product's own
+            install steps.
+          </p>
+          <div className="recommendation-list">
+            {unplaced
+              .slice()
+              .sort((a: SkillEntry, b: SkillEntry): number =>
+                a.title.localeCompare(b.title),
+              )
+              .map(
+                (s: SkillEntry): ReactElement => (
+                  <SkillCard key={`${s.kind}:${s.id}`} entry={s} />
+                ),
+              )}
+          </div>
+        </section>
       )}
       <section id="packages" className="content-section">
         <h2>Uppercut Labs packages</h2>
@@ -1238,14 +1364,8 @@ function findSkillPage(
   skills: SiteSkills,
 ): ResolvedSkillPage | undefined {
   if (!slug) return undefined;
-  const entry: SkillEntry | undefined = skills.manifest.find(
-    (skill: SkillEntry): boolean =>
-      skill.slug === slug && skill.public && !skill.recommendationOnly,
-  );
-  const lesson: SkillLesson | undefined = entry
-    ? skills.lessons[entry.id]
-    : undefined;
-  return entry && lesson ? { entry, lesson } : undefined;
+  const entry: SkillEntry | undefined = pageEntry(skills.manifest, slug);
+  return entry ? { entry, lesson: skills.lessons[entry.id] } : undefined;
 }
 
 export function App({ path, data }: AppProps): ReactElement {

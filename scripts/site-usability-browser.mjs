@@ -1,5 +1,5 @@
 import assert from "node:assert/strict";
-import { mkdir, mkdtemp, readFile, realpath, writeFile } from "node:fs/promises";
+import { mkdir, mkdtemp, readFile, readdir, realpath, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import path from "node:path";
 import { startStaticServer } from "@uppercut-labs/static-file-server";
@@ -17,11 +17,12 @@ const physicalOutput = await realpath(output);
 const physicalProject = await realpath(project);
 assert(physicalOutput !== physicalProject && !physicalOutput.startsWith(physicalProject + path.sep), "Browser artifacts must not resolve into the source tree.");
 
-const lessonSlugs = [
-  "cappy", "computer-setup", "grill-to-build", "long-horizon-dashboard",
-  "no-useless-copy", "perfect-playlist", "pwa-development", "quick-build",
-  "starter-pack", "surface-sweep-showcase", "surface-sweep", "vidchopper-cli",
-];
+// Every skill lesson that carries a text block to copy; the catalog and the lesson files decide which.
+const lessonSlugs = [];
+for (const file of (await readdir(path.join(project, "content/skills"))).filter((name) => name.endsWith(".md")).sort()) {
+  const lesson = (await readFile(path.join(project, "content/skills", file), "utf8")).replace(/\r\n/g, "\n");
+  if (/^```text[^\S\n]*\n/m.test(lesson)) lessonSlugs.push(file.replace(/\.md$/, ""));
+}
 const plaintextConsumers = [
   ...lessonSlugs.map((slug) => ({ route: `/skills/${slug}`, source: `content/skills/${slug}.md` })),
   { route: "/help/cloudflare-iphone", source: "content/pages/cloudflare-iphone.md" },
@@ -122,7 +123,7 @@ async function assertSelected(field) {
 }
 
 try {
-  assert.equal(plaintextConsumers.length, 13, "All thirteen plaintext consumers must be covered.");
+  assert.equal(plaintextConsumers.length, lessonSlugs.length + 1, "Every skill lesson with a text block and the Cloudflare help page are covered.");
   const expectedPrompt = (await readFile(path.join(project, "public/prompts/get-started.txt"), "utf8")).trim();
   const expectedPacket = await readFile(path.join(root, "agent/phase-1-packet.txt"), "utf8");
   assert.equal(expectedPrompt.length, 499, "The current starting prompt remains complete.");

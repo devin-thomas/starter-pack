@@ -56,7 +56,9 @@ export async function verifyLegacy(
         ? /text\/plain/
         : route.endsWith(".xml")
           ? /(?:application|text)\/xml/
-          : /./;
+          : /^\/skills\/[^/]+\/./.test(route)
+            ? /^/ // a hosted skill's file, such as LICENSE or a script, may have no type from a local server
+            : /./;
     const response = await fetchAt(base.origin + route);
     const expected = await readFile(file);
     if (route === "/agent/catalog.json" || route === "/robots.txt") {

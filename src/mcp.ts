@@ -1,9 +1,9 @@
 // Optional, read-only Starter Pack connector: a stateless MCP (Streamable HTTP)
 // endpoint served by the site's own Worker at /mcp. It reads only the site's
 // built agent/requirements.json and agent/catalog.json through the ASSETS
-// binding, plus the public skill catalog bundled from content/skills/manifest.json.
+// binding, plus the public skill catalog bundled from content/skills/catalog.generated.json.
 // No accounts, storage, outbound requests, secrets or learner data.
-import skillManifest from "../content/skills/manifest.json";
+import { listingOrder, skillEntries } from "./skill-catalog";
 import type { SkillEntry } from "./site-data";
 import { skillHosts, skillInstallation } from "./skill-installation";
 import siteOrigins from "./site-origin.json";
@@ -713,20 +713,8 @@ async function nextAction(
   });
 }
 
-// The site's own catalog order: category, then order within it.
-const publicSkills: readonly SkillEntry[] = (() => {
-  const categories: readonly string[] = skillManifest.categories;
-  return (skillManifest.skills as readonly SkillEntry[])
-    .filter(
-      (entry: SkillEntry): boolean => entry.public && !entry.recommendationOnly,
-    )
-    .slice()
-    .sort(
-      (a: SkillEntry, b: SkillEntry): number =>
-        categories.indexOf(a.category) - categories.indexOf(b.category) ||
-        a.order - b.order,
-    );
-})();
+// The site's own catalog order: skills by category and order, then pointer entries, then retired ids.
+const publicSkills: readonly SkillEntry[] = listingOrder(skillEntries);
 
 async function listSkills(
   args: Readonly<Record<string, unknown>>,
@@ -749,14 +737,17 @@ async function listSkills(
   );
   return text({
     skills: publicSkills.map((entry: SkillEntry): Json => {
-      const current: Catalog["skills"][number] | undefined = hosted.get(
-        entry.id,
-      );
+      const current: Catalog["skills"][number] | undefined =
+        entry.kind === "skill" ? hosted.get(entry.id) : undefined;
       return {
+        kind: entry.kind,
         id: entry.id,
         title: entry.title,
         summary: entry.summary,
-        category: entry.category,
+        ...(entry.category !== "" ? { category: entry.category } : {}),
+        ...(entry.kind === "retired" && entry.product
+          ? { pointer: entry.product.id }
+          : {}),
         page: link(`/skills/${entry.slug}`) ?? "",
         install: skillInstallation(entry).command.replace(
           "--host codex",
