@@ -3,10 +3,10 @@
 // Never executed during plugin installation.
 import assert from "node:assert/strict";
 import { execFileSync } from "node:child_process";
-import { createHash } from "node:crypto";
 import { cpSync, existsSync, lstatSync, mkdirSync, mkdtempSync, readFileSync, readdirSync, renameSync, rmSync, writeFileSync } from "node:fs";
-import { dirname, join, resolve } from "node:path";
+import { dirname, join, relative, resolve, sep } from "node:path";
 import { fileURLToPath } from "node:url";
+import { gitBlobShas } from "./git-blobs.mjs";
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const json = (path) => JSON.parse(readFileSync(join(root, path), "utf8"));
@@ -41,7 +41,12 @@ function allFiles(dir, prefix = "") {
     return entry.isDirectory() ? allFiles(join(dir, entry.name), path) : [path];
   }).sort();
 }
-const blobSha = bytes => createHash("sha1").update("blob " + bytes.length + "\0").update(bytes).digest("hex");
+// Locked hashes are git blob ids as `git add` stores them, so a CRLF checkout cannot change them.
+const blobRecords = dir => {
+  const files = allFiles(dir);
+  const hashes = gitBlobShas(root, files.map(path => relative(root, join(dir, path)).split(sep).join("/")));
+  return files.map((path, index) => ({ path, gitBlobSha: hashes[index] }));
+};
 // Bundled skills are copied unmodified: no routing notices or other adaptations.
 function importSkill(id, from, to, source, revision) {
   noLinks(from);
@@ -52,9 +57,7 @@ function importSkill(id, from, to, source, revision) {
   assert.equal(name, id, "skill name collision: " + id + " versus " + name);
   return {
     id, source, revision,
-    files: allFiles(to).map(path => {
-      return { path, gitBlobSha: blobSha(readFileSync(join(to, path))) };
-    }),
+    files: blobRecords(to),
   };
 }
 assert.equal(plugin.name, "starterpack");
@@ -94,7 +97,7 @@ try {
     const record = importSkill(id, from, join(output, id), source, revision);
     if (hostedReusable.includes(id)) {
       const hosted = join(root, "public", "skills", id, "current");
-      const served = allFiles(hosted).map(path => ({ path, gitBlobSha: blobSha(readFileSync(join(hosted, path))) }));
+      const served = blobRecords(hosted);
       assert.deepEqual(record.files, served, "bundled " + id + " differs from /skills/" + id + "/current/; import the same pinned commit into both");
     }
     records.push(record);

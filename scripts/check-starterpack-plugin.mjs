@@ -2,11 +2,14 @@
 // Offline starterpack Claude Code plugin contract check.
 // --metadata-only checks the private candidate before maintainer source import.
 // Full mode is a strict release gate and requires the generated skills payload.
+// `npm run check` runs full mode. Locked hashes are git blob ids, compared with what
+// `git add` would store for each file (see git-blobs.mjs), so the result does not
+// depend on the checkout's line endings.
 import assert from "node:assert/strict";
-import { createHash } from "node:crypto";
 import { existsSync, readFileSync, readdirSync } from "node:fs";
 import { dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
+import { gitBlobShas } from "./git-blobs.mjs";
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const read = p => readFileSync(join(root, p));
@@ -64,12 +67,11 @@ for (const record of lock.skills) {
   const skillName = skillText.match(/^name:\s*(\S+)\s*$/m)?.[1];
   assert.equal(skillName, record.id, "colliding or missing skill frontmatter name: " + record.id);
   assert.deepEqual(walk(base), record.files.map(f => f.path).sort(), "missing/extra files in " + record.id);
-  for (const file of record.files) {
-    const bytes = readFileSync(join(base, file.path));
-    const hash = createHash("sha1").update("blob " + bytes.length + "\0").update(bytes).digest("hex");
-    assert.equal(hash, file.gitBlobSha, "unreviewed skill content changed: " + record.id + "/" + file.path);
+  const hashes = gitBlobShas(root, record.files.map(f => "skills/" + record.id + "/" + f.path));
+  record.files.forEach((file, index) => {
+    assert.equal(hashes[index], file.gitBlobSha, "unreviewed skill content changed: " + record.id + "/" + file.path);
     checkedFiles++;
-  }
+  });
 }
 // One Grill to Build and one Quick Build: the bundled copies are exactly what the course serves.
 for (const id of ["grill-to-build", "quick-build"]) {

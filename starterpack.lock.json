@@ -893,231 +893,231 @@
         },
         {
           "path": "starters/web-three-systems/.gitattributes",
-          "gitBlobSha": "0e13f351644ca9de38fe4284ddd7f0123e9ff349"
+          "gitBlobSha": "2eb9d96ab4a63fd431c56794ac646d5461c798dc"
         },
         {
           "path": "starters/web-three-systems/.gitignore",
-          "gitBlobSha": "f299f6a4e85c723fcd3e363ddc3d516588c349c0"
+          "gitBlobSha": "505eb8cadcc088d64ebe419141debe987759edb3"
         },
         {
           "path": "starters/web-three-systems/PROVENANCE.md",
-          "gitBlobSha": "ab9b40594bd63783f1db5ddd7fa4f00bce6d4847"
+          "gitBlobSha": "443052a8b7313a1c563d94bc5cd31a9c7dcfac35"
         },
         {
           "path": "starters/web-three-systems/README.md",
-          "gitBlobSha": "12e23dfd70ddc0b621d1fe860fd148b1837665be"
+          "gitBlobSha": "8e4d7be6b4ae1d8f85e43292af86f8656e57b8f5"
         },
         {
           "path": "starters/web-three-systems/app.config.json",
-          "gitBlobSha": "7444ba8913d477baa825d584c6459c40745a0e57"
+          "gitBlobSha": "f64ce280cb7f4574885bd08766ebc07a18260974"
         },
         {
           "path": "starters/web-three-systems/docs/BRIDGE.md",
-          "gitBlobSha": "bc7665f83340fbb119584924aaea019950766145"
+          "gitBlobSha": "6b603e7fec3221e99e16c5d13496889a08cf0a92"
         },
         {
           "path": "starters/web-three-systems/docs/DECISIONS.md",
-          "gitBlobSha": "a6e9247543b0f7de77783c1fc6222f3070afd699"
+          "gitBlobSha": "61acc33c401b60bfeeeff0434ca7dde85413467c"
         },
         {
           "path": "starters/web-three-systems/docs/JOURNEYS.md",
-          "gitBlobSha": "1481688403ce8cda1ef81d6f73670bebc76d7246"
+          "gitBlobSha": "409109ad2141ee6f981022fcd649db639f1d7e59"
         },
         {
           "path": "starters/web-three-systems/docs/TOOL-CONTRACT.md",
-          "gitBlobSha": "2fbd2d2aeba535ef02c727454120c5b21296ba34"
+          "gitBlobSha": "2e718a6e083e63876a56898b1989247aa8b26ae8"
         },
         {
           "path": "starters/web-three-systems/electron/boundary.ts",
-          "gitBlobSha": "469ed37b358eb8b183332916b0d3bc8c294a97e6"
+          "gitBlobSha": "d12f5b7e6113fc88cdf60fc468c4c247336dae5a"
         },
         {
           "path": "starters/web-three-systems/electron/bounds.ts",
-          "gitBlobSha": "0218f86ecbb0075da1ee45ce825c284265a7e2c3"
+          "gitBlobSha": "94145e844cd8d2e42cbf21c9df599d9c02f86cea"
         },
         {
           "path": "starters/web-three-systems/electron/control.ts",
-          "gitBlobSha": "32db11394e9b00d7a7f679d4c40876c054ae0d77"
+          "gitBlobSha": "86b58b2e2e78a793d2e8d97b089dcba0a5baacf0"
         },
         {
           "path": "starters/web-three-systems/electron/errors.ts",
-          "gitBlobSha": "7b288ca8120b622f1cae4b5e6c4411b03378ff47"
+          "gitBlobSha": "05a7f87e5d3565582ccbc272430385ef6cf82218"
         },
         {
           "path": "starters/web-three-systems/electron/main.ts",
-          "gitBlobSha": "d806c5266824a47e269f215c4fdc7c46fab18933"
+          "gitBlobSha": "0f10bdab28a7114fef9588d75b2374aad93b61f4"
         },
         {
           "path": "starters/web-three-systems/electron/memory.ts",
-          "gitBlobSha": "f147eeb4ac2d5ccc08431d87242fee0aef3e3cad"
+          "gitBlobSha": "6e058f96dd88103b99aa830c259792a96270f6a0"
         },
         {
           "path": "starters/web-three-systems/electron/menu.ts",
-          "gitBlobSha": "4b12b6cb3494f89b3e82b15c7e3538ac50b2fb60"
+          "gitBlobSha": "b7ac1080f7ada4829da0fa7d24b25edc3b22036d"
         },
         {
           "path": "starters/web-three-systems/electron/no-dialog.ts",
-          "gitBlobSha": "2284ca2ab7eea3cc25ccda819fb088f837c4e51b"
+          "gitBlobSha": "b9e0c00e2afd9e92d2cca0ebb2863cef1e0f5e1c"
         },
         {
           "path": "starters/web-three-systems/electron/paths.ts",
-          "gitBlobSha": "5a042a132af0a1312ef180bef50fe6afd64ae9be"
+          "gitBlobSha": "9c1eb249e0e3d7d6bc652d776dfbb81211a7a9f8"
         },
         {
           "path": "starters/web-three-systems/electron/platform.ts",
-          "gitBlobSha": "8bae8fa56e52ee762ccd60fc9745e31cd3a9711d"
+          "gitBlobSha": "167530a8b2163f9d48aa8906903b64f099491dba"
         },
         {
           "path": "starters/web-three-systems/electron/preload.ts",
-          "gitBlobSha": "20e3b189805440f2cada26b75fab47f65004e2c1"
+          "gitBlobSha": "b7cb147843db59a2a520807be1ede561f0abf73c"
         },
         {
           "path": "starters/web-three-systems/electron/qa.ts",
-          "gitBlobSha": "989282040d5bbbc8b6040bb71ceee27ee1bce262"
+          "gitBlobSha": "fdd9a34ae8d48c6814546b6ae5befea2952ceeb7"
         },
         {
           "path": "starters/web-three-systems/electron/shell.ts",
-          "gitBlobSha": "56066e3bda91ee8ee6002aed6c0a97acd93eb502"
+          "gitBlobSha": "28b0d59f1e56654927d235a438da20fecd275130"
         },
         {
           "path": "starters/web-three-systems/electron/theme.ts",
-          "gitBlobSha": "17868992f62eea5996e01c789b70b0b798bfd0d4"
+          "gitBlobSha": "c94331a92854530ab75bc497a44f8044d322932c"
         },
         {
           "path": "starters/web-three-systems/electron/tool/adapter.ts",
-          "gitBlobSha": "4e3731de4a14cc8290d48c609f8f64e7a5621bdd"
+          "gitBlobSha": "ddded92e19f57c5de998fce248501da5b9fde58c"
         },
         {
           "path": "starters/web-three-systems/electron/tool/contract.ts",
-          "gitBlobSha": "22399bedb096f878377de05eb0b13f1af7f19d22"
+          "gitBlobSha": "78d27f7026152e17708b5ddc1fe31a3fdebe4ae5"
         },
         {
           "path": "starters/web-three-systems/electron/tool/index.ts",
-          "gitBlobSha": "818be925c8e6294d3348536e1be43ac06513daae"
+          "gitBlobSha": "3df1d1539ca428c982639075a9fbc1f2ac7a5963"
         },
         {
           "path": "starters/web-three-systems/electron/tool/jobs.ts",
-          "gitBlobSha": "b5f203e45b8afa71483b98d8ff0b320d20c5ae74"
+          "gitBlobSha": "f4d47b3cd17c3310e2db6718ab961775a02855ce"
         },
         {
           "path": "starters/web-three-systems/electron/tool/locate.ts",
-          "gitBlobSha": "a855d596408f186046606ddae79d95e6eeef4268"
+          "gitBlobSha": "ba6e45914325602db588afeb10ee2beab5525700"
         },
         {
           "path": "starters/web-three-systems/electron/tool/progress.ts",
-          "gitBlobSha": "2c773bb51b4e4d037b367e6b3cc5e8d991f558d5"
+          "gitBlobSha": "98b16d605db9849fd5a93ce19c1f61fd4ccd6a2a"
         },
         {
           "path": "starters/web-three-systems/electron/tool/status.ts",
-          "gitBlobSha": "b4c8fc43f3872d8450ee967d5da26d56dbbeb61f"
+          "gitBlobSha": "69a17868275ea1214e68eff441e04af45c466290"
         },
         {
           "path": "starters/web-three-systems/electron/window.ts",
-          "gitBlobSha": "5b64983737886e26030978406385464f976c6efc"
+          "gitBlobSha": "6885e3d2ce7860f3d5de4554473e5162f0edfe0a"
         },
         {
           "path": "starters/web-three-systems/index.html",
-          "gitBlobSha": "e083817f07e965d8548519e7a99af890a6a1ce45"
+          "gitBlobSha": "ec686824da1df154b3643e1738ac5e131e49d82b"
         },
         {
           "path": "starters/web-three-systems/measure/analyze.py",
-          "gitBlobSha": "53a5b7b69c487d61c11488d078e5c5cc04706b00"
+          "gitBlobSha": "ab5d8be3ed3ddfc642ed1c4a3faea52c71bb01d5"
         },
         {
           "path": "starters/web-three-systems/measure/focus-experiment.ts",
-          "gitBlobSha": "14cfc549381bf39872f5daaba0f33eb1908291e2"
+          "gitBlobSha": "8cbc9b840f6c6f6fec329b95a8d6c95c44380e94"
         },
         {
           "path": "starters/web-three-systems/measure/foreground-sampler.ps1",
-          "gitBlobSha": "671c80ff7df097cf7d266979e5bd0ab8f427757b"
+          "gitBlobSha": "2ffa00eb8318166bba0e0239e7b6f1e2dc917ddb"
         },
         {
           "path": "starters/web-three-systems/measure/memory-experiment.ts",
-          "gitBlobSha": "a27eb4f2c72dde11baf9290dd7d6ded0ea25a4cf"
+          "gitBlobSha": "db596ef3c75aa617c7835c1a784f494212f4db58"
         },
         {
           "path": "starters/web-three-systems/measure/run.py",
-          "gitBlobSha": "873b683cf2d71d7706a0b9e6f8626626192b87bc"
+          "gitBlobSha": "4d6e68130037e7383aecbf50f2a71e771ad67283"
         },
         {
           "path": "starters/web-three-systems/measure/shell-check.ts",
-          "gitBlobSha": "464d27dda67fa25e50f49434b4bcdeb41d76a245"
+          "gitBlobSha": "c25def7bbb9b51865020f898836a545cba337448"
         },
         {
           "path": "starters/web-three-systems/measure/shell-evidence.ts",
-          "gitBlobSha": "41231278044a762b1c961ce02a54b41c979cfc22"
+          "gitBlobSha": "634f44c18fa20d53b7ab8a3aaf16182590eb473c"
         },
         {
           "path": "starters/web-three-systems/measure/workload.js",
-          "gitBlobSha": "e2b9488800d8731630d1f6d83d58c562b379d3e2"
+          "gitBlobSha": "3a12537cba225c088e019fa38c449dee845462ec"
         },
         {
           "path": "starters/web-three-systems/package.json",
-          "gitBlobSha": "c9266f74e6c574e66d6ddd9d053627204b1cb471"
+          "gitBlobSha": "8b7689b2d5e0324d6b96160541ebe605b97eb45a"
         },
         {
           "path": "starters/web-three-systems/pnpm-lock.yaml",
-          "gitBlobSha": "2c6c6f9f7cec5e646c1bce5abd3db0ea56455a21"
+          "gitBlobSha": "6c838f6e8fae19bac9ad6aeb74b7fd14af25020e"
         },
         {
           "path": "starters/web-three-systems/pnpm-workspace.yaml",
-          "gitBlobSha": "c7f6f66d9c160d96cf1172bdc7ce4c11c12ddc9a"
+          "gitBlobSha": "de996827719b8747e6f6b3b6850054bc6fa35bab"
         },
         {
           "path": "starters/web-three-systems/qa/audit.ts",
-          "gitBlobSha": "11566be05e331fc7921a4913ac01f7ce0b385a01"
+          "gitBlobSha": "9d4b147eb8b8a20fa5c124025306873916be2424"
         },
         {
           "path": "starters/web-three-systems/qa/banned-terms.json",
-          "gitBlobSha": "48455d4016db5268501d76f2908e421fe4fad57e"
+          "gitBlobSha": "df8772b6f15d1df34aeac866d4f5b75130bb3305"
         },
         {
           "path": "starters/web-three-systems/qa/crash-test.ts",
-          "gitBlobSha": "41314be54cd3ab7860073288c5b504086fdfc3ab"
+          "gitBlobSha": "50f661fcf6971d8b97950f20b424cb7dce6e8309"
         },
         {
           "path": "starters/web-three-systems/qa/journeys.json",
-          "gitBlobSha": "411f3b662b275be5fc9ff88218905e61d31d9e99"
+          "gitBlobSha": "76df0f1a15d52ab18930625cd42271e6a43d7e20"
         },
         {
           "path": "starters/web-three-systems/qa/kill-test.ts",
-          "gitBlobSha": "85751aa16a4d850525e898d065e96f3633d31d4b"
+          "gitBlobSha": "2c30d4ed56ec23ed53d21690759f9ce72b86448d"
         },
         {
           "path": "starters/web-three-systems/qa/lib.ts",
-          "gitBlobSha": "0fba8e5ba9b1f630368527ce0ba3319b0478e4a7"
+          "gitBlobSha": "8e526952eb0ea7337b68189a901c8d4946f3776c"
         },
         {
           "path": "starters/web-three-systems/qa/planted-breaks.ts",
-          "gitBlobSha": "a45e4013c21d9c70fde5cf18e0277c9afa358f90"
+          "gitBlobSha": "166b69025eea415bc40b219b556b10a62986adeb"
         },
         {
           "path": "starters/web-three-systems/qa/premium-gate.ts",
-          "gitBlobSha": "f7c62d1c24538df10229865e4873a58ec619c043"
+          "gitBlobSha": "be1d5d635094f78ceb9e905203976166b74af4b9"
         },
         {
           "path": "starters/web-three-systems/qa/shots.ts",
-          "gitBlobSha": "7b17dae3dfb7d7e47ed4e009675faecaf3a583ef"
+          "gitBlobSha": "fb18ef8125f181bc4417a9f54fbe3415f46c4bca"
         },
         {
           "path": "starters/web-three-systems/qa/theme-start.ts",
-          "gitBlobSha": "e732f7c0d642649ed81ad38895f105d385c487bb"
+          "gitBlobSha": "de1b10513d089a358e2727a4946f82478b6bd35c"
         },
         {
           "path": "starters/web-three-systems/qa/tsconfig.json",
-          "gitBlobSha": "570a308ed2c1d71635b483c68b0290e01f109ea5"
+          "gitBlobSha": "5859f11b7b25ebec894a5cf03f3a48645344e2fb"
         },
         {
           "path": "starters/web-three-systems/qa/typing.ts",
-          "gitBlobSha": "059ef9d149e202f553ae2229f7b07c05c9c8b39e"
+          "gitBlobSha": "ec3c02d2f87a2d9033e22e1af447ed5be1e2a905"
         },
         {
           "path": "starters/web-three-systems/qa/visual.ts",
-          "gitBlobSha": "d0f5cf2c4fa1cebd8675d66b944f415e58e87f27"
+          "gitBlobSha": "c9efd9cb690b88688251bbc5c90c864db16e7d7a"
         },
         {
           "path": "starters/web-three-systems/scripts/build-electron.ts",
-          "gitBlobSha": "a1268aa1446627aabab811419d73f3c32d35f703"
+          "gitBlobSha": "9afc3dbb9890b5230200b88753ce67c372678616"
         },
         {
           "path": "starters/web-three-systems/scripts/control.cjs",
@@ -1125,27 +1125,27 @@
         },
         {
           "path": "starters/web-three-systems/scripts/control.ps1",
-          "gitBlobSha": "74e81f3e6a34a5de2db289b909e4b5fe7d704089"
+          "gitBlobSha": "5822b296f6c43299fd25eab60446f5d0e3fef958"
         },
         {
           "path": "starters/web-three-systems/scripts/control.ts",
-          "gitBlobSha": "bc5c1e878a084b5acdc659c7631e09c98f57b830"
+          "gitBlobSha": "787170e5d6d2114d868660f2a016074f8a51dade"
         },
         {
           "path": "starters/web-three-systems/scripts/emit-plain-node.ts",
-          "gitBlobSha": "0b5d323c0dd52a6f4231d39e34723d88cd38395e"
+          "gitBlobSha": "f155a50ebccd62036d7cba796ea852a9d9ea07fa"
         },
         {
           "path": "starters/web-three-systems/scripts/fuses-check.ts",
-          "gitBlobSha": "9aeb22d6162913c63f68f51ea8b6953c0125f612"
+          "gitBlobSha": "771b27f7daa57e1a35f18bf0c6f320b89e377751"
         },
         {
           "path": "starters/web-three-systems/scripts/install.cmd",
-          "gitBlobSha": "be6c5ab1952f314068051a5770e96ab404195b6f"
+          "gitBlobSha": "9c43d471a323d5f3ead518b09dbcaea61976d454"
         },
         {
           "path": "starters/web-three-systems/scripts/install.ps1",
-          "gitBlobSha": "8ecab00764e2c417574845e9c64a33d96aca3414"
+          "gitBlobSha": "f6b38b0b2c125a01481c2c7d57e8a1ae30e4ae4b"
         },
         {
           "path": "starters/web-three-systems/scripts/install.sh",
@@ -1153,11 +1153,11 @@
         },
         {
           "path": "starters/web-three-systems/scripts/installed-check.cmd",
-          "gitBlobSha": "13228b3c0d44a245d495e3225549eac1a3964599"
+          "gitBlobSha": "85a05af6436e415920a75150d6e1f3bb1aea3fd6"
         },
         {
           "path": "starters/web-three-systems/scripts/installed-check.ps1",
-          "gitBlobSha": "500aaf70d7082bacdc30f316c1466e51d8412067"
+          "gitBlobSha": "471db129c5d1635e96fd5d70132a1b851b3e6b68"
         },
         {
           "path": "starters/web-three-systems/scripts/installed-check.sh",
@@ -1169,7 +1169,7 @@
         },
         {
           "path": "starters/web-three-systems/scripts/installed-diagnostics.ts",
-          "gitBlobSha": "a471a02dcd5697a5db108eba6a24fbe3ee60d679"
+          "gitBlobSha": "835482225b9b8d2dbe160d211a3b25510c3b15eb"
         },
         {
           "path": "starters/web-three-systems/scripts/installed-helpers.cjs",
@@ -1177,27 +1177,27 @@
         },
         {
           "path": "starters/web-three-systems/scripts/installed-helpers.ts",
-          "gitBlobSha": "a6633f462c3bf46cef7a4b459e127e6f8f2eae6e"
+          "gitBlobSha": "633beed595fe77e97cc27c1c35b45ca54343a720"
         },
         {
           "path": "starters/web-three-systems/scripts/lib/fuses.ts",
-          "gitBlobSha": "4bbcdc25fac89eebad36b82f3c2588645a03be17"
+          "gitBlobSha": "16137eedca11a68b0d9dc937772c470d13f2acef"
         },
         {
           "path": "starters/web-three-systems/scripts/lib/launch.ts",
-          "gitBlobSha": "52a39966471fa95f986c173952f45a7e4ce99a84"
+          "gitBlobSha": "a24865e87bfdce65d841d4e1480484f5f2cd52f4"
         },
         {
           "path": "starters/web-three-systems/scripts/lib/names.ts",
-          "gitBlobSha": "7d9d062ec28b82720168569990d8f842183a921e"
+          "gitBlobSha": "7907135463540f6a68c20d2f2220df5df3716dd2"
         },
         {
           "path": "starters/web-three-systems/scripts/lib/root.ts",
-          "gitBlobSha": "86506e3ab71893f17c9a2a060723493d45a7585f"
+          "gitBlobSha": "fe1f21a1938c4eb30abad72b9f1c382e9a614f0f"
         },
         {
           "path": "starters/web-three-systems/scripts/lib/syntax.ts",
-          "gitBlobSha": "0f5bde7bf79314ee5c3e29491b6f6b98ec355f8b"
+          "gitBlobSha": "b605c1674e104f559053626b603ab1e8df4b83b2"
         },
         {
           "path": "starters/web-three-systems/scripts/linux-container/Dockerfile",
@@ -1273,7 +1273,7 @@
         },
         {
           "path": "starters/web-three-systems/scripts/make-icon.ts",
-          "gitBlobSha": "522f2cd1cdc01f5a12a69ed9dbb2658ea60faada"
+          "gitBlobSha": "5eccc4ae92cf474b8c75b3a33be00cf7beeec9ba"
         },
         {
           "path": "starters/web-three-systems/scripts/memory-tree.linux.sh",
@@ -1285,267 +1285,267 @@
         },
         {
           "path": "starters/web-three-systems/scripts/memory-tree.ps1",
-          "gitBlobSha": "05ee82101ed02dadb9b787807b6f911bd60a768f"
+          "gitBlobSha": "c737414ee48da731f27d32910dcc38a453191a2d"
         },
         {
           "path": "starters/web-three-systems/scripts/package.ts",
-          "gitBlobSha": "d27dda61b11762733b59f1bae9527706e206a045"
+          "gitBlobSha": "c2b380ea72843c780bcf9c328d8848ae9afa9979"
         },
         {
           "path": "starters/web-three-systems/scripts/run-as-user.ps1",
-          "gitBlobSha": "49c7fb76df5739ffb72e7271df471d8fbb45119a"
+          "gitBlobSha": "8de3b9a352af3ff9b2e592dcf18a9aeec5e134d6"
         },
         {
           "path": "starters/web-three-systems/scripts/stage.ts",
-          "gitBlobSha": "f8afbc506fdb3ba312abbc70283bd8286082a76d"
+          "gitBlobSha": "522816dcd1856e335a1ff38c8c54d41c127cd007"
         },
         {
           "path": "starters/web-three-systems/shortcuts.json",
-          "gitBlobSha": "f7058e4fc44e35b170d21fb60f6ceec998f03d54"
+          "gitBlobSha": "cf0e9391ded483573fcdc274ebd5e6900805f69e"
         },
         {
           "path": "starters/web-three-systems/src/App.tsx",
-          "gitBlobSha": "e9186391e0d66fc3cf1df2b9f43fd665769df73d"
+          "gitBlobSha": "58fddef9103cb08d6c3594cebc0bb10c4f5760e3"
         },
         {
           "path": "starters/web-three-systems/src/bridge.fake.ts",
-          "gitBlobSha": "0bbb6264a762af03accfd40a32562a8d48c09a4b"
+          "gitBlobSha": "4e0ef85adff35d91737115d880488ecddda29c48"
         },
         {
           "path": "starters/web-three-systems/src/bridge.ts",
-          "gitBlobSha": "bc78609830a43357f79ce7dc290b38f7d9bcb954"
+          "gitBlobSha": "d31e3b51a1cad1ec05bb602a745d08c849229fbd"
         },
         {
           "path": "starters/web-three-systems/src/components/CommandPalette.tsx",
-          "gitBlobSha": "53c3ae19f92b68b028e75650c8e6b436878bd6c7"
+          "gitBlobSha": "18578dee623cbbdc01ed6d1f1a2d1a1c41d7f4b9"
         },
         {
           "path": "starters/web-three-systems/src/components/ItemList.tsx",
-          "gitBlobSha": "74707b3324fc96c6a7d2e7883038fa16bbad7a5e"
+          "gitBlobSha": "69a9c49016233255b855fbcb980b28d933e8f33a"
         },
         {
           "path": "starters/web-three-systems/src/components/StatusBar.tsx",
-          "gitBlobSha": "a3f028a2e4a04c2c5d5ddc9b73a54b4b80ceeb4c"
+          "gitBlobSha": "ec88e116fca2752dd99c914d9c2c96c32d0796b3"
         },
         {
           "path": "starters/web-three-systems/src/components/TitleBar.tsx",
-          "gitBlobSha": "c901c52b8d2dd2e78588b5527383d85f15b86eea"
+          "gitBlobSha": "ab38e9cd01b5211a5b0ed89e28f5bc2c8bae9a64"
         },
         {
           "path": "starters/web-three-systems/src/components/Toaster.tsx",
-          "gitBlobSha": "6a0923a15bbc357bb6bf3ed01661c9e95f328f8c"
+          "gitBlobSha": "f57635a23d2c8a67c62409a17197df75ed3318fc"
         },
         {
           "path": "starters/web-three-systems/src/components/ui.tsx",
-          "gitBlobSha": "406de0605bfef1b1a66af7f08df7d06618988c2c"
+          "gitBlobSha": "1e5733ff952d45cfbb145f523795684ce042625f"
         },
         {
           "path": "starters/web-three-systems/src/desktop.ts",
-          "gitBlobSha": "a65f64d84c4dfb079172788d0ac2d9892e2e2b55"
+          "gitBlobSha": "6e1dbc46e409b942fef7c430a7ef04a4707396a7"
         },
         {
           "path": "starters/web-three-systems/src/main.tsx",
-          "gitBlobSha": "41a89be7ce51131674c2a6303b6931651e1d6c51"
+          "gitBlobSha": "3f9d9fab78ad32ec78a26b8f79f02986591237f5"
         },
         {
           "path": "starters/web-three-systems/src/state/draft.ts",
-          "gitBlobSha": "bfabbe28c73c0186bc62269bf6303a5060c4b182"
+          "gitBlobSha": "dada98f9a38b2888b6b40aa64d57afb107da68d7"
         },
         {
           "path": "starters/web-three-systems/src/state/job.ts",
-          "gitBlobSha": "0574364d76a235343964906eb8f44e9a69cd7d0b"
+          "gitBlobSha": "54ca24bf4b10045d0159e3531076c37ca2a57d3b"
         },
         {
           "path": "starters/web-three-systems/src/state/modality.ts",
-          "gitBlobSha": "e85e13d09bcf987237f1c7eae49bdf11b0259d18"
+          "gitBlobSha": "b2fa853dccf6de20c34b23f70ead6af0d78ca413"
         },
         {
           "path": "starters/web-three-systems/src/state/shortcuts.ts",
-          "gitBlobSha": "bdac225b4ea2ed2061e0aecd8da671777873fc09"
+          "gitBlobSha": "8395f7d162852e3dd2f172f355b5a092f0633d14"
         },
         {
           "path": "starters/web-three-systems/src/state/storage.ts",
-          "gitBlobSha": "6cc02a3fb08956c91e54694096a9e085128d2680"
+          "gitBlobSha": "e77c9d0e2e10d461588ddba0e3789cde9ce1e2b2"
         },
         {
           "path": "starters/web-three-systems/src/state/store.ts",
-          "gitBlobSha": "0c5a0de2f62f4e8b43ef66ad576fbf5ea7407d13"
+          "gitBlobSha": "81be292aff0ec3be0b9eb272904d07edc2648b69"
         },
         {
           "path": "starters/web-three-systems/src/state/toast.ts",
-          "gitBlobSha": "33a117ad62f9f09a892da07de5e20751a97bdfb9"
+          "gitBlobSha": "4c52497a95230c0f3456ed2118d921c59bc30931"
         },
         {
           "path": "starters/web-three-systems/src/styles/app.css",
-          "gitBlobSha": "e0c8c0c117c25f7d5785eb6991af7d7bf4f442cd"
+          "gitBlobSha": "af2699bee228a0c24f89640da17521b9fdb2b820"
         },
         {
           "path": "starters/web-three-systems/test/adapter.test.ts",
-          "gitBlobSha": "a32ca2e7940c916ebe3d4f967f31c45111bf5bf0"
+          "gitBlobSha": "2e34e3ab0199f29504efab7b36a06873a040ae07"
         },
         {
           "path": "starters/web-three-systems/test/boundary.test.ts",
-          "gitBlobSha": "b612a0055033fcf9eb0b436903dd9e7573b41ed3"
+          "gitBlobSha": "ad09c9136cd0b4419a640fcfae73a126b48d4d04"
         },
         {
           "path": "starters/web-three-systems/test/bounds.test.ts",
-          "gitBlobSha": "9c7181bd40a64b3e3c073daac209a46468d9625f"
+          "gitBlobSha": "555bbc8bd04a32306b8a36cfc94c38c7b3677ff5"
         },
         {
           "path": "starters/web-three-systems/test/control.test.ts",
-          "gitBlobSha": "a60a43d734d3a19b8cb2c8d31a4ccad4357967e8"
+          "gitBlobSha": "f8a118c5a73f0277024e520c238601a40e8ae1d3"
         },
         {
           "path": "starters/web-three-systems/test/dark-default.test.ts",
-          "gitBlobSha": "fc3c6f493af8e759345b219e79f07d4f2f8e5b55"
+          "gitBlobSha": "f3cf563194e53cc5168d5521f66e7ecd76a368ac"
         },
         {
           "path": "starters/web-three-systems/test/helpers.ts",
-          "gitBlobSha": "9099e15f880276fbe79c11884098a79290559a82"
+          "gitBlobSha": "9686950524a9d5266d71d2220455028d5da0ddc3"
         },
         {
           "path": "starters/web-three-systems/test/host-kill.test.ts",
-          "gitBlobSha": "e071def482b90c98d02a39b091bff4ffc9d6513a"
+          "gitBlobSha": "a3f4b9abb1090b45c08b7bdf7814ab4af7a93eb5"
         },
         {
           "path": "starters/web-three-systems/test/host.ts",
-          "gitBlobSha": "463a9c1fe897821063dab6dd52977c289c818bf7"
+          "gitBlobSha": "592bbef18bde9976039b2b520558a4f8c274b617"
         },
         {
           "path": "starters/web-three-systems/test/kit-only.test.ts",
-          "gitBlobSha": "2e518c6f1785b6d67094ed975c8684dc74a89583"
+          "gitBlobSha": "ee7bcb0e297fb2122823afd683d3655d401a4566"
         },
         {
           "path": "starters/web-three-systems/test/plain-node.test.ts",
-          "gitBlobSha": "a57f0d61f46648584834a9b175e68e6fdd45a1ea"
+          "gitBlobSha": "af1e3c4a2bf1f52bcdaca8ef66835e890374fb1b"
         },
         {
           "path": "starters/web-three-systems/test/preload.test.ts",
-          "gitBlobSha": "2fb0b2aecfa2c864d8f1422528b2c425ffed7419"
+          "gitBlobSha": "ffc8ecc944a45198ebab0c02e4309b33f4b2a6f0"
         },
         {
           "path": "starters/web-three-systems/test/scenarios/cancel-ignored.json",
-          "gitBlobSha": "d447c156db5dea31eeccde1366b5f9f127667548"
+          "gitBlobSha": "36e6cb251d3f16d3b913800ba0757234baf36187"
         },
         {
           "path": "starters/web-three-systems/test/scenarios/capabilities-events-2.json",
-          "gitBlobSha": "423758e05b5ecd3f23c12ab69937955211e867b0"
+          "gitBlobSha": "ad277a4f17a0bb4149cdc8819c7d2bf2df58051e"
         },
         {
           "path": "starters/web-three-systems/test/scenarios/capabilities-garbage.json",
-          "gitBlobSha": "014b79b6d7949f3d54661aaef4604f1554bd6658"
+          "gitBlobSha": "e2d7a92fbdf81b9fa39d531473ddb342153ccddf"
         },
         {
           "path": "starters/web-three-systems/test/scenarios/capabilities-ok.json",
-          "gitBlobSha": "6b235dcea71c69b0645f627048e36969488f676a"
+          "gitBlobSha": "c76514971e8587598f7baeb0ba92c32069c3cd0e"
         },
         {
           "path": "starters/web-three-systems/test/scenarios/capabilities-silent.json",
-          "gitBlobSha": "951e92fe601d3327cf5d93f2d795a48854bc5f85"
+          "gitBlobSha": "b829b046c1ac91f814c2416bae6e453753f4374c"
         },
         {
           "path": "starters/web-three-systems/test/scenarios/capabilities-wrong-schema.json",
-          "gitBlobSha": "a126edc039ff28afc5a2eef9537d2cd2ee468c57"
+          "gitBlobSha": "ba5a8aaf533ddf09c0d6a6387e4d42f7c093c768"
         },
         {
           "path": "starters/web-three-systems/test/scenarios/crash-no-terminal.json",
-          "gitBlobSha": "deae5d83a0ebf93764f4f30a9eb4a102fec8f9ca"
+          "gitBlobSha": "2bce0fd5a1640c2ec86ffe32f2ee9090918463cc"
         },
         {
           "path": "starters/web-three-systems/test/scenarios/garbage-stdout.json",
-          "gitBlobSha": "31aee5864ab042192aba24fb0a67640be1cd7e8c"
+          "gitBlobSha": "340e3fc29adb0d0e07dff65d567512326bd07beb"
         },
         {
           "path": "starters/web-three-systems/test/scenarios/grandchild.json",
-          "gitBlobSha": "7fcca0af8dc6166151c2bcfdd5643e22d735a32d"
+          "gitBlobSha": "9b1c372d6f41bcbdee9690bbc17be2da0135fca5"
         },
         {
           "path": "starters/web-three-systems/test/scenarios/hello-other-major.json",
-          "gitBlobSha": "f7cb65f1e8dd4d0a5c456aa98a0f752e941591a0"
+          "gitBlobSha": "0782eb9868ec855cb084c33a4ba0094fbdda028a"
         },
         {
           "path": "starters/web-three-systems/test/scenarios/line-2mib.json",
-          "gitBlobSha": "cb085721b00946a4758a4afb7b7802c121e983f7"
+          "gitBlobSha": "4dfba5a614b85c749bee4b6a737dee022d71793b"
         },
         {
           "path": "starters/web-three-systems/test/scenarios/noise-10mb.json",
-          "gitBlobSha": "61f1ff1f8bf94602550f2d0582056bbba66e440e"
+          "gitBlobSha": "90c00d9ecd08b1dbb4fd10222f3ea0cacc21912b"
         },
         {
           "path": "starters/web-three-systems/test/scenarios/run-error-FUTURE_CODE.json",
-          "gitBlobSha": "73ba6501b4acc18667f70ea4db595de721a47e16"
+          "gitBlobSha": "7d481fb39954b8ff59daf66cadb8f9c21c7473db"
         },
         {
           "path": "starters/web-three-systems/test/scenarios/run-error-INTERNAL.json",
-          "gitBlobSha": "994d9906823ed7858906d7ca2c08da59a7638067"
+          "gitBlobSha": "e0e6d3fe0728c7ac1f9d19a6f9ad63cb59530419"
         },
         {
           "path": "starters/web-three-systems/test/scenarios/run-error-OUTPUT_IN_USE.json",
-          "gitBlobSha": "30df995e54fd7ab5820b3c8a5ff3ec879e90429a"
+          "gitBlobSha": "9d884db56015fdaeec5591ba4b00c3f95c0253eb"
         },
         {
           "path": "starters/web-three-systems/test/scenarios/run-ok.json",
-          "gitBlobSha": "9249f68d2ee8debb98b722a3a24e222f0959fb8c"
+          "gitBlobSha": "a2ad2e14fea46b9b31f90506636224404ed04054"
         },
         {
           "path": "starters/web-three-systems/test/scenarios/run-slow.json",
-          "gitBlobSha": "c7443eb4a60ba3443d642c4a6830852b1ee90f84"
+          "gitBlobSha": "4ab27b1a121b87e236e0739d4d9b5fcc6b8228c3"
         },
         {
           "path": "starters/web-three-systems/test/scenarios/run-unknown-events.json",
-          "gitBlobSha": "c0833ca599daad6ef8fc8c8771d0a4c4b734a76b"
+          "gitBlobSha": "105f21fdcda66b9220f18512c2f18125915e8f3b"
         },
         {
           "path": "starters/web-three-systems/test/scenarios/seq-gap.json",
-          "gitBlobSha": "6d01de1b57ced5ccef1ef2b5d2907602c4dd4f53"
+          "gitBlobSha": "48a1f1c464f35c67f79f49b4c6fbdffeff690d21"
         },
         {
           "path": "starters/web-three-systems/test/scenarios/silence-before-hello.json",
-          "gitBlobSha": "951e92fe601d3327cf5d93f2d795a48854bc5f85"
+          "gitBlobSha": "b829b046c1ac91f814c2416bae6e453753f4374c"
         },
         {
           "path": "starters/web-three-systems/test/scenarios/silence-mid-job.json",
-          "gitBlobSha": "a32634ce0a83066bed78c0e8296f810d8cd11fb0"
+          "gitBlobSha": "2d6d1467603ef7ab6d14c1c98af16736914da3db"
         },
         {
           "path": "starters/web-three-systems/test/standin-tool.ts",
-          "gitBlobSha": "bcf4f6600107ba6780e761dd736914554c2c36fb"
+          "gitBlobSha": "3220698880698006e48241f247c467daf288cfd0"
         },
         {
           "path": "starters/web-three-systems/test/units.test.ts",
-          "gitBlobSha": "b03b5d26e432a6f2c0af1cbfd514b013dc7d6cb6"
+          "gitBlobSha": "a3cdd280fb0c1278c3d555bbfda709a23b87f312"
         },
         {
           "path": "starters/web-three-systems/third-party/THIRD-PARTY-NOTICES.txt",
-          "gitBlobSha": "5dcf0a60edc4e3e0d8d522598dcf06dc92b3e729"
+          "gitBlobSha": "1d8436ea654620769f6aa7b537cdf3f173aa8a8d"
         },
         {
           "path": "starters/web-three-systems/tokens/build.ts",
-          "gitBlobSha": "dfa1024634b0fe518c6d4f900e4dd9c609e0d185"
+          "gitBlobSha": "e9f726a571dc4d8dcda27d14fdfdacfdbad1f1e5"
         },
         {
           "path": "starters/web-three-systems/tokens/design-tokens.json",
-          "gitBlobSha": "9f330c85a8712c5d777048f26086a1dab7e0d871"
+          "gitBlobSha": "dafc5776723cfc434101518989ac33475319261b"
         },
         {
           "path": "starters/web-three-systems/tool/placeholder/README.md",
-          "gitBlobSha": "7bd220f664590df243d1235cc4b4f3b1109c8d4e"
+          "gitBlobSha": "bf2fca987412f75f01a03e679ba6fca152b967d5"
         },
         {
           "path": "starters/web-three-systems/tool/placeholder/example-tool.c",
-          "gitBlobSha": "1270d63f82749bf73c4385d2255a147c91beee85"
+          "gitBlobSha": "3aad3d20275ab8e9049d8956d3037635d7530d7f"
         },
         {
           "path": "starters/web-three-systems/tsconfig.json",
-          "gitBlobSha": "d8321bceb8e612b9e1a7fe4c61c18306b13265fb"
+          "gitBlobSha": "521cb9e7007372162c5faf3ef712dd6aac156339"
         },
         {
           "path": "starters/web-three-systems/tsconfig.node.json",
-          "gitBlobSha": "4550766abf57436e73db2e252c19b0c65f8c6ae0"
+          "gitBlobSha": "64d31b55580c1d3aa628ccf9de28b62fd98a3ca1"
         },
         {
           "path": "starters/web-three-systems/vite.config.ts",
-          "gitBlobSha": "99409cda90c17421617bed4f26a48446ac276c92"
+          "gitBlobSha": "3b4d569ad986f7a29815d547d277f2355b033123"
         },
         {
           "path": "starters/windows-web/.gitignore",
