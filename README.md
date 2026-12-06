@@ -61,7 +61,7 @@ npm run dev
 
 A few parts of the repository change in specific ways:
 
-- **Skill releases** are never edited after release. A change to a hosted skill adds a new numbered folder under `public/skills/<id>/`, updates `current/` and `public/skills/versions.json`, and refreshes the skill's `dvn.json` hashes.
+- **Skills** are edited only in [devin-thomas/skills](https://github.com/devin-thomas/skills), including the Starter Pack companion and Computer Setup; its release command generates every copy this repository serves or bundles. Do not edit a file under `public/skills/` or `skills/` here. Released numbered folders under `public/skills/<id>/` are never edited.
 - **Startup packets** in `public/agent/packets/` are named by content hash and kept for learners who already started. After changing any packet source, run `npm run prepare:startup` and commit the new packet with the updated prompt.
 - **The plugin bundle** is rebuilt with `scripts/build-starterpack-plugin.mjs`, which records every bundled file in `starterpack.lock.json`.
 
