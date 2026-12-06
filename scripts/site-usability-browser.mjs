@@ -20,7 +20,7 @@ assert(physicalOutput !== physicalProject && !physicalOutput.startsWith(physical
 const lessonSlugs = [
   "cappy", "computer-setup", "grill-to-build", "long-horizon-dashboard",
   "no-useless-copy", "perfect-playlist", "pwa-development", "quick-build",
-  "starter-pack", "surface-sweep-showcase", "surface-sweep", "vidchopper-cli",
+  "starter-pack", "surface-sweep-showcase", "surface-sweep", "vidchopper", "vidchopper-cli", "vidchopper-mcp",
 ];
 const plaintextConsumers = [
   ...lessonSlugs.map((slug) => ({ route: `/skills/${slug}`, source: `content/skills/${slug}.md` })),

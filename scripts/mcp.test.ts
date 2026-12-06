@@ -140,7 +140,7 @@ test("list_skills lists every public catalog skill with its page and install com
   const manifest = JSON.parse(await readFile("content/skills/manifest.json", "utf8"));
   assert.deepEqual(data.skills.map((skill: any) => skill.id).sort(), site.skills.map((skill: any) => skill.id).sort());
   assert.equal(data.skills.length, manifest.skills.filter((skill: any) => skill.public && !skill.recommendationOnly).length);
-  for (const id of ["review-page", "desktop-app", "watch-this-video", "watch-this", "better-ui", "claude-artifact-workflows", "subagent-orchestration", "cappy"])
+  for (const id of ["review-page", "desktop-app", "watch-this-video", "watch-this", "better-ui", "claude-artifact-workflows", "subagent-orchestration", "vidchopper", "vidchopper-cli", "vidchopper-mcp", "cappy"])
     assert.ok(data.skills.some((skill: any) => skill.id === id), id);
   const ranks = data.skills.map((skill: any) => manifest.categories.indexOf(skill.category));
   assert.ok(ranks.every((rank: number, index: number) => rank >= 0 && (index === 0 || rank >= ranks[index - 1])), "grouped in the site's category order");

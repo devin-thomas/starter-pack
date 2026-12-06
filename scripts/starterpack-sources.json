@@ -1,16 +1,16 @@
 {
   "schemaVersion": 1,
   "pluginName": "starterpack",
-  "pluginVersion": "1.7.0",
-  "publicSkillsCount": 29,
+  "pluginVersion": "1.8.0",
+  "publicSkillsCount": 31,
   "sources": {
     "devin-thomas/skills": {
       "commit": "995f716ed92bcffed082ac607abcd30d9b9870b1",
       "root": "."
     },
     "devin-thomas/vid-chopper": {
-      "commit": "428963b6db87e47f98209c92bc59aca41b5f997a",
-      "root": ".agents/skills/vidchopper-cli"
+      "commit": "4e64fdf66a3cb4c866aa537d062e1d280b71a8b3",
+      "root": ".agents/skills"
     }
   },
   "notes": "starter-pack and computer-setup come from the source/ public/skills/*/current folders. grill-to-build and quick-build come from the pinned devin-thomas/skills commit and must match public/skills/<id>/current/ byte for byte; import both from the same commit. No bundled skill is adapted. Do not silently repin source commits."

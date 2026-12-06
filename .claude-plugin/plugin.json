@@ -1,6 +1,6 @@
 {
   "name": "starterpack",
-  "version": "1.7.0",
+  "version": "1.8.0",
   "description": "Starter Pack course companion, computer setup, Grill to Build and Quick Build, and the complete public Uppercut Labs agent skills collection for Claude Code.",
   "author": {
     "name": "Devin Thomas",
@@ -32,7 +32,9 @@
       "no-useless-copy",
       "style",
       "pwa-development",
+      "vidchopper",
       "vidchopper-cli",
+      "vidchopper-mcp",
       "perfect-playlist",
       "branded-sign-in",
       "agent-cli",
