@@ -1,0 +1,63 @@
+{
+  "schemaVersion": 1,
+  "skillName": "subagent-orchestration",
+  "skillBlobSha": "88b2795294aa148cc787ba1f4327911a62b26b65",
+  "auditComplete": true,
+  "resources": [
+    {
+      "key": "config",
+      "path": "config.json",
+      "gitBlobSha": "4ee6390d2446ae8ca0463023b997692f2be6ed60",
+      "required": "optional"
+    },
+    {
+      "key": "config-schema",
+      "path": "config.schema.json",
+      "gitBlobSha": "dafcd5740917f94078f8c1136c9c44f95335f7a8",
+      "required": "optional"
+    },
+    {
+      "key": "configuration",
+      "path": "references/configuration.md",
+      "gitBlobSha": "a9e756c11a0b1614c0a371035ef1920bb545dd38",
+      "required": "optional"
+    },
+    {
+      "key": "harness-routing",
+      "path": "references/harness-routing.md",
+      "gitBlobSha": "e20210b8ed8211ca02a7e98575de9977523522d4",
+      "required": "optional"
+    },
+    {
+      "key": "references-orchestration-patterns",
+      "path": "references/orchestration-patterns.md",
+      "gitBlobSha": "3ba4829654d5b6a64b827861fee64ab2f7943e67",
+      "required": "stage",
+      "stages": [
+        "topology"
+      ]
+    },
+    {
+      "key": "agents-openai",
+      "path": "agents/openai.yaml",
+      "gitBlobSha": "45e3167a279c9034447d9f364580e357ea7c2f62",
+      "required": "optional"
+    },
+    {
+      "key": "license",
+      "path": "LICENSE.txt",
+      "gitBlobSha": "5d3ec4762e308dd906d62dd284c2b24cbc882c0f",
+      "required": "optional"
+    }
+  ],
+  "stages": [
+    {
+      "key": "topology",
+      "resources": [
+        "references-orchestration-patterns"
+      ],
+      "dependencies": []
+    }
+  ],
+  "dependencies": []
+}

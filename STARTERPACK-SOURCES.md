@@ -5,15 +5,13 @@ The `starterpack` Claude Code plugin bundles existing public skills. It does not
 Every public skill, including the Starter Pack companion (`starter-pack`) and Computer Setup (`computer-setup`), is edited only in [devin-thomas/skills](https://github.com/devin-thomas/skills). Its release command publishes a distribution artifact, and this repository takes everything it serves and bundles from that artifact. Do not edit a skill file here.
 
 <!-- sync-skills:start -->
-The plugin bundles the 29 skills committed here before the first sync, taken unmodified (plugin version 1.8.0). `npm run sync-skills -- <version>` rewrites this block, the plugin version, the skill ids in `.claude-plugin/plugin.json` and the lock.
+The plugin bundles the 35 skills of the `@uppercut-labs/skills` 2.0.0 catalog, taken unmodified from its distribution artifact. `npm run sync-skills -- <version>` rewrites this block, the plugin version, the skill ids in `.claude-plugin/plugin.json` and the lock.
 
 | Source | Skills |
 | --- | --- |
-| `devin-thomas/starter-pack` | 2 |
-| `devin-thomas/skills` | 26 |
-| `devin-thomas/vid-chopper` | 1 |
+| `devin-thomas/skills` | 35 |
 
-Release 1.8.0: committed here without an artifact; the next sync replaces it with a published one.
+Release 2.0.0: [skills-distribution-2.0.0.tgz](https://github.com/devin-thomas/skills/releases/download/v2.0.0/skills-distribution-2.0.0.tgz), SHA-256 `a0c5a1212961a09e5b9d859d40374d6adc35aa9f9f04d68898800c8f337bc44b`.
 <!-- sync-skills:end -->
 
 ## Take a skills release
