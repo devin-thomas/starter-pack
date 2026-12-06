@@ -119,7 +119,7 @@ test("next_action walks the real Phase 1 gate from explicitly supplied step IDs"
   assert.equal(accounts.next_step.id, "core-accounts");
   assert.equal(accounts.remaining_required, 2);
   assert.deepEqual(accounts.still_needed.slice(0, 2).map((item: any) => item.id), ["cloudflare", "neon"]);
-  assert.deepEqual(accounts.still_needed[2].choose_one_of.map((item: any) => item.id), ["google-ai-studio", "lovable", "replit", "base44"]);
+  assert.deepEqual(accounts.still_needed[2].choose_one_of.map((item: any) => item.id), ["google-ai-studio", "lovable", "replit", "v0"]);
   const build = await next(1, ["primary-ai-phone-app", "github-mobile", "github", "cloudflare", "neon", "lovable"]);
   assert.equal(build.next_step.id, "instant-build");
   assert.deepEqual(build.check_first, []);
@@ -340,11 +340,11 @@ test("the advertised icon is the published plugin icon and fits ChatGPT's upload
   assert.match(guide, /Tick this last; changing the URL clears it\./);
 });
 
-test("the homepage links to the guide's connector section and offers no Codex sign-in", async () => {
+test("the homepage starts with Get Started and offers no Codex sign-in", async () => {
   const home = await readFile("dist/index.html", "utf8");
   const guide = await readFile("dist/guide.html", "utf8");
   const anchor = "optional-connect-the-starter-pack-to-claude-or-chatgpt";
   assert.match(guide, new RegExp(`<h2 id="${anchor}"`), "the guide still has the connector section");
-  assert.match(home, new RegExp(`<a class="text-link" href="/guide#${anchor}">Connect MCP`));
+  assert.match(home, /<a class="[^"]*\bprimary-action" href="\/start\/ai-app">Get Started/);
   assert.doesNotMatch(home, /BUILD WITH CODEX|codex-start|start Codex through your ChatGPT sign-in/);
 });

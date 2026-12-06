@@ -62,7 +62,7 @@
         "google-ai-studio",
         "lovable",
         "replit",
-        "base44"
+        "v0"
       ]
     },
     "computer-baseline": {
@@ -117,7 +117,7 @@
         "agent_observation"
       ],
       "guide": "/agent/start.md",
-      "completion_meaning": "The companion has begun or resumed from the learner's actual progress, with one useful next action."
+      "completion_meaning": "The agent has started, or has picked up from the learner's real saved progress, and has given one useful next step."
     },
     "primary-ai-phone-app": {
       "title": "Your AI phone app",
@@ -131,7 +131,7 @@
         "learner_report"
       ],
       "guide": "/phases/1",
-      "completion_meaning": "The selected primary AI phone companion app is signed in and can complete a useful chat interaction."
+      "completion_meaning": "The learner's chosen AI app is signed in on their phone, and a useful chat with it works."
     },
     "github-mobile": {
       "title": "GitHub on your phone",
@@ -145,7 +145,7 @@
         "learner_report"
       ],
       "guide": "/phases/1",
-      "completion_meaning": "GitHub Mobile is installed and signed in to the intended GitHub account."
+      "completion_meaning": "GitHub Mobile, GitHub's phone app, is installed and signed in to the GitHub account the learner means to use."
     },
     "github": {
       "title": "GitHub account",
@@ -160,7 +160,7 @@
       ],
       "guide": "/phases/1",
       "internal": true,
-      "completion_meaning": "The learner can sign in to the intended GitHub account; a working existing account counts."
+      "completion_meaning": "The learner can sign in to the GitHub account they mean to use; an account that already works counts."
     },
     "cloudflare": {
       "title": "Cloudflare account",
@@ -175,7 +175,7 @@
       ],
       "guide": "/phases/1",
       "internal": true,
-      "completion_meaning": "The learner can sign in to the intended Cloudflare account; deployment is not required here."
+      "completion_meaning": "The learner can sign in to the Cloudflare account they mean to use; putting an app on the internet is not required here."
     },
     "neon": {
       "title": "Neon account",
@@ -190,7 +190,7 @@
       ],
       "guide": "/phases/1",
       "internal": true,
-      "completion_meaning": "The learner can sign in to the intended Neon account; an existing account or supported OAuth sign-in counts."
+      "completion_meaning": "The learner can sign in to the Neon account they mean to use; an account they already have counts, and so does signing in through another account where Neon supports it."
     },
     "instant-builder": {
       "title": "One instant builder",
@@ -210,7 +210,7 @@
       ],
       "guide": "/phases/1",
       "internal": true,
-      "completion_meaning": "One selected instant builder is usable. A clear direct record of this chosen capability counts without fabricating which alternative was used or requiring the other builders.",
+      "completion_meaning": "One chosen instant builder, a website that makes an app from a description, can be used. A clear direct record of this chosen capability counts without fabricating which alternative was used or requiring the other builders.",
       "allow_recorded_completion": true
     },
     "google-ai-studio": {
@@ -226,7 +226,7 @@
       ],
       "guide": "/recommendations",
       "internal": true,
-      "completion_meaning": "If selected, Google AI Studio is signed in and ready to create the instant app; other builder alternatives are not required."
+      "completion_meaning": "If the learner chose Google AI Studio, they are signed in and it is ready to make their first app; the other builders are not required."
     },
     "lovable": {
       "title": "Lovable",
@@ -241,7 +241,7 @@
       ],
       "guide": "/recommendations",
       "internal": true,
-      "completion_meaning": "If selected, Lovable is signed in and ready to create the instant app; other builder alternatives are not required."
+      "completion_meaning": "If the learner chose Lovable, they are signed in and it is ready to make their first app; the other builders are not required."
     },
     "replit": {
       "title": "Replit",
@@ -256,10 +256,10 @@
       ],
       "guide": "/recommendations",
       "internal": true,
-      "completion_meaning": "If selected, Replit is signed in and ready to create the instant app; other builder alternatives are not required."
+      "completion_meaning": "If the learner chose Replit, they are signed in and it is ready to make their first app; the other builders are not required."
     },
-    "base44": {
-      "title": "Base44",
+    "v0": {
+      "title": "v0",
       "phase": "phase-1",
       "requirement": "optional",
       "gate_for": [
@@ -271,7 +271,7 @@
       ],
       "guide": "/recommendations",
       "internal": true,
-      "completion_meaning": "If selected, Base44 is signed in and ready to create the instant app; other builder alternatives are not required."
+      "completion_meaning": "If the learner chose v0, they are signed in and it is ready to make their first app; the other builders are not required."
     },
     "core-accounts": {
       "title": "Your development accounts",
@@ -310,7 +310,7 @@
         "agent_check"
       ],
       "guide": "/phases/1",
-      "completion_meaning": "One instant app performs an observable intended behavior on the learner's phone. Source publication, a desktop, a private progress repository and deployment are not required."
+      "completion_meaning": "The learner's first app does the one thing it is meant to do, and the learner has seen it work on their phone. Publishing its source code, a desktop computer, a private progress repository and putting the app online are not required."
     },
     "phase-1-deployment-extra-credit": {
       "title": "Publish your instant build (extra credit)",
@@ -325,7 +325,7 @@
         "agent_check"
       ],
       "guide": "/setup/mobile-deployment.md",
-      "completion_meaning": "If the learner chooses this extra credit, the instant app is published and its intended behavior is checked at the chosen public URL; declining does not block Phase 1."
+      "completion_meaning": "If the learner chooses this extra credit, their first app is on the internet and its main action has been tried at the chosen public link; saying no does not stop Phase 1."
     },
     "computer-setup": {
       "title": "Set up your computer",

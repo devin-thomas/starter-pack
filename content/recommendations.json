@@ -1,14 +1,68 @@
 [
   {
-    "id": "chatgpt",
-    "name": "Codex",
+    "id": "claude",
+    "name": "Claude",
     "category": "harness",
     "requirement": "recommended",
     "status": "recommended",
     "recommended_by": "Devin Thomas",
-    "checked_at": "2026-09-08",
-    "reason": "ChatGPT is my personal preference for development. For the way I work, the usage allowance feels generous and the connectivity is among the best. Most importantly, I like the interface. That is why I use Codex for development. Your actual limits depend on your plan and the work you give it.",
-    "url": "https://help.openai.com/en/articles/11369540-using-codex-with-your-chatgpt-plan",
+    "checked_at": "2026-12-05",
+    "reason": "First choice. Claude Pro is $20 a month, or $17 a month billed yearly. It includes Claude Code on your computer, Claude Code on the web for cloud sessions, and Remote Control, which steers a Claude Code session on your computer from the Claude phone app or claude.ai/code. Usage runs in five-hour sessions with a weekly limit, shared across Claude and Claude Code.",
+    "url": "https://claude.com/pricing",
+    "phase": "phase-1",
+    "kind": "recommendation",
+    "ide": {
+      "id": "vscode",
+      "setup": "https://starter.uppercut-labs.com/setup/ide.md",
+      "agent_installs_and_configures": true
+    }
+  },
+  {
+    "id": "grok-bot",
+    "name": "Grok Bot and Grok Build",
+    "category": "harness",
+    "requirement": "recommended",
+    "status": "recommended",
+    "recommended_by": "Devin Thomas",
+    "checked_at": "2026-12-05",
+    "reason": "Second choice. X Premium is $30 a month, or $300 a year: the lowest plan with Grok Bot and Grok Build cloud agents. Grok Bot is an agent on its own cloud computer, with desktop, iPhone and Android apps. Grok Build (Cursor until November 30, 2026) is the desktop app and the grok terminal agent; its iPhone app steers cloud agents and your own computer. One weekly usage pool covers Grok, Grok Build and Grok Bot.",
+    "url": "https://grok.com/pricing",
+    "phase": "phase-1",
+    "kind": "recommendation",
+    "ide": {
+      "id": "vscode",
+      "setup": "https://starter.uppercut-labs.com/setup/ide.md",
+      "agent_installs_and_configures": true
+    }
+  },
+  {
+    "id": "antigravity",
+    "name": "Google Antigravity",
+    "category": "harness",
+    "requirement": "recommended",
+    "status": "recommended",
+    "recommended_by": "Devin Thomas",
+    "checked_at": "2026-12-05",
+    "reason": "Third choice. Google AI Pro is $19.99 a month. It includes Antigravity on your computer (the app, the agy command line and the IDE) with a quota that refreshes every five hours up to a weekly limit. From a phone, open antigravity.google.com: Remote Control reaches Antigravity on your own computer, and Remote Agents run on a Google cloud computer. Remote Agents need a personal Google AI Pro or Ultra account, and Google is still rolling them out.",
+    "url": "https://antigravity.google/docs/plans/",
+    "phase": "phase-1",
+    "kind": "recommendation",
+    "ide": {
+      "id": "antigravity",
+      "setup": "https://starter.uppercut-labs.com/setup/ide.md",
+      "agent_installs_and_configures": true
+    }
+  },
+  {
+    "id": "chatgpt",
+    "name": "ChatGPT / Codex",
+    "category": "harness",
+    "requirement": "recommended",
+    "status": "recommended",
+    "recommended_by": "Devin Thomas",
+    "checked_at": "2026-12-05",
+    "reason": "Fourth choice. ChatGPT Plus is $20 a month. It includes Codex in the ChatGPT phone and desktop apps, the Codex command line and the IDE extension, and Codex cloud tasks. Your phone can also steer Codex on your computer through the ChatGPT desktop app. Usage is counted in five-hour windows with a weekly limit.",
+    "url": "https://learn.chatgpt.com/docs/pricing",
     "referral": {
       "url": "https://chatgpt.com/accept-referral?referral_context=eyJyZWZlcnJhbF9pZCI6IjZhYTM0MmY2MThjYzgxOTE5OGNkYmJhZGMyYzcxM2Y1IiwicmVmZXJyYWxfdHlwZSI6InBlcnNvbmFsX2NyZWRpdHMiLCJpbnZpdGVfcGFnZV9iZW5lZml0X3RleHQiOiIxMDAwIGNyZWRpdHMgZm9yIHlvdXIgYWNjb3VudCIsImhhc19yZXdhcmRzIjp0cnVlLCJlbWFpbF9yZWZlcnJlZF90byI6ImFpQGRldnRob21hcy5zaXRlIiwid29ya3NwYWNlX2lkIjpudWxsLCJ3b3Jrc3BhY2VfbmFtZSI6bnVsbCwicmVkZW1wdGlvbl9hY3Rpb24iOiJjb2RleF90dXJuIn0",
       "disclosure": "Using this referral link supports me. It is optional and is not required to use Starter Pack."
@@ -22,68 +76,14 @@
     }
   },
   {
-    "id": "claude",
-    "name": "Claude Code",
-    "category": "harness",
-    "requirement": "recommended",
-    "status": "recommended",
-    "recommended_by": "Devin Thomas",
-    "checked_at": "2026-09-08",
-    "reason": "Claude Code is the development harness for working on your project. I see it as a strong enterprise-oriented option; compare paid-plan costs for heavier use. The Claude phone companion is a separate role, covered below.",
-    "url": "https://claude.com/pricing",
-    "phase": "phase-1",
-    "kind": "recommendation",
-    "ide": {
-      "id": "vscode",
-      "setup": "https://starter.uppercut-labs.com/setup/ide.md",
-      "agent_installs_and_configures": true
-    }
-  },
-  {
-    "id": "cursor",
-    "name": "Grok Build (formerly Cursor)",
-    "category": "harness",
-    "requirement": "recommended",
-    "status": "recommended",
-    "recommended_by": "Devin Thomas",
-    "checked_at": "2026-12-04",
-    "reason": "I would point you toward Grok Build, formerly Cursor, if you are serious about getting into development as a whole, or interested in agents that work on longer tasks. It puts the editor and project workflow at the center. Check which cloud and long-running capabilities your plan includes.",
-    "url": "https://docs.grok.com/build/agents-window/cloud-agent",
-    "phase": "phase-1",
-    "kind": "recommendation",
-    "ide": {
-      "id": "cursor",
-      "setup": "https://starter.uppercut-labs.com/setup/ide.md",
-      "agent_installs_and_configures": true
-    }
-  },
-  {
-    "id": "antigravity",
-    "name": "Google Antigravity",
-    "category": "harness",
-    "requirement": "recommended",
-    "status": "recommended",
-    "recommended_by": "Devin Thomas",
-    "checked_at": "2026-11-08",
-    "reason": "Antigravity is a Phase 2 computer option, especially if you already use Google services. Check what your plan includes. The separate Gemini app can be a Phase 1 companion in Task mode when available; regular Chat should hand off to Task.",
-    "url": "https://one.google.com/about/google-ai-plans/",
-    "phase": "phase-1",
-    "kind": "recommendation",
-    "ide": {
-      "id": "antigravity",
-      "setup": "https://starter.uppercut-labs.com/setup/ide.md",
-      "agent_installs_and_configures": true
-    }
-  },
-  {
     "id": "primary-ai-phone-app",
     "name": "Your companion agent on your phone",
     "category": "phone-app",
     "requirement": "required",
     "status": "recommended",
     "recommended_by": "Devin Thomas",
-    "checked_at": "2026-11-08",
-    "reason": "Required: a signed-in companion on your phone, separate from your development harness.\n\nSupported: ChatGPT, Claude, Grok Build, and Gemini in Task mode where available. If Gemini opens in regular Chat, switch to Task and paste the same Starter Pack prompt. If Task is unavailable, use another supported companion; no new subscription is required to graduate.\n\nFree Claude Sonnet remains a possible alternative when available; limits and plans can change.",
+    "checked_at": "2026-12-05",
+    "reason": "Required: a signed-in companion on your phone, from the same paid plan as your development harness.\n\nSupported, in order: Claude, Grok Bot (or the Grok Build iPhone app), Antigravity at antigravity.google.com in your phone's browser, and ChatGPT. Google users can also use Gemini in Task mode: if Gemini opens in regular Chat, switch to Task and paste the same Starter Pack prompt.",
     "url": "https://starter.uppercut-labs.com/phases/1#prepare-your-apps-and-accounts",
     "phase": "phase-1",
     "kind": "recommendation"
@@ -167,15 +167,15 @@
     "kind": "recommendation"
   },
   {
-    "id": "base44",
-    "name": "Base44",
+    "id": "v0",
+    "name": "v0",
     "category": "instant-builder",
     "requirement": "recommended",
     "status": "recommended",
     "recommended_by": "Devin Thomas",
-    "checked_at": "2026-09-08",
+    "checked_at": "2026-12-04",
     "reason": "An alternative for the one required instant builder.",
-    "url": "https://base44.com",
+    "url": "https://v0.app",
     "phase": "phase-1",
     "kind": "recommendation"
   },

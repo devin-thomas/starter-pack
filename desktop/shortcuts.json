@@ -1,0 +1,10 @@
+{
+  "about": "Commands for the macOS menu bar. The menu (electron/menu.ts) and the shell check (measure/shell-check.ts) both read this file. `mod` is Command on macOS. Navigation, reload, edit and window are the menus. Edit and Window are the system's own roles, so they are not commands here. None uses a key the system keeps for editing or for the shell (Q, W, M, H and the edit keys).",
+  "commands": {
+    "go-home": null,
+    "go-back": null,
+    "go-forward": null,
+    "reload": { "key": "r", "mod": true },
+    "about": null
+  }
+}

@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "plugin": "starterpack",
-  "version": "1.7.0",
+  "version": "1.8.0",
   "skills": [
     {
       "id": "starter-pack",
@@ -10,11 +10,11 @@
       "files": [
         {
           "path": "SKILL.md",
-          "gitBlobSha": "7f1d69a8bede875f192c18caaa64e24b38de8f00"
+          "gitBlobSha": "8bace8746dff07eb22e0f7c5efcbd5997e682ba1"
         },
         {
           "path": "dvn.json",
-          "gitBlobSha": "51fe7181d9e1a349cc02b113d4e9751ffd57603e"
+          "gitBlobSha": "6197e355831beb1eef929c06c959d4bec904edea"
         }
       ]
     },
@@ -25,11 +25,11 @@
       "files": [
         {
           "path": "SKILL.md",
-          "gitBlobSha": "a63880bd3be0d88732050229dece9dc2c480df39"
+          "gitBlobSha": "ae30ca8427349202827d43c0b72c58d4b82c273c"
         },
         {
           "path": "dvn.json",
-          "gitBlobSha": "9ebe93b30a93ec4ed0d385add199c5693e076730"
+          "gitBlobSha": "0a44c38789883554c4b34da8f882736c52fec0db"
         }
       ]
     },

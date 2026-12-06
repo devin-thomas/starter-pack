@@ -9,7 +9,7 @@ import { createHash } from "node:crypto";
 import { parseRegistry, projectPhaseRequirements } from "../src/workbench/registry";
 import siteOrigins from "../src/site-origin.json";
 import { readingRoutes, staticRoutes } from "../src/reading-routes";
-import { generateExampleSite, loadExampleSite } from "./example-site";
+import { phase1Steps, stepPath } from "../src/flow";
 
 const headingIcons: Readonly<Record<string, string>> = {
   "How the companion works": "compass",
@@ -89,11 +89,37 @@ export async function renderProse(markdown: string) {
         if (!/^https?:$/.test(url.protocol) || url.origin === origin)
           return `<a ${attributes}>${label}</a>`;
         const image = "url('/icons/interface/arrow-up-right.svg')";
-        return `<a ${attributes} target="_blank" rel="noopener noreferrer">${label}<span class="ui-icon external-link-icon" aria-hidden="true" style="mask-image:${image};-webkit-mask-image:${image}"></span><span class="sr-only"> (opens in a new tab)</span></a>`;
+        // A video link carries YouTube's own mark, so readers know where it goes.
+        const youtube = /^(?:www\.|m\.)?(?:youtube\.com|youtu\.be)$/i.test(url.hostname)
+          ? '<img class="brand-icon inline-brand-icon" src="/icons/brands/youtube.svg" width="16" height="16" alt="" aria-hidden="true">'
+          : "";
+        return `<a ${attributes} target="_blank" rel="noopener noreferrer">${youtube}${label}<span class="ui-icon external-link-icon" aria-hidden="true" style="mask-image:${image};-webkit-mask-image:${image}"></span><span class="sr-only"> (opens in a new tab)</span></a>`;
       },
     },
   });
-  return await proseMarkdown.parse(markdown);
+  return smartQuotes(await proseMarkdown.parse(markdown));
+}
+
+// Curly quotes and apostrophes in reading text. Tags, attributes, code, pre and
+// kbd are left alone, so commands and addresses copy exactly as written.
+export function smartQuotes(html: string): string {
+  let skip = 0;
+  return html
+    .split(/(<[^>]+>)/)
+    .map((part) => {
+      if (part.startsWith("<")) {
+        if (/^<(code|pre|kbd|script|style)(?=[\s>])/i.test(part)) skip++;
+        else if (/^<\/(code|pre|kbd|script|style)>/i.test(part)) skip = Math.max(0, skip - 1);
+        return part;
+      }
+      if (skip) return part;
+      return part
+        .replace(/(^|[\s(\[—-])&quot;/g, "$1“")
+        .replace(/&quot;/g, "”")
+        .replace(/(^|[\s(\[—-])&#39;(?=\w)/g, "$1‘")
+        .replace(/&#39;/g, "’");
+    })
+    .join("");
 }
 
 function accentHeadings(html: string) {
@@ -124,12 +150,14 @@ export async function write(destination: string, value: string) {
 }
 export async function files(directory: string): Promise<string[]> {
   const entries = await readdir(directory, { withFileTypes: true });
+  // These paths are compared with URL routes. path.join would use backslashes on Windows.
+  const prefix = directory.replaceAll("\\", "/");
   return (
     await Promise.all(
       entries.map((entry) =>
         entry.isDirectory()
-          ? files(path.join(directory, entry.name))
-          : [path.join(directory, entry.name)],
+          ? files(`${prefix}/${entry.name}`)
+          : [`${prefix}/${entry.name}`],
       ),
     )
   ).flat();
@@ -567,8 +595,6 @@ export async function generateResources(data: SiteData, output: string) {
       markdown: parsed.content.trimStart(),
     }, null, 2));
   }
-  const exampleSite = await loadExampleSite();
-  await generateExampleSite(output, origin);
   await write(
     `${output}/recommendations.json`,
     JSON.stringify(data.recommendations, null, 2),
@@ -651,7 +677,7 @@ export async function generateResources(data: SiteData, output: string) {
   );
   await write(
     `${output}/robots.txt`,
-    `User-agent: *\nAllow: /\n\n# Public learner resources must remain available to Gemini.\n${googleResourcePolicy}\n# Google Search skips the downloadable Progress Workbench, whose script holds field paths it read as links.\n${googlebotPolicy}\nSitemap: ${origin}/sitemap.xml\nSitemap: ${origin}${exampleSite.config.base}sitemap.xml\n`,
+    `User-agent: *\nAllow: /\n\n# Public learner resources must remain available to Gemini.\n${googleResourcePolicy}\n# Google Search skips the downloadable Progress Workbench, whose script holds field paths it read as links.\n${googlebotPolicy}\nSitemap: ${origin}/sitemap.xml\n`,
   );
   await write(
     `${output}/sitemap.xml`,
@@ -712,6 +738,50 @@ export async function generateResources(data: SiteData, output: string) {
   if (!contact) throw new Error("Missing feedback and project stories section in about.md");
   await write(`${output}/contact.md`, `# Feedback and project stories\n\n${contact}\n`);
 
+  // What a person, or a personal agent driving the page for them, answers on
+  // the pages whose questions replace checkboxes.
+  const pageQuestions: Readonly<Record<string, string>> = {
+    make: [
+      "## On this page",
+      "1. Tell your AI app what you want to make, and ask it for a short description for your builder.",
+      "2. Paste the description into your instant builder, then try the one thing the app does.",
+      "3. Type one sentence in **What does your app do?**",
+      "4. Answer **Does it work?** with **Yes, it works** or **Not yet**. Yes completes the first build of Phase 1. Not yet shows how to ask the builder for one small fix.",
+    ].join("\n"),
+    "extra-credit": [
+      "## On this page",
+      "Answer **Do you want to put it online?** with one of:",
+      "- **Yes, show me how**: the page shows the publish steps for the chosen builder, then asks for the link.",
+      "- **Not now**: Phase 1 is done without it.",
+      "- **It’s already live**: the page asks for the link.",
+      "",
+      "Then enter the link in **What is your app’s link?**, tick **Starter Pack may share my app** only if the learner agrees, and press **Save link**. The link goes into the progress file; it is sent to Devin only when sharing is ticked.",
+    ].join("\n"),
+  };
+  for (const step of phase1Steps) {
+    const blocks = [
+      `# ${step.title}`,
+      step.what,
+      step.why,
+      pageQuestions[step.key] ??
+        step.checks.map((check) => `- [ ] ${check.label}`).join("\n"),
+      link("Read the full guide", `/phases/1.md#${step.guideAnchor}`),
+    ].filter((block) => block.length > 0);
+    await write(
+      `${output}${stepPath(step.key)}.md`,
+      blocks.join("\n\n") + "\n",
+    );
+  }
+  await write(
+    `${output}/start/finish.md`,
+    [
+      "# You finished Phase 1",
+      "When every required Phase 1 step is done, this page lists what the learner did and gives one next step.",
+      "1. Answer **Which agent will you use on your computer?** The choices are the agents in the subscriptions the learner picked (Claude Code, Grok Bot, Grok Build, Antigravity, Codex). The one their AI app leads to is chosen first, and they can pick another.\n2. Press **Download progress file** (or **Copy progress file**). The file, `starter-progress.json`, explains itself: `about` and `summary` are for the learner, and `for_agents` tells an AI agent what to do next. It records the chosen agent as `choices.phase_2_agent`.\n3. On the computer, open that agent, give it the file and say: Help me start Phase 2.",
+      link("Phase 2 guide", "/phases/2.md"),
+    ].join("\n\n") + "\n",
+  );
+
   await write(`${output}/AGENTS.md`, [
     "# Using Starter Pack with an agent",
     "## Usage",
@@ -720,6 +790,8 @@ export async function generateResources(data: SiteData, output: string) {
     startLinks,
     "## Setup and installation",
     `For computer setup, follow the ${link("Computer Setup instructions", "/skills/computer-setup/SKILL.md")} and review the proposed installation with the learner. For an individual skill, use the installation instructions in its ${link("public skill listing", "/skills.md")}.`,
+    "## Driving the guided pages for a learner",
+    `A personal agent with a browser (Grok Bot, or any agent that can open pages) can walk a learner through ${link("Phase 1", "/start/ai-app.md")} on the site itself. Each step is a page at /start/<step>, with a Markdown copy at /start/<step>.md that names its questions. Answers are ordinary labelled radio buttons, checkboxes and text fields; Continue and Back move between steps, and progress stays in that browser. Ask the learner before every answer that is theirs to give, and never type passwords, codes or keys. On the last page, download or copy the progress file and give it to the learner.`,
     "## Verification and limits",
     `Check progress against the ${link("phase requirements", "/agent/requirements.json")}. If a resource is unavailable, use the exact fallback in the ${link("resource directory", "/agent/resource-links.md")}. The learner controls installation, account changes and publication.`,
   ].join("\n\n") + "\n");
@@ -730,9 +802,8 @@ export async function generateResources(data: SiteData, output: string) {
     "## Curriculum", phaseList,
     "## Lessons and examples", [
       ...data.lessons.map((lesson) => `- ${link(lesson.title, `${lesson.route}.md`)} — ${lesson.summary}`),
-      `- ${link(`${exampleSite.config.name} (fictional example site)`, `${exampleSite.config.base}llms.txt`)} — The example site for the Level 1 lesson.`,
-      `- ${link(`${exampleSite.config.name} API (OpenAPI document)`, "/examples/lantern-tools/v1/openapi.json")} — The read-only HTTP API for the Level 2 lessons; the lantern-tools command returns the same JSON.`,
-      `- ${link("MCP workshop", "/examples/mcp-tool-library/README.md")} — The Level 3 workshop: connect, call and remove a read-only example MCP server.`,
+      `- [Song2Vid](https://song2vid.pages.dev/) — The Level 1 example: a real site built with the Starter Pack course. It publishes llms.txt, Markdown copies of its pages and an Agent Guide.`,
+      `- ${link("MCP workshop", "/examples/mcp-tool-library/README.md")} — The Level 3 workshop: EditBay's hosted read-only server and Cappy's local capture server.`,
       `- ${link("Agent Native 1.1.0 example", "/artifacts/agent-native-example/README.md")} — The Level 4 guide: one capability served as a command and an HTTP API with the released package.`,
     ].join("\n"),
     "## Style guides", `${styleList}\n- ${link("Style guide catalog", "/style/catalog.json")}`,

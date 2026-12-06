@@ -71,19 +71,31 @@ const brands = {
   replit: { name: "Replit", color: true },
   vercel: { name: "Vercel", color: false },
   tailscale: { name: "Tailscale", color: false },
+  "grok-bot": { name: "Grok Bot", color: false },
+  anthropic: { name: "Anthropic", color: false },
+  xai: { name: "xAI", color: false },
+  google: { name: "Google", color: true },
+  gemini: { name: "Gemini", color: true },
+  codex: { name: "Codex", color: false },
+  v0: { name: "v0", color: false },
+  youtube: { name: "YouTube", color: true },
 } as const satisfies Readonly<Record<string, BrandDefinition>>;
 export type BrandName = keyof typeof brands;
 
 type CommonAgent = {
   readonly name: BrandName;
+  /** What a learner opens on the phone. */
   readonly label: string;
+  /** The coding agent on the computer. */
+  readonly harness: string;
 };
 
+/** The four supported providers, in Devin's order of recommendation. */
 export const commonAgents = [
-  { name: "chatgpt", label: "ChatGPT" },
-  { name: "claude", label: "Claude" },
-  { name: "antigravity", label: "Antigravity" },
-  { name: "cursor", label: "Grok Build" },
+  { name: "claude", label: "Claude", harness: "Claude Code" },
+  { name: "grok-bot", label: "Grok Bot", harness: "Grok Build" },
+  { name: "antigravity", label: "Antigravity", harness: "Antigravity" },
+  { name: "chatgpt", label: "ChatGPT", harness: "Codex" },
 ] as const satisfies readonly CommonAgent[];
 
 export function isBrandName(name: string): name is BrandName {
@@ -125,16 +137,14 @@ export function AgentBrands(): ReactElement {
     <div className="agent-destinations">
       <p>Supported chat agents</p>
       <ul className="agent-brands" aria-label="Agents for your starting prompt">
-        {commonAgents
-          .filter(({ name }: CommonAgent): boolean => name !== "antigravity")
-          .map(
-            ({ name, label }: CommonAgent): ReactElement => (
-              <li key={name}>
-                <BrandIcon name={name} />
-                <span>{label}</span>
-              </li>
-            ),
-          )}
+        {commonAgents.map(
+          ({ name, label }: CommonAgent): ReactElement => (
+            <li key={name}>
+              <BrandIcon name={name} />
+              <span>{label}</span>
+            </li>
+          ),
+        )}
       </ul>
     </div>
   );

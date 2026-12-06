@@ -1,5 +1,9 @@
+import { phase1Steps, stepPath } from "./flow.ts";
+
 export const staticRoutes: readonly string[] = [
   "/",
+  ...phase1Steps.map((step) => stepPath(step.key)),
+  "/start/finish",
   "/guide",
   "/style",
   "/style/TypeScript",

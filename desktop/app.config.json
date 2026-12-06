@@ -1,0 +1,14 @@
+{
+  "productName": "Starter Pack",
+  "exeName": "StarterPack",
+  "appId": "com.uppercut-labs.starter-pack",
+  "company": "Uppercut Labs",
+  "description": "Starter Pack on your computer. The guided pages open from the app. Asking the step agent and sending feedback use the hosted site.",
+  "storagePrefix": "starter-pack",
+  "titleBarHeight": 36,
+  "window": { "width": 1280, "height": 800, "minWidth": 720, "minHeight": 540 },
+  "memory": { "budgetMB": 300, "ceilingMB": 680 },
+  "hostedOrigin": "https://starter.uppercut-labs.com",
+  "linux": { "categories": "Education;", "mimeTypes": "" },
+  "mac": { "category": "public.app-category.education" }
+}

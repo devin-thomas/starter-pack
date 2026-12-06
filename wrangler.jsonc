@@ -38,6 +38,13 @@
       ]
     }
   ],
+  "services": [
+    {
+      "binding": "AI_GATEWAY",
+      "service": "uppercut-ai-gateway",
+      "entrypoint": "AgentEntrypoint"
+    }
+  ],
   "ratelimits": [
     {
       "name": "FEEDBACK_RATE_LIMITER",
@@ -61,6 +68,14 @@
       "simple": {
         "limit": 240,
         "period": 60
+      }
+    },
+    {
+      "name": "CHAT_RATE_LIMITER",
+      "namespace_id": "2026120601",
+      "simple": {
+        "limit": 8,
+        "period": 10
       }
     }
   ],

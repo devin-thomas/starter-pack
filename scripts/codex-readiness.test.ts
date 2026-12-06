@@ -92,7 +92,7 @@ test("readiness guide, skills, version catalog, and setup manifest agree", async
   const setup = JSON.parse(await readFile("public/setup/computer-setup.manifest.json", "utf8"));
   const skills = JSON.parse(await readFile("content/skills/manifest.json", "utf8"));
   assert.equal(setup.focused_guides.codex_readiness, "https://starter.uppercut-labs.com/setup/codex-readiness.md");
-  assert.equal(setup.skill_version, "1.1.1");
+  assert.equal(setup.skill_version, "1.1.3");
   for (const skill of versions.skills) {
     const current = await readFile(`public${skill.current}`, "utf8");
     const numbered = await readFile(`public${skill.versioned}`, "utf8");
@@ -120,9 +120,9 @@ test("phone-only and returning learners are not treated as having a computer acc
   assert.match(skill, /ask whether they have a saved record or want help finding it before creating fresh state/);
   assert.match(skill, /do not assume a computer, account, or subscription exists/);
   assert.match(skill, /already using a supported app and can send messages/);
-  assert.match(phase, /A computer or existing subscription is not required to begin/);
+  assert.match(phase, /A computer is not required to begin/);
   assert.ok(packet.includes(skill.trim()), "The fallback packet includes the current companion guidance");
-  assert.ok(packet.includes("A computer or existing subscription is not required to begin"));
+  assert.ok(packet.includes("A computer is not required to begin"));
   assert.match(packet.slice(0, 2000), /A first visit or missing pasted file does not prove the learner has no prior progress/);
   assert.match(packet.slice(0, 2000), /do not claim a new record exists without confirmation/);
   assert.doesNotMatch(phase, /Sign in with the account you use on your computer/);
