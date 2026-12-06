@@ -11,6 +11,7 @@ import { jsonResourceReferences, markdownResourceReferences } from "./style-guid
 import { Ajv2020 } from "ajv/dist/2020.js";
 import addFormats from "ajv-formats";
 import { deployStamp, gitHead } from "./deploy-stamp";
+import { restoreHostedBlobBytes } from "./hosted-bytes.mjs";
 import {
   files,
   generateResources,
@@ -22,7 +23,8 @@ import {
 
 // The generated skill files must be exactly what the last sync wrote (npm run sync-skills).
 // This needs git to hash files; a source archive without git skips it, and `npm run check` still runs it.
-if (spawnSync("git", ["rev-parse", "--is-inside-work-tree"], { stdio: "ignore" }).status === 0) {
+const insideGit = spawnSync("git", ["rev-parse", "--is-inside-work-tree"], { stdio: "ignore" }).status === 0;
+if (insideGit) {
   const synced = spawnSync(process.execPath, ["scripts/check-starterpack-plugin.mjs"], { stdio: "inherit" });
   if (synced.status !== 0) throw new Error("The generated skill files are not what the last sync wrote; see the check above.");
 } else {
@@ -32,6 +34,11 @@ const data = await loadContent();
 await build();
 await generateResources(data, "dist");
 await buildWorkbench("dist", data);
+if (insideGit) {
+  // Hosted skill files are served as the release holds them, not as checkout line endings left them.
+  const restored = restoreHostedBlobBytes(".", "dist");
+  if (restored.length) console.log(`Serving ${restored.length} hosted skill files with their committed bytes (checkout changed their line endings).`);
+}
 await writeFile(
   "dist/deploy.json",
   JSON.stringify(deployStamp(process.env, gitHead), null, 2) + "\n",

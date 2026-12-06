@@ -15,15 +15,201 @@
     },
     {
       "id": "grill-to-build",
-      "version": "1.2.0",
+      "version": "1.3.0",
       "current": "/skills/grill-to-build/current/SKILL.md",
-      "versioned": "/skills/grill-to-build/1.2.0/SKILL.md"
+      "versioned": "/skills/grill-to-build/1.3.0/SKILL.md"
+    },
+    {
+      "id": "task-execution-prompt",
+      "version": "1.1.0",
+      "current": "/skills/task-execution-prompt/current/SKILL.md",
+      "versioned": "/skills/task-execution-prompt/1.1.0/SKILL.md"
+    },
+    {
+      "id": "long-horizon-dashboard",
+      "version": "1.1.0",
+      "current": "/skills/long-horizon-dashboard/current/SKILL.md",
+      "versioned": "/skills/long-horizon-dashboard/1.1.0/SKILL.md"
+    },
+    {
+      "id": "immutable-reports",
+      "version": "1.1.0",
+      "current": "/skills/immutable-reports/current/SKILL.md",
+      "versioned": "/skills/immutable-reports/1.1.0/SKILL.md"
+    },
+    {
+      "id": "request-trace",
+      "version": "1.0.0",
+      "current": "/skills/request-trace/current/SKILL.md",
+      "versioned": "/skills/request-trace/1.0.0/SKILL.md"
     },
     {
       "id": "quick-build",
       "version": "1.1.0",
       "current": "/skills/quick-build/current/SKILL.md",
       "versioned": "/skills/quick-build/1.1.0/SKILL.md"
+    },
+    {
+      "id": "execute-task",
+      "version": "1.1.0",
+      "current": "/skills/execute-task/current/SKILL.md",
+      "versioned": "/skills/execute-task/1.1.0/SKILL.md"
+    },
+    {
+      "id": "execute-task-cycles",
+      "version": "1.1.0",
+      "current": "/skills/execute-task-cycles/current/SKILL.md",
+      "versioned": "/skills/execute-task-cycles/1.1.0/SKILL.md"
+    },
+    {
+      "id": "surface-sweep",
+      "version": "1.3.0",
+      "current": "/skills/surface-sweep/current/SKILL.md",
+      "versioned": "/skills/surface-sweep/1.3.0/SKILL.md"
+    },
+    {
+      "id": "surface-sweep-showcase",
+      "version": "1.1.0",
+      "current": "/skills/surface-sweep-showcase/current/SKILL.md",
+      "versioned": "/skills/surface-sweep-showcase/1.1.0/SKILL.md"
+    },
+    {
+      "id": "no-useless-copy",
+      "version": "1.1.0",
+      "current": "/skills/no-useless-copy/current/SKILL.md",
+      "versioned": "/skills/no-useless-copy/1.1.0/SKILL.md"
+    },
+    {
+      "id": "style",
+      "version": "1.1.1",
+      "current": "/skills/style/current/SKILL.md",
+      "versioned": "/skills/style/1.1.1/SKILL.md"
+    },
+    {
+      "id": "branded-sign-in",
+      "version": "1.2.0",
+      "current": "/skills/branded-sign-in/current/SKILL.md",
+      "versioned": "/skills/branded-sign-in/1.2.0/SKILL.md"
+    },
+    {
+      "id": "agent-cli",
+      "version": "1.2.0",
+      "current": "/skills/agent-cli/current/SKILL.md",
+      "versioned": "/skills/agent-cli/1.2.0/SKILL.md"
+    },
+    {
+      "id": "agent-prompt",
+      "version": "1.1.1",
+      "current": "/skills/agent-prompt/current/SKILL.md",
+      "versioned": "/skills/agent-prompt/1.1.1/SKILL.md"
+    },
+    {
+      "id": "kits",
+      "version": "1.0.0",
+      "current": "/skills/kits/current/SKILL.md",
+      "versioned": "/skills/kits/1.0.0/SKILL.md"
+    },
+    {
+      "id": "review-page",
+      "version": "1.0.0",
+      "current": "/skills/review-page/current/SKILL.md",
+      "versioned": "/skills/review-page/1.0.0/SKILL.md"
+    },
+    {
+      "id": "claude-artifact-workflows",
+      "version": "1.0.0",
+      "current": "/skills/claude-artifact-workflows/current/SKILL.md",
+      "versioned": "/skills/claude-artifact-workflows/1.0.0/SKILL.md"
+    },
+    {
+      "id": "subagent-orchestration",
+      "version": "1.0.1",
+      "current": "/skills/subagent-orchestration/current/SKILL.md",
+      "versioned": "/skills/subagent-orchestration/1.0.1/SKILL.md"
+    },
+    {
+      "id": "better-ui",
+      "version": "1.1.0",
+      "current": "/skills/better-ui/current/SKILL.md",
+      "versioned": "/skills/better-ui/1.1.0/SKILL.md"
+    },
+    {
+      "id": "material-design",
+      "version": "1.0.0",
+      "current": "/skills/material-design/current/SKILL.md",
+      "versioned": "/skills/material-design/1.0.0/SKILL.md"
+    },
+    {
+      "id": "prerender-for-agents",
+      "version": "1.0.0",
+      "current": "/skills/prerender-for-agents/current/SKILL.md",
+      "versioned": "/skills/prerender-for-agents/1.0.0/SKILL.md"
+    },
+    {
+      "id": "browser-verification",
+      "version": "1.0.0",
+      "current": "/skills/browser-verification/current/SKILL.md",
+      "versioned": "/skills/browser-verification/1.0.0/SKILL.md"
+    },
+    {
+      "id": "rescue",
+      "version": "1.0.0",
+      "current": "/skills/rescue/current/SKILL.md",
+      "versioned": "/skills/rescue/1.0.0/SKILL.md"
+    },
+    {
+      "id": "credential-handoff",
+      "version": "1.0.0",
+      "current": "/skills/credential-handoff/current/SKILL.md",
+      "versioned": "/skills/credential-handoff/1.0.0/SKILL.md"
+    },
+    {
+      "id": "pwa-development",
+      "version": "1.1.0",
+      "current": "/skills/pwa-development/current/SKILL.md",
+      "versioned": "/skills/pwa-development/1.1.0/SKILL.md"
+    },
+    {
+      "id": "desktop-app",
+      "version": "1.0.1",
+      "current": "/skills/desktop-app/current/SKILL.md",
+      "versioned": "/skills/desktop-app/1.0.1/SKILL.md"
+    },
+    {
+      "id": "watch-this-video",
+      "version": "1.0.0",
+      "current": "/skills/watch-this-video/current/SKILL.md",
+      "versioned": "/skills/watch-this-video/1.0.0/SKILL.md"
+    },
+    {
+      "id": "watch-this",
+      "version": "1.0.0",
+      "current": "/skills/watch-this/current/SKILL.md",
+      "versioned": "/skills/watch-this/1.0.0/SKILL.md"
+    },
+    {
+      "id": "claude-api-features",
+      "version": "1.0.0",
+      "current": "/skills/claude-api-features/current/SKILL.md",
+      "versioned": "/skills/claude-api-features/1.0.0/SKILL.md"
+    },
+    {
+      "id": "claude-api-usage",
+      "version": "1.0.0",
+      "current": "/skills/claude-api-usage/current/SKILL.md",
+      "versioned": "/skills/claude-api-usage/1.0.0/SKILL.md"
+    },
+    {
+      "id": "mobile-readability-check",
+      "version": "1.0.0",
+      "current": "/skills/mobile-readability-check/current/SKILL.md",
+      "versioned": "/skills/mobile-readability-check/1.0.0/SKILL.md"
+    },
+    {
+      "id": "claude-workflow-authoring",
+      "version": "1.0.0",
+      "current": "/skills/claude-workflow-authoring/current/SKILL.md",
+      "versioned": "/skills/claude-workflow-authoring/1.0.0/SKILL.md"
     }
   ]
 }

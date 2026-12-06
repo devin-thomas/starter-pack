@@ -1,0 +1,65 @@
+{
+  "schemaVersion": 1,
+  "skillName": "agent-prompt",
+  "skillBlobSha": "effc1cfa2cf123d599f47afe67263b4d273da3b1",
+  "auditComplete": true,
+  "resources": [
+    {
+      "key": "formats",
+      "path": "references/formats.md",
+      "gitBlobSha": "36046e41e48faf19e5997f0639d208f353a06d37",
+      "required": "optional"
+    },
+    {
+      "key": "contract",
+      "path": "references/contract.md",
+      "gitBlobSha": "868dee5d93d606b095962a8cf03e20d4cf836904",
+      "required": "stage",
+      "stages": [
+        "implementation",
+        "audit"
+      ]
+    },
+    {
+      "key": "observed-patterns",
+      "path": "references/observed-patterns.md",
+      "gitBlobSha": "a9f35b54f4b2b838176b7ad15fa3a9bd5d529abc",
+      "required": "optional"
+    },
+    {
+      "key": "default-appearance",
+      "path": "references/default-appearance.md",
+      "gitBlobSha": "0acc2d2613ce3eef9e7076318d565e6f7a9c8d20",
+      "required": "optional"
+    },
+    {
+      "key": "default-stylesheet",
+      "path": "assets/agent-prompt.css",
+      "gitBlobSha": "50733b6d426404b0242c201a2f871eafe9188f68",
+      "required": "optional"
+    },
+    {
+      "key": "agent-metadata",
+      "path": "agents/openai.yaml",
+      "gitBlobSha": "5fc9e4b54f0a78cc75e6270aaca29e2aa2e6f691",
+      "required": "optional"
+    }
+  ],
+  "stages": [
+    {
+      "key": "implementation",
+      "resources": [
+        "contract"
+      ],
+      "dependencies": []
+    },
+    {
+      "key": "audit",
+      "resources": [
+        "contract"
+      ],
+      "dependencies": []
+    }
+  ],
+  "dependencies": []
+}

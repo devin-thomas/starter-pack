@@ -1,12 +1,11 @@
 {
   "schemaVersion": 1,
   "package": "@uppercut-labs/skills",
-  "packageVersion": "1.7.0",
+  "packageVersion": "2.0.0",
   "categories": [
     "plan",
     "build",
-    "specialized",
-    "fun"
+    "specialized"
   ],
   "skills": [
     {
@@ -19,18 +18,17 @@
       "version": "1.1.3",
       "relatedSkills": [
         "computer-setup",
-        "grill-to-build",
         "quick-build"
       ],
       "prerequisites": [],
-      "source": "devin-thomas/starter-pack",
       "hosted": {
         "current": "/skills/starter-pack/current/SKILL.md",
         "versioned": "/skills/starter-pack/1.1.3/SKILL.md"
       },
       "hostedVersions": [
         "1.1.3"
-      ]
+      ],
+      "source": "devin-thomas/skills"
     },
     {
       "kind": "skill",
@@ -44,14 +42,14 @@
         "starter-pack"
       ],
       "prerequisites": [],
-      "source": "devin-thomas/starter-pack",
       "hosted": {
         "current": "/skills/computer-setup/current/SKILL.md",
         "versioned": "/skills/computer-setup/1.1.3/SKILL.md"
       },
       "hostedVersions": [
         "1.1.3"
-      ]
+      ],
+      "source": "devin-thomas/skills"
     },
     {
       "kind": "skill",
@@ -60,26 +58,26 @@
       "summary": "Turn a rough idea into an implementation-ready build pack through structured design grilling and specification.",
       "category": "plan",
       "order": 3,
-      "version": "1.2.0",
+      "version": "1.3.0",
       "relatedSkills": [
         "quick-build",
         "task-execution-prompt"
       ],
       "prerequisites": [],
-      "source": "devin-thomas/skills",
       "hosted": {
         "current": "/skills/grill-to-build/current/SKILL.md",
-        "versioned": "/skills/grill-to-build/1.2.0/SKILL.md"
+        "versioned": "/skills/grill-to-build/1.3.0/SKILL.md"
       },
       "hostedVersions": [
-        "1.2.0"
-      ]
+        "1.3.0"
+      ],
+      "source": "devin-thomas/skills"
     },
     {
       "kind": "skill",
       "id": "task-execution-prompt",
       "title": "Task Execution Prompt",
-      "summary": "Define an autonomous repository workflow with automatic repair, async owner questions, and clear completion evidence.",
+      "summary": "Create a repository-specific TASK-EXECUTION-PROMPT.md that defines how future work is executed.",
       "category": "plan",
       "order": 4,
       "version": "1.1.0",
@@ -88,8 +86,14 @@
         "execute-task-cycles"
       ],
       "prerequisites": [],
-      "source": "devin-thomas/skills",
-      "hostedVersions": []
+      "hosted": {
+        "current": "/skills/task-execution-prompt/current/SKILL.md",
+        "versioned": "/skills/task-execution-prompt/1.1.0/SKILL.md"
+      },
+      "hostedVersions": [
+        "1.1.0"
+      ],
+      "source": "devin-thomas/skills"
     },
     {
       "kind": "skill",
@@ -105,8 +109,14 @@
         "task-execution-prompt"
       ],
       "prerequisites": [],
-      "source": "devin-thomas/skills",
-      "hostedVersions": []
+      "hosted": {
+        "current": "/skills/long-horizon-dashboard/current/SKILL.md",
+        "versioned": "/skills/long-horizon-dashboard/1.1.0/SKILL.md"
+      },
+      "hostedVersions": [
+        "1.1.0"
+      ],
+      "source": "devin-thomas/skills"
     },
     {
       "kind": "skill",
@@ -118,8 +128,35 @@
       "version": "1.1.0",
       "relatedSkills": [],
       "prerequisites": [],
-      "source": "devin-thomas/skills",
-      "hostedVersions": []
+      "hosted": {
+        "current": "/skills/immutable-reports/current/SKILL.md",
+        "versioned": "/skills/immutable-reports/1.1.0/SKILL.md"
+      },
+      "hostedVersions": [
+        "1.1.0"
+      ],
+      "source": "devin-thomas/skills"
+    },
+    {
+      "kind": "skill",
+      "id": "request-trace",
+      "title": "Request Trace",
+      "summary": "Keep every statement of a long request as a numbered row with a reading, an owner, a status and evidence, and check the work against the rows before reporting.",
+      "category": "plan",
+      "order": 7,
+      "version": "1.0.0",
+      "relatedSkills": [
+        "rescue"
+      ],
+      "prerequisites": [],
+      "hosted": {
+        "current": "/skills/request-trace/current/SKILL.md",
+        "versioned": "/skills/request-trace/1.0.0/SKILL.md"
+      },
+      "hostedVersions": [
+        "1.0.0"
+      ],
+      "source": "devin-thomas/skills"
     },
     {
       "kind": "skill",
@@ -134,20 +171,20 @@
         "surface-sweep"
       ],
       "prerequisites": [],
-      "source": "devin-thomas/skills",
       "hosted": {
         "current": "/skills/quick-build/current/SKILL.md",
         "versioned": "/skills/quick-build/1.1.0/SKILL.md"
       },
       "hostedVersions": [
         "1.1.0"
-      ]
+      ],
+      "source": "devin-thomas/skills"
     },
     {
       "kind": "skill",
       "id": "execute-task",
       "title": "Execute Task",
-      "summary": "Complete a selected repository task through automatic repair, verification, and authorized delivery.",
+      "summary": "Complete exactly one next executable repository task with full evidence and validation.",
       "category": "build",
       "order": 2,
       "version": "1.1.0",
@@ -157,14 +194,20 @@
         "long-horizon-dashboard"
       ],
       "prerequisites": [],
-      "source": "devin-thomas/skills",
-      "hostedVersions": []
+      "hosted": {
+        "current": "/skills/execute-task/current/SKILL.md",
+        "versioned": "/skills/execute-task/1.1.0/SKILL.md"
+      },
+      "hostedVersions": [
+        "1.1.0"
+      ],
+      "source": "devin-thomas/skills"
     },
     {
       "kind": "skill",
       "id": "execute-task-cycles",
       "title": "Execute Task Cycles",
-      "summary": "Continue an authorized backlog, including AFK runs, while keeping human-blocked items pending and completing independent ready work.",
+      "summary": "Run execute-task sequentially across a multi-task backlog until the cycle limit or backlog is exhausted.",
       "category": "build",
       "order": 3,
       "version": "1.1.0",
@@ -178,8 +221,14 @@
           "reason": "Runs execute-task as its inner loop"
         }
       ],
-      "source": "devin-thomas/skills",
-      "hostedVersions": []
+      "hosted": {
+        "current": "/skills/execute-task-cycles/current/SKILL.md",
+        "versioned": "/skills/execute-task-cycles/1.1.0/SKILL.md"
+      },
+      "hostedVersions": [
+        "1.1.0"
+      ],
+      "source": "devin-thomas/skills"
     },
     {
       "kind": "skill",
@@ -193,8 +242,14 @@
         "surface-sweep-showcase"
       ],
       "prerequisites": [],
-      "source": "devin-thomas/skills",
-      "hostedVersions": []
+      "hosted": {
+        "current": "/skills/surface-sweep/current/SKILL.md",
+        "versioned": "/skills/surface-sweep/1.3.0/SKILL.md"
+      },
+      "hostedVersions": [
+        "1.3.0"
+      ],
+      "source": "devin-thomas/skills"
     },
     {
       "kind": "skill",
@@ -213,8 +268,14 @@
           "reason": "Extends Surface Sweep with showcase delivery"
         }
       ],
-      "source": "devin-thomas/skills",
-      "hostedVersions": []
+      "hosted": {
+        "current": "/skills/surface-sweep-showcase/current/SKILL.md",
+        "versioned": "/skills/surface-sweep-showcase/1.1.0/SKILL.md"
+      },
+      "hostedVersions": [
+        "1.1.0"
+      ],
+      "source": "devin-thomas/skills"
     },
     {
       "kind": "skill",
@@ -226,8 +287,14 @@
       "version": "1.1.0",
       "relatedSkills": [],
       "prerequisites": [],
-      "source": "devin-thomas/skills",
-      "hostedVersions": []
+      "hosted": {
+        "current": "/skills/no-useless-copy/current/SKILL.md",
+        "versioned": "/skills/no-useless-copy/1.1.0/SKILL.md"
+      },
+      "hostedVersions": [
+        "1.1.0"
+      ],
+      "source": "devin-thomas/skills"
     },
     {
       "kind": "skill",
@@ -236,11 +303,17 @@
       "summary": "Scan code against the matching Starter Pack style guide and report changes, or apply them with refactor.",
       "category": "build",
       "order": 7,
-      "version": "1.1.0",
+      "version": "1.1.1",
       "relatedSkills": [],
       "prerequisites": [],
-      "source": "devin-thomas/skills",
-      "hostedVersions": []
+      "hosted": {
+        "current": "/skills/style/current/SKILL.md",
+        "versioned": "/skills/style/1.1.1/SKILL.md"
+      },
+      "hostedVersions": [
+        "1.1.1"
+      ],
+      "source": "devin-thomas/skills"
     },
     {
       "kind": "skill",
@@ -254,8 +327,14 @@
         "surface-sweep"
       ],
       "prerequisites": [],
-      "source": "devin-thomas/skills",
-      "hostedVersions": []
+      "hosted": {
+        "current": "/skills/branded-sign-in/current/SKILL.md",
+        "versioned": "/skills/branded-sign-in/1.2.0/SKILL.md"
+      },
+      "hostedVersions": [
+        "1.2.0"
+      ],
+      "source": "devin-thomas/skills"
     },
     {
       "kind": "skill",
@@ -267,8 +346,14 @@
       "version": "1.2.0",
       "relatedSkills": [],
       "prerequisites": [],
-      "source": "devin-thomas/skills",
-      "hostedVersions": []
+      "hosted": {
+        "current": "/skills/agent-cli/current/SKILL.md",
+        "versioned": "/skills/agent-cli/1.2.0/SKILL.md"
+      },
+      "hostedVersions": [
+        "1.2.0"
+      ],
+      "source": "devin-thomas/skills"
     },
     {
       "kind": "skill",
@@ -283,8 +368,14 @@
         "branded-sign-in"
       ],
       "prerequisites": [],
-      "source": "devin-thomas/skills",
-      "hostedVersions": []
+      "hosted": {
+        "current": "/skills/agent-prompt/current/SKILL.md",
+        "versioned": "/skills/agent-prompt/1.1.1/SKILL.md"
+      },
+      "hostedVersions": [
+        "1.1.1"
+      ],
+      "source": "devin-thomas/skills"
     },
     {
       "kind": "skill",
@@ -296,8 +387,14 @@
       "version": "1.0.0",
       "relatedSkills": [],
       "prerequisites": [],
-      "source": "devin-thomas/skills",
-      "hostedVersions": []
+      "hosted": {
+        "current": "/skills/kits/current/SKILL.md",
+        "versioned": "/skills/kits/1.0.0/SKILL.md"
+      },
+      "hostedVersions": [
+        "1.0.0"
+      ],
+      "source": "devin-thomas/skills"
     },
     {
       "kind": "skill",
@@ -311,8 +408,14 @@
         "kits"
       ],
       "prerequisites": [],
-      "source": "devin-thomas/skills",
-      "hostedVersions": []
+      "hosted": {
+        "current": "/skills/review-page/current/SKILL.md",
+        "versioned": "/skills/review-page/1.0.0/SKILL.md"
+      },
+      "hostedVersions": [
+        "1.0.0"
+      ],
+      "source": "devin-thomas/skills"
     },
     {
       "kind": "skill",
@@ -326,8 +429,14 @@
         "review-page"
       ],
       "prerequisites": [],
-      "source": "devin-thomas/skills",
-      "hostedVersions": []
+      "hosted": {
+        "current": "/skills/claude-artifact-workflows/current/SKILL.md",
+        "versioned": "/skills/claude-artifact-workflows/1.0.0/SKILL.md"
+      },
+      "hostedVersions": [
+        "1.0.0"
+      ],
+      "source": "devin-thomas/skills"
     },
     {
       "kind": "skill",
@@ -336,13 +445,19 @@
       "summary": "Plan and supervise bounded parallel sub-agents for investigation, implementation, review and verification, with model and effort routing.",
       "category": "build",
       "order": 14,
-      "version": "1.0.0",
+      "version": "1.0.1",
       "relatedSkills": [
         "agent-cli"
       ],
       "prerequisites": [],
-      "source": "devin-thomas/skills",
-      "hostedVersions": []
+      "hosted": {
+        "current": "/skills/subagent-orchestration/current/SKILL.md",
+        "versioned": "/skills/subagent-orchestration/1.0.1/SKILL.md"
+      },
+      "hostedVersions": [
+        "1.0.1"
+      ],
+      "source": "devin-thomas/skills"
     },
     {
       "kind": "skill",
@@ -357,8 +472,14 @@
         "surface-sweep"
       ],
       "prerequisites": [],
-      "source": "devin-thomas/skills",
-      "hostedVersions": []
+      "hosted": {
+        "current": "/skills/better-ui/current/SKILL.md",
+        "versioned": "/skills/better-ui/1.1.0/SKILL.md"
+      },
+      "hostedVersions": [
+        "1.1.0"
+      ],
+      "source": "devin-thomas/skills"
     },
     {
       "kind": "skill",
@@ -373,8 +494,14 @@
         "no-useless-copy"
       ],
       "prerequisites": [],
-      "source": "devin-thomas/skills",
-      "hostedVersions": []
+      "hosted": {
+        "current": "/skills/material-design/current/SKILL.md",
+        "versioned": "/skills/material-design/1.0.0/SKILL.md"
+      },
+      "hostedVersions": [
+        "1.0.0"
+      ],
+      "source": "devin-thomas/skills"
     },
     {
       "kind": "skill",
@@ -389,8 +516,75 @@
         "better-ui"
       ],
       "prerequisites": [],
-      "source": "devin-thomas/skills",
-      "hostedVersions": []
+      "hosted": {
+        "current": "/skills/prerender-for-agents/current/SKILL.md",
+        "versioned": "/skills/prerender-for-agents/1.0.0/SKILL.md"
+      },
+      "hostedVersions": [
+        "1.0.0"
+      ],
+      "source": "devin-thomas/skills"
+    },
+    {
+      "kind": "skill",
+      "id": "browser-verification",
+      "title": "Browser Verification",
+      "summary": "Reuse a project's browser tooling to exercise a web flow or reproduce a browser bug, and keep the check that should last in the project's own test suite.",
+      "category": "build",
+      "order": 18,
+      "version": "1.0.0",
+      "relatedSkills": [
+        "surface-sweep"
+      ],
+      "prerequisites": [],
+      "hosted": {
+        "current": "/skills/browser-verification/current/SKILL.md",
+        "versioned": "/skills/browser-verification/1.0.0/SKILL.md"
+      },
+      "hostedVersions": [
+        "1.0.0"
+      ],
+      "source": "devin-thomas/skills"
+    },
+    {
+      "kind": "skill",
+      "id": "rescue",
+      "title": "Rescue",
+      "summary": "Take over a failed AI chat, stalled build or ordered list of prompts: recover the intent, diagnose what went wrong and finish the work, with proof for each requirement.",
+      "category": "build",
+      "order": 19,
+      "version": "1.0.0",
+      "relatedSkills": [
+        "request-trace"
+      ],
+      "prerequisites": [],
+      "hosted": {
+        "current": "/skills/rescue/current/SKILL.md",
+        "versioned": "/skills/rescue/1.0.0/SKILL.md"
+      },
+      "hostedVersions": [
+        "1.0.0"
+      ],
+      "source": "devin-thomas/skills"
+    },
+    {
+      "kind": "skill",
+      "id": "credential-handoff",
+      "title": "Credential Handoff",
+      "summary": "Finish setup that needs values from a third-party dashboard: the person signs in, and the agent finds, captures, routes and verifies the values without showing them.",
+      "category": "build",
+      "order": 20,
+      "version": "1.0.0",
+      "relatedSkills": [],
+      "prerequisites": [],
+      "hosted": {
+        "current": "/skills/credential-handoff/current/SKILL.md",
+        "versioned": "/skills/credential-handoff/1.0.0/SKILL.md"
+      },
+      "hostedVersions": [
+        "1.0.0"
+      ],
+      "source": "devin-thomas/skills"
     },
     {
       "kind": "skill",
@@ -402,34 +596,14 @@
       "version": "1.1.0",
       "relatedSkills": [],
       "prerequisites": [],
-      "source": "devin-thomas/skills",
-      "hostedVersions": []
-    },
-    {
-      "kind": "skill",
-      "id": "vidchopper-cli",
-      "title": "VidChopper CLI",
-      "summary": "Plan, review, export, and verify local video chapter clips with VidChopperCLI and ChapterFiles on Windows and Apple Silicon macOS.",
-      "category": "specialized",
-      "order": 2,
-      "version": "1.2.0",
-      "relatedSkills": [],
-      "prerequisites": [
-        {
-          "platform": "windows",
-          "reason": "Supported on Windows 10/11 x64"
-        },
-        {
-          "platform": "macos",
-          "reason": "Supported on macOS 15+ Apple Silicon"
-        },
-        {
-          "application": "VidChopperCLI 1.2.0",
-          "reason": "Verified against VidChopperCLI 1.2.0 / schema 1 / skill-contract 1"
-        }
+      "hosted": {
+        "current": "/skills/pwa-development/current/SKILL.md",
+        "versioned": "/skills/pwa-development/1.1.0/SKILL.md"
+      },
+      "hostedVersions": [
+        "1.1.0"
       ],
-      "source": "devin-thomas/vid-chopper",
-      "hostedVersions": []
+      "source": "devin-thomas/skills"
     },
     {
       "kind": "skill",
@@ -438,14 +612,20 @@
       "summary": "Build or improve a fast, measured desktop app: SwiftUI on macOS, a Rust utility on Windows, or an Electron content app over a bundled tool on all three systems.",
       "category": "specialized",
       "order": 3,
-      "version": "1.0.0",
+      "version": "1.0.1",
       "relatedSkills": [
         "style",
         "branded-sign-in"
       ],
       "prerequisites": [],
-      "source": "devin-thomas/skills",
-      "hostedVersions": []
+      "hosted": {
+        "current": "/skills/desktop-app/current/SKILL.md",
+        "versioned": "/skills/desktop-app/1.0.1/SKILL.md"
+      },
+      "hostedVersions": [
+        "1.0.1"
+      ],
+      "source": "devin-thomas/skills"
     },
     {
       "kind": "skill",
@@ -459,8 +639,14 @@
         "watch-this"
       ],
       "prerequisites": [],
-      "source": "devin-thomas/skills",
-      "hostedVersions": []
+      "hosted": {
+        "current": "/skills/watch-this-video/current/SKILL.md",
+        "versioned": "/skills/watch-this-video/1.0.0/SKILL.md"
+      },
+      "hostedVersions": [
+        "1.0.0"
+      ],
+      "source": "devin-thomas/skills"
     },
     {
       "kind": "skill",
@@ -479,29 +665,153 @@
           "reason": "Uses watch-this-video for the video evidence"
         }
       ],
-      "source": "devin-thomas/skills",
-      "hostedVersions": []
+      "hosted": {
+        "current": "/skills/watch-this/current/SKILL.md",
+        "versioned": "/skills/watch-this/1.0.0/SKILL.md"
+      },
+      "hostedVersions": [
+        "1.0.0"
+      ],
+      "source": "devin-thomas/skills"
     },
     {
       "kind": "skill",
-      "id": "perfect-playlist",
-      "title": "Perfect Playlist",
-      "summary": "Build exact Spotify playlists using the Perfect Playlist CLI with structured music selection.",
-      "category": "fun",
-      "order": 1,
-      "version": "1.1.0",
+      "id": "claude-api-features",
+      "title": "Claude API Features",
+      "summary": "Find which Claude API and Managed Agents features replace hand-written code, with status, exact enable syntax, supported models, limits and incompatibilities, from the docs as of 2026-12-06.",
+      "category": "specialized",
+      "order": 7,
+      "version": "1.0.0",
+      "relatedSkills": [
+        "claude-api-usage"
+      ],
+      "prerequisites": [
+        {
+          "application": "Python 3",
+          "reason": "Runs the bundled helper scripts"
+        }
+      ],
+      "hosted": {
+        "current": "/skills/claude-api-features/current/SKILL.md",
+        "versioned": "/skills/claude-api-features/1.0.0/SKILL.md"
+      },
+      "hostedVersions": [
+        "1.0.0"
+      ],
+      "source": "devin-thomas/skills"
+    },
+    {
+      "kind": "skill",
+      "id": "claude-api-usage",
+      "title": "Claude API Usage",
+      "summary": "Audit code that calls the Claude API for wasted usage and pick the fixes: prompt caching, Batch, effort, model choice and context management, with prices as of 2026-12-06.",
+      "category": "specialized",
+      "order": 8,
+      "version": "1.0.0",
+      "relatedSkills": [
+        "claude-api-features"
+      ],
+      "prerequisites": [
+        {
+          "application": "Python 3",
+          "reason": "Runs the bundled helper scripts"
+        }
+      ],
+      "hosted": {
+        "current": "/skills/claude-api-usage/current/SKILL.md",
+        "versioned": "/skills/claude-api-usage/1.0.0/SKILL.md"
+      },
+      "hostedVersions": [
+        "1.0.0"
+      ],
+      "source": "devin-thomas/skills"
+    },
+    {
+      "kind": "skill",
+      "id": "mobile-readability-check",
+      "title": "Mobile Readability Check",
+      "summary": "Find desktop screen footage in a video cut that will not read on a phone, and write recapture requests for a phone recording.",
+      "category": "specialized",
+      "order": 9,
+      "version": "1.0.0",
       "relatedSkills": [],
-      "prerequisites": [],
-      "source": "devin-thomas/skills",
-      "hostedVersions": []
+      "prerequisites": [
+        {
+          "application": "ffmpeg",
+          "reason": "Extracts phone-size frames from a render or screen capture"
+        }
+      ],
+      "hosted": {
+        "current": "/skills/mobile-readability-check/current/SKILL.md",
+        "versioned": "/skills/mobile-readability-check/1.0.0/SKILL.md"
+      },
+      "hostedVersions": [
+        "1.0.0"
+      ],
+      "source": "devin-thomas/skills"
+    },
+    {
+      "kind": "skill",
+      "id": "claude-workflow-authoring",
+      "title": "Claude Workflow Authoring",
+      "summary": "Design, audit and repair Claude Code dynamic workflow scripts against a brief, with a requirement ledger, phase barriers, an evidence registry, artifact checks and an honest final outcome. Adds to the built-in workflow-authoring skill.",
+      "category": "specialized",
+      "order": 10,
+      "version": "1.0.0",
+      "relatedSkills": [
+        "subagent-orchestration"
+      ],
+      "prerequisites": [
+        {
+          "application": "Python 3",
+          "reason": "Runs the bundled workflow linter, artifact checker and tests"
+        }
+      ],
+      "hosted": {
+        "current": "/skills/claude-workflow-authoring/current/SKILL.md",
+        "versioned": "/skills/claude-workflow-authoring/1.0.0/SKILL.md"
+      },
+      "hostedVersions": [
+        "1.0.0"
+      ],
+      "source": "devin-thomas/skills"
     }
   ],
   "pointers": [
     {
       "kind": "pointer",
+      "id": "agent-native",
+      "title": "Agent Native",
+      "summary": "A TypeScript library that exposes an application's real functions as typed, permission-checked capabilities on HTTP, MCP, command-line and browser surfaces. Its agent skill guides a coding agent through adding it to an existing site or Node application.",
+      "homepage": "https://github.com/uppercut-labs/agent-native#readme",
+      "skills": [
+        {
+          "id": "agent-native",
+          "repository": "uppercut-labs/agent-native",
+          "path": "skill/agent-native/SKILL.md",
+          "dvnSelector": null,
+          "hostedUrl": "https://docs.uppercut-labs.com/agent-native/skill/agent-native/SKILL.md"
+        }
+      ],
+      "install": [
+        {
+          "kind": "npm",
+          "text": "npm install @uppercut-labs/agent-native",
+          "url": "https://github.com/uppercut-labs/agent-native/blob/main/docs/installation.md"
+        },
+        {
+          "kind": "repository",
+          "text": "Copy the skill/agent-native folder (SKILL.md and references/) into your agent’s skills folder; the npm package carries it under node_modules/@uppercut-labs/agent-native/skill/agent-native/",
+          "url": "https://github.com/uppercut-labs/agent-native/blob/main/docs/for-agents.md"
+        }
+      ],
+      "replaces": []
+    },
+    {
+      "kind": "pointer",
       "id": "cappy",
       "title": "Cappy",
-      "summary": "Set up and run Cappy to capture reproducible game footage: connect the Godot addon, configure OBS and FFmpeg presets, record, replay, compare builds, and read Cappy errors.",
+      "summary": "A reproducible game capture tool: it connects a Godot game to OBS and FFmpeg so a command line can record, replay and compare builds. Its agent skill sets Cappy up and runs it.",
       "homepage": "https://cappy.uppercut-labs.com",
       "skills": [
         {
@@ -516,16 +826,267 @@
         {
           "kind": "npm",
           "text": "npm install --save-dev @uppercut-labs/cappy",
-          "url": "https://www.npmjs.com/package/@uppercut-labs/cappy"
+          "url": "https://docs.uppercut-labs.com/cappy/"
+        },
+        {
+          "kind": "repository",
+          "text": "Copy .agents/skills/cappy into your agent’s skills folder, or point your agent at node_modules/@uppercut-labs/cappy/.agents/skills/cappy/SKILL.md after installing the package",
+          "url": "https://github.com/uppercut-labs/cappy/blob/main/.agents/skills/cappy/README.md"
         }
       ],
       "replaces": []
+    },
+    {
+      "kind": "pointer",
+      "id": "editbay",
+      "title": "EditBay",
+      "summary": "Video-editing skills and local tools for coding agents: turn a brief into a timed edit, verify the delivered file and keep the evidence beside the work. It is a Claude Code plugin, and a read-only hosted MCP serves the same skills as text.",
+      "homepage": "https://editbay.uppercut-labs.com",
+      "skills": [
+        {
+          "id": "app-capture",
+          "repository": "devin-thomas/editbay",
+          "path": "skills/app-capture/SKILL.md",
+          "dvnSelector": null,
+          "hostedUrl": null
+        },
+        {
+          "id": "beat-sheet",
+          "repository": "devin-thomas/editbay",
+          "path": "skills/beat-sheet/SKILL.md",
+          "dvnSelector": null,
+          "hostedUrl": null
+        },
+        {
+          "id": "broll-sourcing",
+          "repository": "devin-thomas/editbay",
+          "path": "skills/broll-sourcing/SKILL.md",
+          "dvnSelector": null,
+          "hostedUrl": null
+        },
+        {
+          "id": "cinematic-grammar",
+          "repository": "devin-thomas/editbay",
+          "path": "skills/cinematic-grammar/SKILL.md",
+          "dvnSelector": null,
+          "hostedUrl": null
+        },
+        {
+          "id": "delivery-pack",
+          "repository": "devin-thomas/editbay",
+          "path": "skills/delivery-pack/SKILL.md",
+          "dvnSelector": null,
+          "hostedUrl": null
+        },
+        {
+          "id": "film-critic",
+          "repository": "devin-thomas/editbay",
+          "path": "skills/film-critic/SKILL.md",
+          "dvnSelector": null,
+          "hostedUrl": null
+        },
+        {
+          "id": "footage-intake",
+          "repository": "devin-thomas/editbay",
+          "path": "skills/footage-intake/SKILL.md",
+          "dvnSelector": null,
+          "hostedUrl": null
+        },
+        {
+          "id": "motion-build",
+          "repository": "devin-thomas/editbay",
+          "path": "skills/motion-build/SKILL.md",
+          "dvnSelector": null,
+          "hostedUrl": null
+        },
+        {
+          "id": "reference-to-style",
+          "repository": "devin-thomas/editbay",
+          "path": "skills/reference-to-style/SKILL.md",
+          "dvnSelector": null,
+          "hostedUrl": null
+        },
+        {
+          "id": "render-verify",
+          "repository": "devin-thomas/editbay",
+          "path": "skills/render-verify/SKILL.md",
+          "dvnSelector": null,
+          "hostedUrl": null
+        },
+        {
+          "id": "rough-cut",
+          "repository": "devin-thomas/editbay",
+          "path": "skills/rough-cut/SKILL.md",
+          "dvnSelector": null,
+          "hostedUrl": null
+        },
+        {
+          "id": "short-form-clip-pipeline",
+          "repository": "devin-thomas/editbay",
+          "path": "skills/short-form-clip-pipeline/SKILL.md",
+          "dvnSelector": null,
+          "hostedUrl": null
+        },
+        {
+          "id": "skill-retro",
+          "repository": "devin-thomas/editbay",
+          "path": "skills/skill-retro/SKILL.md",
+          "dvnSelector": null,
+          "hostedUrl": null
+        },
+        {
+          "id": "sound-bed",
+          "repository": "devin-thomas/editbay",
+          "path": "skills/sound-bed/SKILL.md",
+          "dvnSelector": null,
+          "hostedUrl": null
+        },
+        {
+          "id": "style-craft-reel",
+          "repository": "devin-thomas/editbay",
+          "path": "skills/style-craft-reel/SKILL.md",
+          "dvnSelector": null,
+          "hostedUrl": null
+        },
+        {
+          "id": "style-edit-talks-back",
+          "repository": "devin-thomas/editbay",
+          "path": "skills/style-edit-talks-back/SKILL.md",
+          "dvnSelector": null,
+          "hostedUrl": null
+        },
+        {
+          "id": "style-music-promo",
+          "repository": "devin-thomas/editbay",
+          "path": "skills/style-music-promo/SKILL.md",
+          "dvnSelector": null,
+          "hostedUrl": null
+        },
+        {
+          "id": "transcript-reconcile",
+          "repository": "devin-thomas/editbay",
+          "path": "skills/transcript-reconcile/SKILL.md",
+          "dvnSelector": null,
+          "hostedUrl": null
+        },
+        {
+          "id": "video-director",
+          "repository": "devin-thomas/editbay",
+          "path": "skills/video-director/SKILL.md",
+          "dvnSelector": null,
+          "hostedUrl": null
+        },
+        {
+          "id": "voiceover",
+          "repository": "devin-thomas/editbay",
+          "path": "skills/voiceover/SKILL.md",
+          "dvnSelector": null,
+          "hostedUrl": null
+        }
+      ],
+      "install": [
+        {
+          "kind": "plugin-marketplace",
+          "text": "claude plugin marketplace add devin-thomas/editbay, then claude plugin install editbay@editbay",
+          "url": "https://github.com/devin-thomas/editbay#start-with-your-agent"
+        },
+        {
+          "kind": "repository",
+          "text": "Link the skills folders of the repository into your Codex skills installation",
+          "url": "https://github.com/devin-thomas/editbay#start-with-your-agent"
+        }
+      ],
+      "replaces": []
+    },
+    {
+      "kind": "pointer",
+      "id": "perfect-playlist",
+      "title": "Perfect Playlist",
+      "summary": "A command-line tool and Python package that builds the Spotify playlist you chose from an ordered list of exact track references, keeps order and duplicates, and checks what Spotify stored. Its agent skill drives the tool.",
+      "homepage": "https://perfectplaylist.dev",
+      "skills": [
+        {
+          "id": "perfect-playlist",
+          "repository": "devin-thomas/perfect-playlist",
+          "path": "SKILL.md",
+          "dvnSelector": "public/perfect-playlist",
+          "hostedUrl": "https://perfectplaylist.dev/SKILL.md"
+        }
+      ],
+      "install": [
+        {
+          "kind": "pypi",
+          "text": "python -m pip install perfect-playlist",
+          "url": "https://pypi.org/project/perfect-playlist/"
+        }
+      ],
+      "replaces": [
+        "perfect-playlist"
+      ]
+    },
+    {
+      "kind": "pointer",
+      "id": "vidchopper",
+      "title": "VidChopper",
+      "summary": "A desktop app that cuts one source video into chapter clips with ffmpeg, with a command-line mode and an MCP server for local agents. It ships three agent skills: vidchopper connects an agent and chooses a route, vidchopper-cli runs the command line, vidchopper-mcp uses the MCP tools.",
+      "homepage": "https://vidchopper.app",
+      "skills": [
+        {
+          "id": "vidchopper",
+          "repository": "devin-thomas/vid-chopper",
+          "path": ".agents/skills/vidchopper/SKILL.md",
+          "dvnSelector": "public/vidchopper",
+          "hostedUrl": "https://vidchopper.app/agents/vidchopper/SKILL.md"
+        },
+        {
+          "id": "vidchopper-mcp",
+          "repository": "devin-thomas/vid-chopper",
+          "path": ".agents/skills/vidchopper-mcp/SKILL.md",
+          "dvnSelector": "public/vidchopper-mcp",
+          "hostedUrl": "https://vidchopper.app/agents/vidchopper-mcp/SKILL.md"
+        },
+        {
+          "id": "vidchopper-cli",
+          "repository": "devin-thomas/vid-chopper",
+          "path": ".agents/skills/vidchopper-cli/SKILL.md",
+          "dvnSelector": "public/vidchopper-cli",
+          "hostedUrl": "https://vidchopper.app/agents/vidchopper-cli/SKILL.md"
+        }
+      ],
+      "install": [
+        {
+          "kind": "app-download",
+          "text": "Download the latest release for Windows 10/11 x64 or Apple silicon macOS; the app includes the three skills",
+          "url": "https://github.com/devin-thomas/vid-chopper/releases/latest"
+        },
+        {
+          "kind": "repository",
+          "text": "Copy the three vidchopper skill folders into your agent’s skills folder",
+          "url": "https://github.com/devin-thomas/vid-chopper/blob/main/packaging/agent-skills/README.md"
+        }
+      ],
+      "replaces": [
+        "vidchopper-cli"
+      ]
     }
   ],
-  "retired": [],
+  "retired": [
+    {
+      "kind": "retired",
+      "id": "perfect-playlist",
+      "retiredIn": "2.0.0",
+      "pointer": "perfect-playlist"
+    },
+    {
+      "kind": "retired",
+      "id": "vidchopper-cli",
+      "retiredIn": "2.0.0",
+      "pointer": "vidchopper"
+    }
+  ],
   "install": {
     "package": "@uppercut-labs/skills",
-    "version": "1.7.0",
-    "command": "npx @uppercut-labs/skills@1.7.0"
+    "version": "2.0.0",
+    "command": "npx @uppercut-labs/skills@2.0.0"
   }
 }
