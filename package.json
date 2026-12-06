@@ -26,7 +26,7 @@
     "test:better-ui-browser": "node scripts/better-ui-pass-browser.mjs",
     "test:site-menu-browser": "node scripts/site-menu-browser.mjs",
     "test:workbench-browser": "node scripts/workbench-recovery-browser.mjs",
-    "test:startup": "tsx --test scripts/deploy-stamp.test.ts scripts/crawler-policy.test.ts scripts/companion-links.test.ts scripts/setup-contract.test.ts scripts/codex-readiness.test.ts scripts/deployment-catalog.test.ts scripts/feedback.test.ts scripts/canonical-origin.test.ts scripts/migration-contract.test.ts scripts/release-config.test.ts scripts/site-contracts.test.ts scripts/agent-ready-example.test.ts scripts/agent-cli-api.test.ts scripts/mcp-example.test.ts scripts/synthetic-example.test.ts scripts/recommendations.test.ts scripts/skills-sync.test.mjs",
+    "test:startup": "tsx --test scripts/deploy-stamp.test.ts scripts/crawler-policy.test.ts scripts/companion-links.test.ts scripts/setup-contract.test.ts scripts/codex-readiness.test.ts scripts/deployment-catalog.test.ts scripts/feedback.test.ts scripts/canonical-origin.test.ts scripts/migration-contract.test.ts scripts/release-config.test.ts scripts/site-contracts.test.ts scripts/agent-ready-example.test.ts scripts/agent-cli-api.test.ts scripts/mcp-example.test.ts scripts/synthetic-example.test.ts scripts/recommendations.test.ts scripts/skills-sync.test.mjs scripts/hosted-bytes.test.mjs",
     "preview": "vite preview --host 127.0.0.1",
     "deploy": "npm run check && wrangler deploy && npm run verify:deployment",
     "verify:deployment": "tsx scripts/verify-deployment.ts",
