@@ -1,21 +1,12 @@
-import skillManifest from "../content/skills/manifest.json" with { type: "json" };
+import { pageEntries, skillEntries } from "./skill-catalog.ts";
 import { readingRoutes } from "./reading-routes.ts";
 
 /** The file Cloudflare's 404-page handling serves, and the file the desktop app serves for a missing path. */
 export const notFoundFile: string = "/404.html";
 
-type ManifestSkill = (typeof skillManifest.skills)[number];
-
 /** Every human page route, in the same order the Worker has always built them. */
 export function guidedRoutes(): readonly string[] {
-  return readingRoutes(
-    skillManifest.skills
-      .filter(
-        (skill: ManifestSkill): boolean =>
-          skill.public && !skill.recommendationOnly,
-      )
-      .map((skill: ManifestSkill): string => skill.slug),
-  );
+  return readingRoutes(pageEntries(skillEntries).map((entry) => entry.slug));
 }
 
 /** The HTML file a reading route is stored as. */

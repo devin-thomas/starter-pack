@@ -137,31 +137,39 @@ test("list_skills lists every public catalog skill with its page and install com
   const { result, raw } = await call("list_skills", {});
   const data = result.structuredContent;
   const site = JSON.parse(await readFile("dist/skills.json", "utf8"));
-  const manifest = JSON.parse(await readFile("content/skills/manifest.json", "utf8"));
-  assert.deepEqual(data.skills.map((skill: any) => skill.id).sort(), site.skills.map((skill: any) => skill.id).sort());
-  assert.equal(data.skills.length, manifest.skills.filter((skill: any) => skill.public && !skill.recommendationOnly).length);
-  for (const id of ["review-page", "desktop-app", "watch-this-video", "watch-this", "better-ui", "claude-artifact-workflows", "subagent-orchestration", "cappy"])
-    assert.ok(data.skills.some((skill: any) => skill.id === id), id);
-  const ranks = data.skills.map((skill: any) => manifest.categories.indexOf(skill.category));
-  assert.ok(ranks.every((rank: number, index: number) => rank >= 0 && (index === 0 || rank >= ranks[index - 1])), "grouped in the site's category order");
+  const skillCatalog = JSON.parse(await readFile("content/skills/catalog.generated.json", "utf8"));
+  const key = (skill: any) => `${skill.kind}:${skill.id}`;
+  assert.deepEqual(data.skills.map(key).sort(), site.skills.map(key).sort());
+  const stillListed = skillCatalog.skills.filter((skill: any) => !skillCatalog.retired.some((item: any) => item.id === skill.id));
+  assert.equal(data.skills.length, stillListed.length + skillCatalog.pointers.length + skillCatalog.retired.length);
+  for (const entry of [...skillCatalog.skills, ...skillCatalog.pointers])
+    assert.ok(data.skills.some((skill: any) => skill.id === entry.id), entry.id);
+  const skillRanks = data.skills.filter((skill: any) => skill.kind === "skill").map((skill: any) => skillCatalog.categories.indexOf(skill.category));
+  assert.ok(skillRanks.every((rank: number, index: number) => rank >= 0 && (index === 0 || rank >= skillRanks[index - 1])), "grouped in the site's category order");
+  for (const retired of data.skills.filter((skill: any) => skill.kind === "retired"))
+    assert.ok(skillCatalog.pointers.some((pointer: any) => pointer.id === retired.pointer), `${retired.id} names its pointer`);
   for (const skill of data.skills) {
-    const page = site.skills.find((entry: any) => entry.id === skill.id);
+    const page = site.skills.find((entry: any) => entry.kind === skill.kind && entry.id === skill.id);
     assert.equal(skill.title, page.title, skill.id);
     assert.equal(skill.summary, page.summary, skill.id);
     assert.equal(skill.page, page.html, skill.id);
     assert.equal(skill.install, page.installation.command.replace("--host codex", "--host <host>"), skill.id);
     assert.ok(!skill.install.includes("codex"), skill.id);
   }
-  assert.equal(data.skills.find((skill: any) => skill.id === "review-page").install, "npx @uppercut-labs/skills add review-page --host <host> --project .");
-  assert.equal(data.skills.find((skill: any) => skill.id === "cappy").install, "npm install --save-dev @uppercut-labs/cappy");
+  const first = skillCatalog.skills.find((skill: any) => !skillCatalog.retired.some((item: any) => item.id === skill.id));
+  assert.equal(data.skills.find((skill: any) => skill.kind === "skill" && skill.id === first.id).install, `npx @uppercut-labs/skills add ${first.id} --host <host> --project .`);
+  for (const pointer of skillCatalog.pointers) {
+    const step = pointer.install.find((item: any) => item.kind === "npm" || item.kind === "pypi") ?? pointer.install[0];
+    assert.equal(data.skills.find((skill: any) => skill.kind === "pointer" && skill.id === pointer.id).install, step.text, pointer.id);
+  }
   assert.deepEqual(data.install_hosts, ["codex", "claude", "grok-build", "antigravity", "grokbot"]);
   const hosted = data.skills.filter((skill: any) => skill.version !== undefined);
   assert.deepEqual(
     hosted.map((skill: any) => [skill.id, skill.version, skill.link]).sort(),
-    catalog.skills.map((skill: any) => [skill.id, skill.version, skill.current]).sort(),
+    catalog.skills.filter((skill: any) => !skillCatalog.retired.some((item: any) => item.id === skill.id)).map((skill: any) => [skill.id, skill.version, skill.current]).sort(),
   );
   assert.ok(data.skills.filter((skill: any) => skill.version === undefined).every((skill: any) => skill.link === undefined));
-  assert.ok(raw.length < 32 * 1024, `list_skills response is ${raw.length} bytes`);
+  assert.ok(raw.length < 64 * 1024, `list_skills response is ${raw.length} bytes`);
   assert.ok((await call("list_skills", { extra: true })).result.isError);
 });
 

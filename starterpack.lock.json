@@ -155,6 +155,41 @@
       ]
     },
     {
+      "id": "immutable-reports",
+      "source": "devin-thomas/skills",
+      "revision": "995f716ed92bcffed082ac607abcd30d9b9870b1",
+      "files": [
+        {
+          "path": "SKILL.md",
+          "gitBlobSha": "596806b76274557016a0ee521d4ec3217bce8425"
+        },
+        {
+          "path": "assets/INDEX.md",
+          "gitBlobSha": "097d4795fd075ca86580aabcd63c840cccf312a3"
+        },
+        {
+          "path": "assets/plan.md",
+          "gitBlobSha": "1c6244f0f712d6846cfa15b0911192887892938e"
+        },
+        {
+          "path": "assets/project-rule.md",
+          "gitBlobSha": "85f5dc08687e4683fabc36e838bb4195ba2a5129"
+        },
+        {
+          "path": "assets/walkthrough.md",
+          "gitBlobSha": "a0fc1241db2efdf73aaa6c70f0dfe424b783a2d7"
+        },
+        {
+          "path": "dvn.json",
+          "gitBlobSha": "ed60d1e5a3392c50bcd978ae8671b7def599b5e6"
+        },
+        {
+          "path": "references/ledger-format.md",
+          "gitBlobSha": "175319d739debbab3404de2cae44c154de4cc6d1"
+        }
+      ]
+    },
+    {
       "id": "quick-build",
       "source": "devin-thomas/skills",
       "revision": "995f716ed92bcffed082ac607abcd30d9b9870b1",
@@ -364,6 +399,512 @@
       ]
     },
     {
+      "id": "branded-sign-in",
+      "source": "devin-thomas/skills",
+      "revision": "995f716ed92bcffed082ac607abcd30d9b9870b1",
+      "files": [
+        {
+          "path": "LICENSE",
+          "gitBlobSha": "96315711128c98716a8caf78a1a834874aeb57d5"
+        },
+        {
+          "path": "SKILL.md",
+          "gitBlobSha": "05f7ffb3c15ef0b67fc2276a86c872a3830323a1"
+        },
+        {
+          "path": "agents/openai.yaml",
+          "gitBlobSha": "3e4e3772a830c7802664e19608d63d7615f33af2"
+        },
+        {
+          "path": "dvn.json",
+          "gitBlobSha": "1e10747eb2fc8c4db647ffd65e84cc1d950e4228"
+        },
+        {
+          "path": "references/authorization-screens.md",
+          "gitBlobSha": "940956c0cd22db5fa2d00df180adcb1e98cb2b8b"
+        }
+      ]
+    },
+    {
+      "id": "agent-cli",
+      "source": "devin-thomas/skills",
+      "revision": "995f716ed92bcffed082ac607abcd30d9b9870b1",
+      "files": [
+        {
+          "path": "SKILL.md",
+          "gitBlobSha": "8dcb7f1e0426151a9f97625aa6e965fcf18f8022"
+        },
+        {
+          "path": "agents/openai.yaml",
+          "gitBlobSha": "4ceb0a0140bbf5078ae26655a3aec1962b1ca5a5"
+        },
+        {
+          "path": "dvn.json",
+          "gitBlobSha": "4a784a38de50cc37e05d1dfe0a6edaa47b857b05"
+        },
+        {
+          "path": "references/antigravity.md",
+          "gitBlobSha": "caca1f440c8e7707d4559168921cc3f245b5b11a"
+        },
+        {
+          "path": "references/claude.md",
+          "gitBlobSha": "d8387b180193bf4597af63f0617961171490c566"
+        },
+        {
+          "path": "references/codex.md",
+          "gitBlobSha": "f8272f6833d911c74fd35fa4eda5cedcb13f4b33"
+        },
+        {
+          "path": "references/coding-artifacts.md",
+          "gitBlobSha": "5aa78ad8e81d13e241eafe4f13dcaca148b4449a"
+        },
+        {
+          "path": "references/grok-build.md",
+          "gitBlobSha": "a3ab23f26059fd0781075650b0ad76d3890af81e"
+        },
+        {
+          "path": "references/process-control.md",
+          "gitBlobSha": "4f5b954b71a8342706f5c35acc9ba173c15c661e"
+        },
+        {
+          "path": "references/usage.md",
+          "gitBlobSha": "202b6013faadf428d244b7d3832c92c0c002274d"
+        },
+        {
+          "path": "references/verification.md",
+          "gitBlobSha": "1f4d033ef78ca923a8ab29ae0ea05d07e57b7ccb"
+        }
+      ]
+    },
+    {
+      "id": "agent-prompt",
+      "source": "devin-thomas/skills",
+      "revision": "995f716ed92bcffed082ac607abcd30d9b9870b1",
+      "files": [
+        {
+          "path": "LICENSE",
+          "gitBlobSha": "96315711128c98716a8caf78a1a834874aeb57d5"
+        },
+        {
+          "path": "SKILL.md",
+          "gitBlobSha": "effc1cfa2cf123d599f47afe67263b4d273da3b1"
+        },
+        {
+          "path": "agents/openai.yaml",
+          "gitBlobSha": "5fc9e4b54f0a78cc75e6270aaca29e2aa2e6f691"
+        },
+        {
+          "path": "assets/agent-prompt.css",
+          "gitBlobSha": "50733b6d426404b0242c201a2f871eafe9188f68"
+        },
+        {
+          "path": "dvn.json",
+          "gitBlobSha": "2884a765ff956db6da39c461d4eb55d0133cc2ec"
+        },
+        {
+          "path": "references/contract.md",
+          "gitBlobSha": "868dee5d93d606b095962a8cf03e20d4cf836904"
+        },
+        {
+          "path": "references/default-appearance.md",
+          "gitBlobSha": "0acc2d2613ce3eef9e7076318d565e6f7a9c8d20"
+        },
+        {
+          "path": "references/formats.md",
+          "gitBlobSha": "36046e41e48faf19e5997f0639d208f353a06d37"
+        },
+        {
+          "path": "references/observed-patterns.md",
+          "gitBlobSha": "a9f35b54f4b2b838176b7ad15fa3a9bd5d529abc"
+        }
+      ]
+    },
+    {
+      "id": "kits",
+      "source": "devin-thomas/skills",
+      "revision": "995f716ed92bcffed082ac607abcd30d9b9870b1",
+      "files": [
+        {
+          "path": "SKILL.md",
+          "gitBlobSha": "5df71168e142bb7d8a429d72fffb3a650ec0cd77"
+        },
+        {
+          "path": "agents/openai.yaml",
+          "gitBlobSha": "8028076d686964f13c8a4f5e227eb9ba658b18c1"
+        },
+        {
+          "path": "dvn.json",
+          "gitBlobSha": "60bf8cc63e3c4e40f7ce899e3aa855c724539da9"
+        }
+      ]
+    },
+    {
+      "id": "review-page",
+      "source": "devin-thomas/skills",
+      "revision": "995f716ed92bcffed082ac607abcd30d9b9870b1",
+      "files": [
+        {
+          "path": "LICENSE",
+          "gitBlobSha": "96315711128c98716a8caf78a1a834874aeb57d5"
+        },
+        {
+          "path": "SKILL.md",
+          "gitBlobSha": "c47f9a295856767a5f3a9f8cefa595ee071dcfc3"
+        },
+        {
+          "path": "agents/openai.yaml",
+          "gitBlobSha": "1227696c6baac97b176f9486d73d050210a70101"
+        },
+        {
+          "path": "dvn.json",
+          "gitBlobSha": "96a05ab61be01a30f72525aec5ebc2432dc58270"
+        }
+      ]
+    },
+    {
+      "id": "claude-artifact-workflows",
+      "source": "devin-thomas/skills",
+      "revision": "995f716ed92bcffed082ac607abcd30d9b9870b1",
+      "files": [
+        {
+          "path": "LICENSE",
+          "gitBlobSha": "96315711128c98716a8caf78a1a834874aeb57d5"
+        },
+        {
+          "path": "SKILL.md",
+          "gitBlobSha": "d1bdef56d4d6964d61ccbe032ed64da14277d0aa"
+        },
+        {
+          "path": "agents/openai.yaml",
+          "gitBlobSha": "c89db7b4cf7bdfabf3b1e805b82be7fd6e4f6b53"
+        },
+        {
+          "path": "assets/micro-tool-finder.html",
+          "gitBlobSha": "db121ad82f5501a209c9af1f4ba92e7178f79518"
+        },
+        {
+          "path": "assets/review-board.html",
+          "gitBlobSha": "3a598814b9091fe49329ea3ffc51cefba724c8b7"
+        },
+        {
+          "path": "assets/time-map.html",
+          "gitBlobSha": "10fc2ad6d0f0896b8cb553136f8fd3d77f841388"
+        },
+        {
+          "path": "assets/triage-board.html",
+          "gitBlobSha": "43fff02ce954a44743a844d4f0d6498e14955205"
+        },
+        {
+          "path": "assets/visual-handoff.html",
+          "gitBlobSha": "79a6369cbc2ce25d9242e8a8523da4fdb87b4e20"
+        },
+        {
+          "path": "dvn.json",
+          "gitBlobSha": "3cd8afe5e1086e5b70a90fd3f2690d556b4eb0af"
+        },
+        {
+          "path": "references/platform-constraints.md",
+          "gitBlobSha": "ca42685f6074d49e79d5c0b78541ce718fb4a31d"
+        },
+        {
+          "path": "references/prompts.md",
+          "gitBlobSha": "df4d6a5202956cfc57545534183a489411bb1079"
+        },
+        {
+          "path": "references/source-evidence.md",
+          "gitBlobSha": "c914738eddbde3ad7e420e400a6c14c2fb797229"
+        },
+        {
+          "path": "scripts/artifact_lint.py",
+          "gitBlobSha": "e88c08dca21a73db856e29075c06d6aa85d87744"
+        },
+        {
+          "path": "scripts/artifact_verify.mjs",
+          "gitBlobSha": "bb1242d71532aedad0c216d935550d71d5013b04"
+        },
+        {
+          "path": "scripts/decisions_to_plan.py",
+          "gitBlobSha": "1084e677b2e9c47cd66a9649983ae062c3c4fae1"
+        },
+        {
+          "path": "scripts/verify_plan.py",
+          "gitBlobSha": "7a5bf5574ffa287f85b5e0b87e2c51846e168fbb"
+        }
+      ]
+    },
+    {
+      "id": "subagent-orchestration",
+      "source": "devin-thomas/skills",
+      "revision": "995f716ed92bcffed082ac607abcd30d9b9870b1",
+      "files": [
+        {
+          "path": "LICENSE.txt",
+          "gitBlobSha": "5d3ec4762e308dd906d62dd284c2b24cbc882c0f"
+        },
+        {
+          "path": "SKILL.md",
+          "gitBlobSha": "88b2795294aa148cc787ba1f4327911a62b26b65"
+        },
+        {
+          "path": "agents/openai.yaml",
+          "gitBlobSha": "45e3167a279c9034447d9f364580e357ea7c2f62"
+        },
+        {
+          "path": "config.json",
+          "gitBlobSha": "4ee6390d2446ae8ca0463023b997692f2be6ed60"
+        },
+        {
+          "path": "config.schema.json",
+          "gitBlobSha": "dafcd5740917f94078f8c1136c9c44f95335f7a8"
+        },
+        {
+          "path": "dvn.json",
+          "gitBlobSha": "6e330c84c8bfca04ca46e0056e2a8aac5cd3d72b"
+        },
+        {
+          "path": "references/configuration.md",
+          "gitBlobSha": "a9e756c11a0b1614c0a371035ef1920bb545dd38"
+        },
+        {
+          "path": "references/harness-routing.md",
+          "gitBlobSha": "e20210b8ed8211ca02a7e98575de9977523522d4"
+        },
+        {
+          "path": "references/orchestration-patterns.md",
+          "gitBlobSha": "3ba4829654d5b6a64b827861fee64ab2f7943e67"
+        }
+      ]
+    },
+    {
+      "id": "better-ui",
+      "source": "devin-thomas/skills",
+      "revision": "995f716ed92bcffed082ac607abcd30d9b9870b1",
+      "files": [
+        {
+          "path": "LICENSE",
+          "gitBlobSha": "ee8787df1d2222bb716351e62993484aa6d4e980"
+        },
+        {
+          "path": "NOTICE.md",
+          "gitBlobSha": "3aa35d6c43b698c63b29e223116fb1c11f768bd4"
+        },
+        {
+          "path": "SKILL.md",
+          "gitBlobSha": "f1e73260b3b85c0b261ea5bbfc2ff7091d07d8d1"
+        },
+        {
+          "path": "agents/openai.yaml",
+          "gitBlobSha": "e3a8214d7d3047fc5540277e909984f62fc2b589"
+        },
+        {
+          "path": "dvn.json",
+          "gitBlobSha": "f437726be8fe24d9baba8a484f218add129171c9"
+        },
+        {
+          "path": "references/component-contracts.md",
+          "gitBlobSha": "7d1a688295220b424bd6eae69f2ee6c0830775df"
+        },
+        {
+          "path": "references/component-foundations.md",
+          "gitBlobSha": "76be52f26309f22542a6e840d5245e8bd06cee88"
+        },
+        {
+          "path": "references/component-patterns.md",
+          "gitBlobSha": "8e41b4ed6247827e076abb85915c4baf30e1eb9b"
+        },
+        {
+          "path": "references/interface-guidelines.md",
+          "gitBlobSha": "1e657d7952361b59cc016dacc9764ff7b1809350"
+        },
+        {
+          "path": "references/library-selection-evidence.md",
+          "gitBlobSha": "6024e146dbfb9f4f5f67d1b7042a23b06d0c2cce"
+        },
+        {
+          "path": "references/library-selection-tooling.md",
+          "gitBlobSha": "3a5d236272be34413a0ab37001e875e0813b1e86"
+        },
+        {
+          "path": "references/library-selection.md",
+          "gitBlobSha": "8a39b6184246cb83ed68345c57f5871c01298b69"
+        },
+        {
+          "path": "references/polish-review-evidence.md",
+          "gitBlobSha": "c0ec4ea7f51b94a97e3ee50411ad8f788981525c"
+        },
+        {
+          "path": "references/polish-review-prompts.md",
+          "gitBlobSha": "8b487b9abed7e7f7b52752dea531ea90abb6432d"
+        },
+        {
+          "path": "references/polish-review.md",
+          "gitBlobSha": "55e45d969aedd83b1e999d4ef527201e6f62d80f"
+        },
+        {
+          "path": "scripts/better_ui_gate.py",
+          "gitBlobSha": "abf8ee61ec5874fa1b2768500df506fd722a71dd"
+        },
+        {
+          "path": "scripts/browser_verify.mjs",
+          "gitBlobSha": "a4e65d5a0a889344d792322b1036bc7c6c5dda1d"
+        },
+        {
+          "path": "scripts/browser_verify_plan.py",
+          "gitBlobSha": "24d43e583d3d635441b338bdec280e28dce298d3"
+        },
+        {
+          "path": "scripts/component_check.mjs",
+          "gitBlobSha": "90c4e4b1e50f3df39ae64f0b84c9cac9e6df6fce"
+        },
+        {
+          "path": "scripts/guidelines_check.mjs",
+          "gitBlobSha": "17bafa8f4dd327e07f1ab0606dc57553d29e7f5d"
+        },
+        {
+          "path": "scripts/polish_audit.py",
+          "gitBlobSha": "f55a48280c609c2ffe9a9b6a0e4bccca6795ed41"
+        },
+        {
+          "path": "scripts/polish_check.mjs",
+          "gitBlobSha": "97f6c10566f13273a239bb6ba88dbbeb429d6815"
+        },
+        {
+          "path": "scripts/polish_probe.mjs",
+          "gitBlobSha": "27b1e5a45cc5360eaccc0d605eb4e229c3cf13b7"
+        },
+        {
+          "path": "scripts/ui_library_audit.py",
+          "gitBlobSha": "9511c00fe45f4ed35772411e5d9542cedc5ae3d0"
+        },
+        {
+          "path": "tests/component_selftest.mjs",
+          "gitBlobSha": "192ce6afdd2032b01de6f2c0fe8ae86fd86ea0a5"
+        },
+        {
+          "path": "tests/fixtures/components/bad.html",
+          "gitBlobSha": "f1ac8cd83bfbeadf3b1155f74ee436243fde2f1a"
+        },
+        {
+          "path": "tests/fixtures/components/destructive-cases.json",
+          "gitBlobSha": "e6e2f2c4fe6c9589d20410b31127e29128581bdb"
+        },
+        {
+          "path": "tests/fixtures/components/destructive-signals.html",
+          "gitBlobSha": "3dedbf0aa5620693818a8645eac29f3847562307"
+        },
+        {
+          "path": "tests/fixtures/components/expected-bad.json",
+          "gitBlobSha": "161933dea9245d0fbc2ed941649bf96b8c26e2ed"
+        },
+        {
+          "path": "tests/fixtures/components/good.html",
+          "gitBlobSha": "cfc97c0fbac0de07677216582d4de602bbda3dd6"
+        },
+        {
+          "path": "tests/fixtures/guidelines/bad.html",
+          "gitBlobSha": "f45f7325b64196b2ce22602f6db744711a2a38a3"
+        },
+        {
+          "path": "tests/fixtures/guidelines/expected-bad.json",
+          "gitBlobSha": "68c4ebed013efbb5a39e39c59518002d04e35b86"
+        },
+        {
+          "path": "tests/fixtures/guidelines/good.html",
+          "gitBlobSha": "469eef768950a1ede2f5423dff3aeb809b89262e"
+        },
+        {
+          "path": "tests/guidelines_selftest.mjs",
+          "gitBlobSha": "336b553bf0121c0a3a894173dff4f81a5ac1ab23"
+        }
+      ]
+    },
+    {
+      "id": "material-design",
+      "source": "devin-thomas/skills",
+      "revision": "995f716ed92bcffed082ac607abcd30d9b9870b1",
+      "files": [
+        {
+          "path": "LICENSE",
+          "gitBlobSha": "96315711128c98716a8caf78a1a834874aeb57d5"
+        },
+        {
+          "path": "README.md",
+          "gitBlobSha": "ce32238bf82ace2c725349da6e4aa19cfae72c20"
+        },
+        {
+          "path": "SKILL.md",
+          "gitBlobSha": "6fd89761cc7cbcba80fe0e44feaefef6882cfad1"
+        },
+        {
+          "path": "agents/openai.yaml",
+          "gitBlobSha": "958887a68c98907049fdffb9a491a1a7a57ffa36"
+        },
+        {
+          "path": "dvn.json",
+          "gitBlobSha": "4f9e9f1efc9372fd106c824d127041a251185296"
+        },
+        {
+          "path": "references/material-3-checklist.md",
+          "gitBlobSha": "59ce6462ac35bf347b4dc5c618aa885042274a63"
+        },
+        {
+          "path": "references/platform-recipes.md",
+          "gitBlobSha": "96e72e5a1c4393f2820b8321ed62b72dac660f5b"
+        },
+        {
+          "path": "references/symbols-and-sourcing.md",
+          "gitBlobSha": "07aff7a22dfe0ac53970103dbcece8f950039bea"
+        },
+        {
+          "path": "scripts/fetch_material_symbols.py",
+          "gitBlobSha": "4cb7f183d32da367b8542ceea2f7ebf883699e58"
+        }
+      ]
+    },
+    {
+      "id": "prerender-for-agents",
+      "source": "devin-thomas/skills",
+      "revision": "995f716ed92bcffed082ac607abcd30d9b9870b1",
+      "files": [
+        {
+          "path": "LICENSE",
+          "gitBlobSha": "96315711128c98716a8caf78a1a834874aeb57d5"
+        },
+        {
+          "path": "SKILL.md",
+          "gitBlobSha": "29c898f81ef107e16a272c7fb7f377c537394e6f"
+        },
+        {
+          "path": "agents/openai.yaml",
+          "gitBlobSha": "d0ee8df28697f30121a8d5608fcaaf7c146d0c10"
+        },
+        {
+          "path": "dvn.json",
+          "gitBlobSha": "fcf7f0dc85e51355af5d69db28c821ea0a33cb66"
+        },
+        {
+          "path": "references/templates/browser-check.mjs",
+          "gitBlobSha": "0e77ab8a4c13b629297e43a8b0a391cedd59a1ca"
+        },
+        {
+          "path": "references/templates/prerender-lib.mjs",
+          "gitBlobSha": "a5c813a4615e8b55319e3ad5f90accf663d9daae"
+        },
+        {
+          "path": "references/templates/prerender-lib.test.mjs",
+          "gitBlobSha": "3877365c966aecc8575c36c66206d4ddc4a7c394"
+        },
+        {
+          "path": "references/templates/prerender.mjs",
+          "gitBlobSha": "f6c128f6f7f91acd7b5f53f7a4ee9ad42e3565f8"
+        },
+        {
+          "path": "references/templates/verify-site.mjs",
+          "gitBlobSha": "2496a8255e169962b265b44d7e987a62858dabb9"
+        }
+      ]
+    },
+    {
       "id": "pwa-development",
       "source": "devin-thomas/skills",
       "revision": "995f716ed92bcffed082ac607abcd30d9b9870b1",
@@ -466,223 +1007,6 @@
         {
           "path": "references/manifests.md",
           "gitBlobSha": "96ba4ce4ee050e50fa0c99bb4084d0707aa5fcc4"
-        }
-      ]
-    },
-    {
-      "id": "perfect-playlist",
-      "source": "devin-thomas/skills",
-      "revision": "995f716ed92bcffed082ac607abcd30d9b9870b1",
-      "files": [
-        {
-          "path": "SKILL.md",
-          "gitBlobSha": "13ac7682a3cced02ade75f7129cb9a6be3e5ac10"
-        },
-        {
-          "path": "agents/openai.yaml",
-          "gitBlobSha": "e1b0253ee3e13eb5f0402e48bc5474eb132dfc9c"
-        },
-        {
-          "path": "dvn.json",
-          "gitBlobSha": "c6344179a1a495ad7b2ce51d9537cb971c464e8a"
-        }
-      ]
-    },
-    {
-      "id": "branded-sign-in",
-      "source": "devin-thomas/skills",
-      "revision": "995f716ed92bcffed082ac607abcd30d9b9870b1",
-      "files": [
-        {
-          "path": "LICENSE",
-          "gitBlobSha": "96315711128c98716a8caf78a1a834874aeb57d5"
-        },
-        {
-          "path": "SKILL.md",
-          "gitBlobSha": "05f7ffb3c15ef0b67fc2276a86c872a3830323a1"
-        },
-        {
-          "path": "agents/openai.yaml",
-          "gitBlobSha": "3e4e3772a830c7802664e19608d63d7615f33af2"
-        },
-        {
-          "path": "dvn.json",
-          "gitBlobSha": "1e10747eb2fc8c4db647ffd65e84cc1d950e4228"
-        },
-        {
-          "path": "references/authorization-screens.md",
-          "gitBlobSha": "940956c0cd22db5fa2d00df180adcb1e98cb2b8b"
-        }
-      ]
-    },
-    {
-      "id": "agent-cli",
-      "source": "devin-thomas/skills",
-      "revision": "995f716ed92bcffed082ac607abcd30d9b9870b1",
-      "files": [
-        {
-          "path": "SKILL.md",
-          "gitBlobSha": "8dcb7f1e0426151a9f97625aa6e965fcf18f8022"
-        },
-        {
-          "path": "agents/openai.yaml",
-          "gitBlobSha": "4ceb0a0140bbf5078ae26655a3aec1962b1ca5a5"
-        },
-        {
-          "path": "dvn.json",
-          "gitBlobSha": "4a784a38de50cc37e05d1dfe0a6edaa47b857b05"
-        },
-        {
-          "path": "references/antigravity.md",
-          "gitBlobSha": "caca1f440c8e7707d4559168921cc3f245b5b11a"
-        },
-        {
-          "path": "references/claude.md",
-          "gitBlobSha": "d8387b180193bf4597af63f0617961171490c566"
-        },
-        {
-          "path": "references/codex.md",
-          "gitBlobSha": "f8272f6833d911c74fd35fa4eda5cedcb13f4b33"
-        },
-        {
-          "path": "references/coding-artifacts.md",
-          "gitBlobSha": "5aa78ad8e81d13e241eafe4f13dcaca148b4449a"
-        },
-        {
-          "path": "references/grok-build.md",
-          "gitBlobSha": "a3ab23f26059fd0781075650b0ad76d3890af81e"
-        },
-        {
-          "path": "references/process-control.md",
-          "gitBlobSha": "4f5b954b71a8342706f5c35acc9ba173c15c661e"
-        },
-        {
-          "path": "references/usage.md",
-          "gitBlobSha": "202b6013faadf428d244b7d3832c92c0c002274d"
-        },
-        {
-          "path": "references/verification.md",
-          "gitBlobSha": "1f4d033ef78ca923a8ab29ae0ea05d07e57b7ccb"
-        }
-      ]
-    },
-    {
-      "id": "immutable-reports",
-      "source": "devin-thomas/skills",
-      "revision": "995f716ed92bcffed082ac607abcd30d9b9870b1",
-      "files": [
-        {
-          "path": "SKILL.md",
-          "gitBlobSha": "596806b76274557016a0ee521d4ec3217bce8425"
-        },
-        {
-          "path": "assets/INDEX.md",
-          "gitBlobSha": "097d4795fd075ca86580aabcd63c840cccf312a3"
-        },
-        {
-          "path": "assets/plan.md",
-          "gitBlobSha": "1c6244f0f712d6846cfa15b0911192887892938e"
-        },
-        {
-          "path": "assets/project-rule.md",
-          "gitBlobSha": "85f5dc08687e4683fabc36e838bb4195ba2a5129"
-        },
-        {
-          "path": "assets/walkthrough.md",
-          "gitBlobSha": "a0fc1241db2efdf73aaa6c70f0dfe424b783a2d7"
-        },
-        {
-          "path": "dvn.json",
-          "gitBlobSha": "ed60d1e5a3392c50bcd978ae8671b7def599b5e6"
-        },
-        {
-          "path": "references/ledger-format.md",
-          "gitBlobSha": "175319d739debbab3404de2cae44c154de4cc6d1"
-        }
-      ]
-    },
-    {
-      "id": "agent-prompt",
-      "source": "devin-thomas/skills",
-      "revision": "995f716ed92bcffed082ac607abcd30d9b9870b1",
-      "files": [
-        {
-          "path": "LICENSE",
-          "gitBlobSha": "96315711128c98716a8caf78a1a834874aeb57d5"
-        },
-        {
-          "path": "SKILL.md",
-          "gitBlobSha": "effc1cfa2cf123d599f47afe67263b4d273da3b1"
-        },
-        {
-          "path": "agents/openai.yaml",
-          "gitBlobSha": "5fc9e4b54f0a78cc75e6270aaca29e2aa2e6f691"
-        },
-        {
-          "path": "assets/agent-prompt.css",
-          "gitBlobSha": "50733b6d426404b0242c201a2f871eafe9188f68"
-        },
-        {
-          "path": "dvn.json",
-          "gitBlobSha": "2884a765ff956db6da39c461d4eb55d0133cc2ec"
-        },
-        {
-          "path": "references/contract.md",
-          "gitBlobSha": "868dee5d93d606b095962a8cf03e20d4cf836904"
-        },
-        {
-          "path": "references/default-appearance.md",
-          "gitBlobSha": "0acc2d2613ce3eef9e7076318d565e6f7a9c8d20"
-        },
-        {
-          "path": "references/formats.md",
-          "gitBlobSha": "36046e41e48faf19e5997f0639d208f353a06d37"
-        },
-        {
-          "path": "references/observed-patterns.md",
-          "gitBlobSha": "a9f35b54f4b2b838176b7ad15fa3a9bd5d529abc"
-        }
-      ]
-    },
-    {
-      "id": "kits",
-      "source": "devin-thomas/skills",
-      "revision": "995f716ed92bcffed082ac607abcd30d9b9870b1",
-      "files": [
-        {
-          "path": "SKILL.md",
-          "gitBlobSha": "5df71168e142bb7d8a429d72fffb3a650ec0cd77"
-        },
-        {
-          "path": "agents/openai.yaml",
-          "gitBlobSha": "8028076d686964f13c8a4f5e227eb9ba658b18c1"
-        },
-        {
-          "path": "dvn.json",
-          "gitBlobSha": "60bf8cc63e3c4e40f7ce899e3aa855c724539da9"
-        }
-      ]
-    },
-    {
-      "id": "review-page",
-      "source": "devin-thomas/skills",
-      "revision": "995f716ed92bcffed082ac607abcd30d9b9870b1",
-      "files": [
-        {
-          "path": "LICENSE",
-          "gitBlobSha": "96315711128c98716a8caf78a1a834874aeb57d5"
-        },
-        {
-          "path": "SKILL.md",
-          "gitBlobSha": "c47f9a295856767a5f3a9f8cefa595ee071dcfc3"
-        },
-        {
-          "path": "agents/openai.yaml",
-          "gitBlobSha": "1227696c6baac97b176f9486d73d050210a70101"
-        },
-        {
-          "path": "dvn.json",
-          "gitBlobSha": "96a05ab61be01a30f72525aec5ebc2432dc58270"
         }
       ]
     },
@@ -1812,345 +2136,21 @@
       ]
     },
     {
-      "id": "better-ui",
+      "id": "perfect-playlist",
       "source": "devin-thomas/skills",
       "revision": "995f716ed92bcffed082ac607abcd30d9b9870b1",
       "files": [
         {
-          "path": "LICENSE",
-          "gitBlobSha": "ee8787df1d2222bb716351e62993484aa6d4e980"
-        },
-        {
-          "path": "NOTICE.md",
-          "gitBlobSha": "3aa35d6c43b698c63b29e223116fb1c11f768bd4"
-        },
-        {
           "path": "SKILL.md",
-          "gitBlobSha": "f1e73260b3b85c0b261ea5bbfc2ff7091d07d8d1"
+          "gitBlobSha": "13ac7682a3cced02ade75f7129cb9a6be3e5ac10"
         },
         {
           "path": "agents/openai.yaml",
-          "gitBlobSha": "e3a8214d7d3047fc5540277e909984f62fc2b589"
+          "gitBlobSha": "e1b0253ee3e13eb5f0402e48bc5474eb132dfc9c"
         },
         {
           "path": "dvn.json",
-          "gitBlobSha": "f437726be8fe24d9baba8a484f218add129171c9"
-        },
-        {
-          "path": "references/component-contracts.md",
-          "gitBlobSha": "7d1a688295220b424bd6eae69f2ee6c0830775df"
-        },
-        {
-          "path": "references/component-foundations.md",
-          "gitBlobSha": "76be52f26309f22542a6e840d5245e8bd06cee88"
-        },
-        {
-          "path": "references/component-patterns.md",
-          "gitBlobSha": "8e41b4ed6247827e076abb85915c4baf30e1eb9b"
-        },
-        {
-          "path": "references/interface-guidelines.md",
-          "gitBlobSha": "1e657d7952361b59cc016dacc9764ff7b1809350"
-        },
-        {
-          "path": "references/library-selection-evidence.md",
-          "gitBlobSha": "6024e146dbfb9f4f5f67d1b7042a23b06d0c2cce"
-        },
-        {
-          "path": "references/library-selection-tooling.md",
-          "gitBlobSha": "3a5d236272be34413a0ab37001e875e0813b1e86"
-        },
-        {
-          "path": "references/library-selection.md",
-          "gitBlobSha": "8a39b6184246cb83ed68345c57f5871c01298b69"
-        },
-        {
-          "path": "references/polish-review-evidence.md",
-          "gitBlobSha": "c0ec4ea7f51b94a97e3ee50411ad8f788981525c"
-        },
-        {
-          "path": "references/polish-review-prompts.md",
-          "gitBlobSha": "8b487b9abed7e7f7b52752dea531ea90abb6432d"
-        },
-        {
-          "path": "references/polish-review.md",
-          "gitBlobSha": "55e45d969aedd83b1e999d4ef527201e6f62d80f"
-        },
-        {
-          "path": "scripts/better_ui_gate.py",
-          "gitBlobSha": "abf8ee61ec5874fa1b2768500df506fd722a71dd"
-        },
-        {
-          "path": "scripts/browser_verify.mjs",
-          "gitBlobSha": "a4e65d5a0a889344d792322b1036bc7c6c5dda1d"
-        },
-        {
-          "path": "scripts/browser_verify_plan.py",
-          "gitBlobSha": "24d43e583d3d635441b338bdec280e28dce298d3"
-        },
-        {
-          "path": "scripts/component_check.mjs",
-          "gitBlobSha": "90c4e4b1e50f3df39ae64f0b84c9cac9e6df6fce"
-        },
-        {
-          "path": "scripts/guidelines_check.mjs",
-          "gitBlobSha": "17bafa8f4dd327e07f1ab0606dc57553d29e7f5d"
-        },
-        {
-          "path": "scripts/polish_audit.py",
-          "gitBlobSha": "f55a48280c609c2ffe9a9b6a0e4bccca6795ed41"
-        },
-        {
-          "path": "scripts/polish_check.mjs",
-          "gitBlobSha": "97f6c10566f13273a239bb6ba88dbbeb429d6815"
-        },
-        {
-          "path": "scripts/polish_probe.mjs",
-          "gitBlobSha": "27b1e5a45cc5360eaccc0d605eb4e229c3cf13b7"
-        },
-        {
-          "path": "scripts/ui_library_audit.py",
-          "gitBlobSha": "9511c00fe45f4ed35772411e5d9542cedc5ae3d0"
-        },
-        {
-          "path": "tests/component_selftest.mjs",
-          "gitBlobSha": "192ce6afdd2032b01de6f2c0fe8ae86fd86ea0a5"
-        },
-        {
-          "path": "tests/fixtures/components/bad.html",
-          "gitBlobSha": "f1ac8cd83bfbeadf3b1155f74ee436243fde2f1a"
-        },
-        {
-          "path": "tests/fixtures/components/destructive-cases.json",
-          "gitBlobSha": "e6e2f2c4fe6c9589d20410b31127e29128581bdb"
-        },
-        {
-          "path": "tests/fixtures/components/destructive-signals.html",
-          "gitBlobSha": "3dedbf0aa5620693818a8645eac29f3847562307"
-        },
-        {
-          "path": "tests/fixtures/components/expected-bad.json",
-          "gitBlobSha": "161933dea9245d0fbc2ed941649bf96b8c26e2ed"
-        },
-        {
-          "path": "tests/fixtures/components/good.html",
-          "gitBlobSha": "cfc97c0fbac0de07677216582d4de602bbda3dd6"
-        },
-        {
-          "path": "tests/fixtures/guidelines/bad.html",
-          "gitBlobSha": "f45f7325b64196b2ce22602f6db744711a2a38a3"
-        },
-        {
-          "path": "tests/fixtures/guidelines/expected-bad.json",
-          "gitBlobSha": "68c4ebed013efbb5a39e39c59518002d04e35b86"
-        },
-        {
-          "path": "tests/fixtures/guidelines/good.html",
-          "gitBlobSha": "469eef768950a1ede2f5423dff3aeb809b89262e"
-        },
-        {
-          "path": "tests/guidelines_selftest.mjs",
-          "gitBlobSha": "336b553bf0121c0a3a894173dff4f81a5ac1ab23"
-        }
-      ]
-    },
-    {
-      "id": "claude-artifact-workflows",
-      "source": "devin-thomas/skills",
-      "revision": "995f716ed92bcffed082ac607abcd30d9b9870b1",
-      "files": [
-        {
-          "path": "LICENSE",
-          "gitBlobSha": "96315711128c98716a8caf78a1a834874aeb57d5"
-        },
-        {
-          "path": "SKILL.md",
-          "gitBlobSha": "d1bdef56d4d6964d61ccbe032ed64da14277d0aa"
-        },
-        {
-          "path": "agents/openai.yaml",
-          "gitBlobSha": "c89db7b4cf7bdfabf3b1e805b82be7fd6e4f6b53"
-        },
-        {
-          "path": "assets/micro-tool-finder.html",
-          "gitBlobSha": "db121ad82f5501a209c9af1f4ba92e7178f79518"
-        },
-        {
-          "path": "assets/review-board.html",
-          "gitBlobSha": "3a598814b9091fe49329ea3ffc51cefba724c8b7"
-        },
-        {
-          "path": "assets/time-map.html",
-          "gitBlobSha": "10fc2ad6d0f0896b8cb553136f8fd3d77f841388"
-        },
-        {
-          "path": "assets/triage-board.html",
-          "gitBlobSha": "43fff02ce954a44743a844d4f0d6498e14955205"
-        },
-        {
-          "path": "assets/visual-handoff.html",
-          "gitBlobSha": "79a6369cbc2ce25d9242e8a8523da4fdb87b4e20"
-        },
-        {
-          "path": "dvn.json",
-          "gitBlobSha": "3cd8afe5e1086e5b70a90fd3f2690d556b4eb0af"
-        },
-        {
-          "path": "references/platform-constraints.md",
-          "gitBlobSha": "ca42685f6074d49e79d5c0b78541ce718fb4a31d"
-        },
-        {
-          "path": "references/prompts.md",
-          "gitBlobSha": "df4d6a5202956cfc57545534183a489411bb1079"
-        },
-        {
-          "path": "references/source-evidence.md",
-          "gitBlobSha": "c914738eddbde3ad7e420e400a6c14c2fb797229"
-        },
-        {
-          "path": "scripts/artifact_lint.py",
-          "gitBlobSha": "e88c08dca21a73db856e29075c06d6aa85d87744"
-        },
-        {
-          "path": "scripts/artifact_verify.mjs",
-          "gitBlobSha": "bb1242d71532aedad0c216d935550d71d5013b04"
-        },
-        {
-          "path": "scripts/decisions_to_plan.py",
-          "gitBlobSha": "1084e677b2e9c47cd66a9649983ae062c3c4fae1"
-        },
-        {
-          "path": "scripts/verify_plan.py",
-          "gitBlobSha": "7a5bf5574ffa287f85b5e0b87e2c51846e168fbb"
-        }
-      ]
-    },
-    {
-      "id": "subagent-orchestration",
-      "source": "devin-thomas/skills",
-      "revision": "995f716ed92bcffed082ac607abcd30d9b9870b1",
-      "files": [
-        {
-          "path": "LICENSE.txt",
-          "gitBlobSha": "5d3ec4762e308dd906d62dd284c2b24cbc882c0f"
-        },
-        {
-          "path": "SKILL.md",
-          "gitBlobSha": "88b2795294aa148cc787ba1f4327911a62b26b65"
-        },
-        {
-          "path": "agents/openai.yaml",
-          "gitBlobSha": "45e3167a279c9034447d9f364580e357ea7c2f62"
-        },
-        {
-          "path": "config.json",
-          "gitBlobSha": "4ee6390d2446ae8ca0463023b997692f2be6ed60"
-        },
-        {
-          "path": "config.schema.json",
-          "gitBlobSha": "dafcd5740917f94078f8c1136c9c44f95335f7a8"
-        },
-        {
-          "path": "dvn.json",
-          "gitBlobSha": "6e330c84c8bfca04ca46e0056e2a8aac5cd3d72b"
-        },
-        {
-          "path": "references/configuration.md",
-          "gitBlobSha": "a9e756c11a0b1614c0a371035ef1920bb545dd38"
-        },
-        {
-          "path": "references/harness-routing.md",
-          "gitBlobSha": "e20210b8ed8211ca02a7e98575de9977523522d4"
-        },
-        {
-          "path": "references/orchestration-patterns.md",
-          "gitBlobSha": "3ba4829654d5b6a64b827861fee64ab2f7943e67"
-        }
-      ]
-    },
-    {
-      "id": "material-design",
-      "source": "devin-thomas/skills",
-      "revision": "995f716ed92bcffed082ac607abcd30d9b9870b1",
-      "files": [
-        {
-          "path": "LICENSE",
-          "gitBlobSha": "96315711128c98716a8caf78a1a834874aeb57d5"
-        },
-        {
-          "path": "README.md",
-          "gitBlobSha": "ce32238bf82ace2c725349da6e4aa19cfae72c20"
-        },
-        {
-          "path": "SKILL.md",
-          "gitBlobSha": "6fd89761cc7cbcba80fe0e44feaefef6882cfad1"
-        },
-        {
-          "path": "agents/openai.yaml",
-          "gitBlobSha": "958887a68c98907049fdffb9a491a1a7a57ffa36"
-        },
-        {
-          "path": "dvn.json",
-          "gitBlobSha": "4f9e9f1efc9372fd106c824d127041a251185296"
-        },
-        {
-          "path": "references/material-3-checklist.md",
-          "gitBlobSha": "59ce6462ac35bf347b4dc5c618aa885042274a63"
-        },
-        {
-          "path": "references/platform-recipes.md",
-          "gitBlobSha": "96e72e5a1c4393f2820b8321ed62b72dac660f5b"
-        },
-        {
-          "path": "references/symbols-and-sourcing.md",
-          "gitBlobSha": "07aff7a22dfe0ac53970103dbcece8f950039bea"
-        },
-        {
-          "path": "scripts/fetch_material_symbols.py",
-          "gitBlobSha": "4cb7f183d32da367b8542ceea2f7ebf883699e58"
-        }
-      ]
-    },
-    {
-      "id": "prerender-for-agents",
-      "source": "devin-thomas/skills",
-      "revision": "995f716ed92bcffed082ac607abcd30d9b9870b1",
-      "files": [
-        {
-          "path": "LICENSE",
-          "gitBlobSha": "96315711128c98716a8caf78a1a834874aeb57d5"
-        },
-        {
-          "path": "SKILL.md",
-          "gitBlobSha": "29c898f81ef107e16a272c7fb7f377c537394e6f"
-        },
-        {
-          "path": "agents/openai.yaml",
-          "gitBlobSha": "d0ee8df28697f30121a8d5608fcaaf7c146d0c10"
-        },
-        {
-          "path": "dvn.json",
-          "gitBlobSha": "fcf7f0dc85e51355af5d69db28c821ea0a33cb66"
-        },
-        {
-          "path": "references/templates/browser-check.mjs",
-          "gitBlobSha": "0e77ab8a4c13b629297e43a8b0a391cedd59a1ca"
-        },
-        {
-          "path": "references/templates/prerender-lib.mjs",
-          "gitBlobSha": "a5c813a4615e8b55319e3ad5f90accf663d9daae"
-        },
-        {
-          "path": "references/templates/prerender-lib.test.mjs",
-          "gitBlobSha": "3877365c966aecc8575c36c66206d4ddc4a7c394"
-        },
-        {
-          "path": "references/templates/prerender.mjs",
-          "gitBlobSha": "f6c128f6f7f91acd7b5f53f7a4ee9ad42e3565f8"
-        },
-        {
-          "path": "references/templates/verify-site.mjs",
-          "gitBlobSha": "2496a8255e169962b265b44d7e987a62858dabb9"
+          "gitBlobSha": "c6344179a1a495ad7b2ce51d9537cb971c464e8a"
         }
       ]
     }

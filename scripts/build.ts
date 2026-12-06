@@ -1,3 +1,4 @@
+import { spawnSync } from "node:child_process";
 import { readFile, stat, writeFile } from "node:fs/promises";
 import path from "node:path";
 import { build } from "vite";
@@ -19,6 +20,14 @@ import {
   write,
 } from "./content";
 
+// The generated skill files must be exactly what the last sync wrote (npm run sync-skills).
+// This needs git to hash files; a source archive without git skips it, and `npm run check` still runs it.
+if (spawnSync("git", ["rev-parse", "--is-inside-work-tree"], { stdio: "ignore" }).status === 0) {
+  const synced = spawnSync(process.execPath, ["scripts/check-starterpack-plugin.mjs"], { stdio: "inherit" });
+  if (synced.status !== 0) throw new Error("The generated skill files are not what the last sync wrote; see the check above.");
+} else {
+  console.warn("Skipping the synced skill files check: this is not a git checkout.");
+}
 const data = await loadContent();
 await build();
 await generateResources(data, "dist");
@@ -155,6 +164,11 @@ for (const file of outputFiles.filter(
       .replace(/(?:^|\/)index\.html$/, "/")
       .replace(/\.html$/, "");
   const baseUrl = origin + basePath.replace(/^\/\//, "/");
+  // A hosted skill file is served byte for byte and keeps the relative links it has in an installed skills
+  // folder: `../<id>/SKILL.md` for a sibling skill, `references/templates` for a folder, fixture pages.
+  // Those are not site addresses, so only its links to this site's own pages are checked.
+  const hostedSkillFile = /^\/skills\/[^/]+\/./.test(basePath);
+  if (hostedSkillFile && file.endsWith(".html")) continue;
   if (file.endsWith(".html")) {
     const ids = await destinationIds(file);
     for (const element of text.matchAll(/<[a-z][^>]*\baria-labelledby="([^"]+)"[^>]*>/gi)) {
@@ -215,6 +229,7 @@ for (const file of outputFiles.filter(
         : markdownResourceReferences(text);
   for (const reference of references) {
     if (/^(mailto:|data:|tel:)/.test(reference)) continue;
+    if (hostedSkillFile && !/^(?:https?:\/\/|\/)/i.test(reference)) continue;
     const url = new URL(decodeHtml(reference), baseUrl);
     if (url.origin !== origin) continue;
     const pathname = decodeURIComponent(url.pathname);

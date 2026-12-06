@@ -21,7 +21,7 @@ test("Worker and real static-assets pipeline preserve the legacy routing contrac
     const response = await mf.dispatchFetch(origin + path, { method, redirect: "manual" });
     return new Response(await response.arrayBuffer(), { status: response.status, headers: Array.from(response.headers.entries()) });
   };
-  const htmlFiles = (await files("dist")).filter(file => file.endsWith(".html") && file !== "dist/404.html" && !file.startsWith("dist/artifacts/progress-workbench/") && !file.startsWith("dist/examples/"));
+  const htmlFiles = (await files("dist")).filter(file => file.endsWith(".html") && file !== "dist/404.html" && !file.startsWith("dist/artifacts/progress-workbench/") && !file.startsWith("dist/examples/") && !/^dist\/skills\/[^/]+\/./.test(file));
   assert.deepEqual(new Set(htmlFiles.map(file => file === "dist/index.html" ? "/" : file.slice(4, -5))), new Set(routes));
   for (const route of routes) {
     assert.equal(readingRoute(route), route, route);

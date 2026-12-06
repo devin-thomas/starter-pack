@@ -2,8 +2,9 @@ import { cp, readFile, readdir, mkdir, writeFile } from "node:fs/promises";
 import path from "node:path";
 import matter from "gray-matter";
 import { Marked } from "marked";
-import type { LessonEntry, SiteData, SkillLesson } from "../src/site-data";
+import type { LessonEntry, SiteData, SkillEntry, SkillLesson } from "../src/site-data";
 import { skillInstallation, skillInstallationMarkdown } from "../src/skill-installation";
+import { generatedCatalog, listingOrder, pageEntries, skillEntries } from "../src/skill-catalog";
 import { googleResourcePolicy, googlebotPolicy } from "./crawler-policy";
 import { createHash } from "node:crypto";
 import { parseRegistry, projectPhaseRequirements } from "../src/workbench/registry";
@@ -138,6 +139,10 @@ function focusableProgramExamples(html: string) {
 
 export const origin = siteOrigins.canonicalOrigin;
 export let routes: readonly string[] = [...staticRoutes];
+/** Numbers that come from the catalog: {{skill-count}} is how many skills the plugin bundles. */
+export function withCatalogTokens(markdown: string): string {
+  return markdown.replaceAll("{{skill-count}}", String(generatedCatalog.skills.length));
+}
 export function addSkillRoutes(slugs: readonly string[]): void {
   routes = readingRoutes(slugs);
 }
@@ -168,7 +173,7 @@ export async function loadContent(): Promise<SiteData> {
       await readFile("content/pages/cloudflare-iphone.md", "utf8"),
     )),
     guide: await renderProse(
-      (await readFile("content/pages/guide.md", "utf8")).replace(
+      withCatalogTokens(await readFile("content/pages/guide.md", "utf8")).replace(
         /^# .+\r?\n/m,
         "",
       ),
@@ -331,25 +336,11 @@ export async function loadContent(): Promise<SiteData> {
     )
       throw new Error(`Refresh recommendation ${recommendation.id}`);
   }
-  // Load skill manifest and lessons
-  const skillManifestRaw = JSON.parse(await readFile("content/skills/manifest.json", "utf8"));
-  const skillManifest = skillManifestRaw.skills as SiteData["skills"]["manifest"];
-  for (const entry of skillManifest) {
-    const sourced = [entry.sourceRepo, entry.sourcePath, entry.sourceRevision, entry.sourceRef].every((field) => typeof field === "string" && field.trim());
-    const packaged = entry.package !== undefined && typeof entry.package.skillPath === "string" && entry.package.skillPath.trim() !== "";
-    if (sourced === packaged)
-      throw new Error(`content/skills/manifest.json: skill "${entry.id}" needs either public source fields or a package, not both or neither`);
-  }
-  const publicRepositories: readonly string[] = ["devin-thomas/skills", "devin-thomas/starter-pack", "devin-thomas/vid-chopper"];
-  for (const entry of skillManifest) {
-    if (!entry.public || entry.recommendationOnly || !/^[a-z][a-z0-9-]*$/.test(entry.slug))
-      throw new Error(`Public skill catalog contains an invalid entry: ${entry.id}`);
-    if (entry.package ? entry.package.name !== "@uppercut-labs/cappy" : !publicRepositories.includes(entry.sourceRepo ?? ""))
-      throw new Error(`Public skill catalog contains an unapproved source: ${entry.id}`);
-  }
+  // Every page the catalog produces, and the hand-written lesson for each id that has one.
+  const skillManifest: readonly SkillEntry[] = skillEntries;
+  const knownIds: ReadonlySet<string> = new Set(skillManifest.map((entry) => entry.id));
   let skillLessons: Record<string, SkillLesson> = {};
   const lessonFiles = (await readdir("content/skills")).filter((f) => f.endsWith(".md"));
-  const seenSkillIds = new Set<string>();
   for (const file of lessonFiles) {
     const raw = await readFile(`content/skills/${file}`, "utf8");
     const { data: fm, content } = matter(raw);
@@ -357,14 +348,15 @@ export async function loadContent(): Promise<SiteData> {
       throw new Error(`content/skills/${file}: missing or empty skill_id in frontmatter`);
     if (!fm.updated)
       throw new Error(`content/skills/${file}: missing updated in frontmatter`);
-    const entry = skillManifest.find((s) => s.id === fm.skill_id && s.public && !s.recommendationOnly);
-    if (!entry)
-      throw new Error(`content/skills/${file}: skill_id "${fm.skill_id}" not found in owned public manifest`);
-    if (seenSkillIds.has(fm.skill_id))
+    if (skillLessons[fm.skill_id])
       throw new Error(`content/skills/${file}: duplicate lesson for skill_id "${fm.skill_id}"`);
-    seenSkillIds.add(fm.skill_id);
+    if (!knownIds.has(fm.skill_id)) {
+      // A skill that left the catalog leaves its lesson behind; the page is gone, so the lesson is unused.
+      console.warn(`content/skills/${file}: skill_id "${fm.skill_id}" is not in the catalog; the lesson is not published`);
+      continue;
+    }
     const html = accentHeadings(await renderProse(content.replace(/^# .+\r?\n/m, "")));
-    const lesson: SkillLesson = {
+    skillLessons[fm.skill_id] = {
       skillId: fm.skill_id,
       updated: String(fm.updated),
       html,
@@ -372,21 +364,13 @@ export async function loadContent(): Promise<SiteData> {
         ? { video: { url: fm.video.url, ...(fm.video.title ? { title: fm.video.title } : {}) } }
         : {}),
     };
-    skillLessons[fm.skill_id] = lesson;
-  }
-
-  for (const entry of skillManifest) {
-    if (!seenSkillIds.has(entry.id)) throw new Error(`Missing public skill lesson: ${entry.id}`);
   }
 
   const skillRecommendations: SiteData["skills"]["recommendations"] = JSON.parse(
     await readFile("content/skills/recommendations.json", "utf8"),
   );
 
-  addSkillRoutes(Object.keys(skillLessons).map((id) => {
-    const entry = skillManifest.find((s) => s.id === id);
-    return entry ? entry.slug : id;
-  }));
+  addSkillRoutes(pageEntries(skillManifest).map((entry) => entry.slug));
 
   return {
     phases,
@@ -394,7 +378,7 @@ export async function loadContent(): Promise<SiteData> {
     pages,
     recommendations,
     packages,
-    skills: { manifest: skillManifest, lessons: skillLessons, recommendations: skillRecommendations },
+    skills: { manifest: skillManifest, lessons: skillLessons, recommendations: skillRecommendations, bundledCount: generatedCatalog.skills.length },
     styles,
     prompt: (await readFile("public/prompts/get-started.txt", "utf8")).trim(),
     phase2Prompt: (await readFile("public/prompts/phase-2.txt", "utf8")).trim(),
@@ -452,7 +436,7 @@ export async function generateResources(data: SiteData, output: string) {
     id: "cloudflare-iphone", version: "0.1.0", markdown: helpMarkdown,
   }, null, 2));
   for (const page of ["guide", "about"]) {
-    const markdown = await readFile(`content/pages/${page}.md`, "utf8");
+    const markdown = withCatalogTokens(await readFile(`content/pages/${page}.md`, "utf8"));
     await write(`${output}/${page}.md`, markdown);
     await write(
       `${output}/${page}.json`,
@@ -511,35 +495,49 @@ export async function generateResources(data: SiteData, output: string) {
   const skillVersions = JSON.parse(
     await readFile("public/skills/versions.json", "utf8"),
   );
-  const skillEntries = data.skills.manifest.filter((entry) => entry.public && !entry.recommendationOnly && data.skills.lessons[entry.id]);
-  const skillCatalog = skillEntries.map((entry) => ({
+  // skills.json, skills.md and list_skills carry every catalog skill, every pointer entry and every retired id.
+  const listedEntries = listingOrder(data.skills.manifest);
+  const skillCatalog = listedEntries.map((entry) => ({
+    kind: entry.kind,
     id: entry.id,
     title: entry.title,
     summary: entry.summary,
+    ...(entry.kind === "retired" && entry.product ? { pointer: entry.product.id, retiredIn: entry.retiredIn } : {}),
     html: `${origin}/skills/${entry.slug}`,
     markdown: `${origin}/skills/${entry.slug}.md`,
     json: `${origin}/skills/${entry.slug}.json`,
     installation: skillInstallation(entry),
   }));
-  await write(`${output}/skills.md`, `# Uppercut Labs skills\n\n${skillInstallationMarkdown()}\n${skillCatalog.map((entry) => `- [${entry.title}](${entry.markdown}): ${entry.summary}`).join("\n")}\n`);
+  const catalogLine = (entry: (typeof skillCatalog)[number]) =>
+    `- [${entry.title}](${entry.markdown}): ${entry.summary}${entry.kind === "retired" ? ` ${entry.id} is no longer in the catalog; it ships with its product.` : ""}`;
+  const shipped = skillCatalog.filter((entry) => entry.kind === "skill");
+  const withProduct = skillCatalog.filter((entry) => entry.kind !== "skill");
+  await write(
+    `${output}/skills.md`,
+    `# Uppercut Labs skills\n\n${skillInstallationMarkdown()}\n${shipped.map(catalogLine).join("\n")}\n${withProduct.length > 0 ? `\n## Ships with its product\n\nThese skills come with a product and are installed with it, not with the skills installer.\n\n${withProduct.map(catalogLine).join("\n")}\n` : ""}`,
+  );
   await write(`${output}/skills.json`, JSON.stringify({ installation: skillInstallation(), skills: skillCatalog }, null, 2));
-  for (const entry of skillEntries) {
-    const raw = await readFile(`content/skills/${entry.slug}.md`, "utf8");
-    const parsed = matter(raw);
-    const markdown = parsed.content.replace(/^(# .+\r?\n)/m, `$1\n${skillInstallationMarkdown(entry)}\n`);
+  for (const entry of pageEntries(data.skills.manifest)) {
+    const install = skillInstallationMarkdown(entry);
+    const notice =
+      entry.kind === "retired" && entry.product
+        ? `${entry.id} left the Uppercut Labs skills catalog in ${entry.retiredIn}. It ships with ${entry.product.title}.\n\n`
+        : "";
+    let markdown: string;
+    if (data.skills.lessons[entry.id]) {
+      const parsed = matter(await readFile(`content/skills/${entry.id}.md`, "utf8"));
+      markdown = parsed.content.replace(/^(# .+\r?\n)/m, `$1\n${notice}${install}\n`);
+    } else {
+      markdown = `# ${entry.title}\n\n${entry.summary}\n\n${notice}${install}\n`;
+    }
     await write(`${output}/skills/${entry.slug}.md`, markdown);
     await write(`${output}/skills/${entry.slug}.json`, JSON.stringify({ ...entry, installation: skillInstallation(entry), markdown }, null, 2));
   }
-  for (const id of ["starter-pack", "computer-setup", "grill-to-build", "quick-build"]) {
-    await write(
-      `${output}/skills/${id}/SKILL.md`,
-      await readFile(`public/skills/${id}/current/SKILL.md`, "utf8"),
-    );
-  }
-  // Grill to Build and Quick Build are the reusable skills; serve their whole
-  // root beside the alias so relative links such as references/ resolve.
-  for (const id of ["grill-to-build", "quick-build"]) {
-    await cp(`public/skills/${id}/current`, `${output}/skills/${id}`, { recursive: true });
+  // Every hosted skill is also served at /skills/<id>/, so a sibling link such as ../<id>/SKILL.md
+  // resolves from /skills/<id>/current/ the way it does in an installed skills folder.
+  for (const skill of generatedCatalog.skills) {
+    if (!skill.hosted) continue;
+    await cp(`public/skills/${skill.id}/current`, `${output}/skills/${skill.id}`, { recursive: true });
   }
   for (const phase of data.phases) {
     const raw = await readFile(`content/phases/${phase.order}.md`, "utf8");
@@ -644,7 +642,7 @@ export async function generateResources(data: SiteData, output: string) {
           html: `${origin}${lesson.route}`,
           markdown: `${origin}${lesson.route}.md`,
           json: `${origin}${lesson.route}.json`,
-        })), ...skillCatalog.map((entry) => ({ ...entry, kind: "skill" })), {
+        })), ...pageEntries(data.skills.manifest).map((page) => skillCatalog.find((entry) => entry.kind === page.kind && entry.id === page.id)), {
           id: "cloudflare-iphone", kind: "help",
           title: "Deploy a static site to Cloudflare from your iPhone",
           summary: "Optional, agent-neutral static file upload using Files and Safari, with illustrated steps.",

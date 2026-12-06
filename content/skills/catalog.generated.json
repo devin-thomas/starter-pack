@@ -1,0 +1,531 @@
+{
+  "schemaVersion": 1,
+  "package": "@uppercut-labs/skills",
+  "packageVersion": "1.7.0",
+  "categories": [
+    "plan",
+    "build",
+    "specialized",
+    "fun"
+  ],
+  "skills": [
+    {
+      "kind": "skill",
+      "id": "starter-pack",
+      "title": "Starter Pack",
+      "summary": "Start, resume, or inspect Starter Pack learner progress and route the current phase to its focused resources.",
+      "category": "plan",
+      "order": 1,
+      "version": "1.1.3",
+      "relatedSkills": [
+        "computer-setup",
+        "grill-to-build",
+        "quick-build"
+      ],
+      "prerequisites": [],
+      "source": "devin-thomas/starter-pack",
+      "hosted": {
+        "current": "/skills/starter-pack/current/SKILL.md",
+        "versioned": "/skills/starter-pack/1.1.3/SKILL.md"
+      },
+      "hostedVersions": [
+        "1.1.3"
+      ]
+    },
+    {
+      "kind": "skill",
+      "id": "computer-setup",
+      "title": "Computer Setup",
+      "summary": "Prepare or resume the Starter Pack computer baseline with approved capability installs, cross-context command checks, and device control.",
+      "category": "plan",
+      "order": 2,
+      "version": "1.1.3",
+      "relatedSkills": [
+        "starter-pack"
+      ],
+      "prerequisites": [],
+      "source": "devin-thomas/starter-pack",
+      "hosted": {
+        "current": "/skills/computer-setup/current/SKILL.md",
+        "versioned": "/skills/computer-setup/1.1.3/SKILL.md"
+      },
+      "hostedVersions": [
+        "1.1.3"
+      ]
+    },
+    {
+      "kind": "skill",
+      "id": "grill-to-build",
+      "title": "Grill to Build",
+      "summary": "Turn a rough idea into an implementation-ready build pack through structured design grilling and specification.",
+      "category": "plan",
+      "order": 3,
+      "version": "1.2.0",
+      "relatedSkills": [
+        "quick-build",
+        "task-execution-prompt"
+      ],
+      "prerequisites": [],
+      "source": "devin-thomas/skills",
+      "hosted": {
+        "current": "/skills/grill-to-build/current/SKILL.md",
+        "versioned": "/skills/grill-to-build/1.2.0/SKILL.md"
+      },
+      "hostedVersions": [
+        "1.2.0"
+      ]
+    },
+    {
+      "kind": "skill",
+      "id": "task-execution-prompt",
+      "title": "Task Execution Prompt",
+      "summary": "Define an autonomous repository workflow with automatic repair, async owner questions, and clear completion evidence.",
+      "category": "plan",
+      "order": 4,
+      "version": "1.1.0",
+      "relatedSkills": [
+        "execute-task",
+        "execute-task-cycles"
+      ],
+      "prerequisites": [],
+      "source": "devin-thomas/skills",
+      "hostedVersions": []
+    },
+    {
+      "kind": "skill",
+      "id": "long-horizon-dashboard",
+      "title": "Long Horizon Dashboard",
+      "summary": "Keep long-running agent work visible with a task dashboard, evidence, checkpoints, and resumable repository state.",
+      "category": "plan",
+      "order": 5,
+      "version": "1.1.0",
+      "relatedSkills": [
+        "execute-task",
+        "execute-task-cycles",
+        "task-execution-prompt"
+      ],
+      "prerequisites": [],
+      "source": "devin-thomas/skills",
+      "hostedVersions": []
+    },
+    {
+      "kind": "skill",
+      "id": "immutable-reports",
+      "title": "Immutable Reports",
+      "summary": "Preserve plans and verification evidence as immutable snapshots with a synchronized project index.",
+      "category": "plan",
+      "order": 6,
+      "version": "1.1.0",
+      "relatedSkills": [],
+      "prerequisites": [],
+      "source": "devin-thomas/skills",
+      "hostedVersions": []
+    },
+    {
+      "kind": "skill",
+      "id": "quick-build",
+      "title": "Quick Build",
+      "summary": "Scope and build one meaningful small app with a design interview, approved plan, durable build, and live deployment.",
+      "category": "build",
+      "order": 1,
+      "version": "1.1.0",
+      "relatedSkills": [
+        "grill-to-build",
+        "surface-sweep"
+      ],
+      "prerequisites": [],
+      "source": "devin-thomas/skills",
+      "hosted": {
+        "current": "/skills/quick-build/current/SKILL.md",
+        "versioned": "/skills/quick-build/1.1.0/SKILL.md"
+      },
+      "hostedVersions": [
+        "1.1.0"
+      ]
+    },
+    {
+      "kind": "skill",
+      "id": "execute-task",
+      "title": "Execute Task",
+      "summary": "Complete a selected repository task through automatic repair, verification, and authorized delivery.",
+      "category": "build",
+      "order": 2,
+      "version": "1.1.0",
+      "relatedSkills": [
+        "execute-task-cycles",
+        "task-execution-prompt",
+        "long-horizon-dashboard"
+      ],
+      "prerequisites": [],
+      "source": "devin-thomas/skills",
+      "hostedVersions": []
+    },
+    {
+      "kind": "skill",
+      "id": "execute-task-cycles",
+      "title": "Execute Task Cycles",
+      "summary": "Continue an authorized backlog, including AFK runs, while keeping human-blocked items pending and completing independent ready work.",
+      "category": "build",
+      "order": 3,
+      "version": "1.1.0",
+      "relatedSkills": [
+        "execute-task",
+        "long-horizon-dashboard"
+      ],
+      "prerequisites": [
+        {
+          "skillId": "execute-task",
+          "reason": "Runs execute-task as its inner loop"
+        }
+      ],
+      "source": "devin-thomas/skills",
+      "hostedVersions": []
+    },
+    {
+      "kind": "skill",
+      "id": "surface-sweep",
+      "title": "Surface Sweep",
+      "summary": "Broad visual QA and correction for existing web apps using automated browser probes and manual inspection.",
+      "category": "build",
+      "order": 4,
+      "version": "1.3.0",
+      "relatedSkills": [
+        "surface-sweep-showcase"
+      ],
+      "prerequisites": [],
+      "source": "devin-thomas/skills",
+      "hostedVersions": []
+    },
+    {
+      "kind": "skill",
+      "id": "surface-sweep-showcase",
+      "title": "Surface Sweep Showcase",
+      "summary": "Visual QA plus screenshot-led product showcase combining Surface Sweep quality checks with deliverable captures.",
+      "category": "build",
+      "order": 5,
+      "version": "1.1.0",
+      "relatedSkills": [
+        "surface-sweep"
+      ],
+      "prerequisites": [
+        {
+          "skillId": "surface-sweep",
+          "reason": "Extends Surface Sweep with showcase delivery"
+        }
+      ],
+      "source": "devin-thomas/skills",
+      "hostedVersions": []
+    },
+    {
+      "kind": "skill",
+      "id": "no-useless-copy",
+      "title": "No Useless Copy",
+      "summary": "Remove filler and redundant interface copy to keep UI text purposeful and direct.",
+      "category": "build",
+      "order": 6,
+      "version": "1.1.0",
+      "relatedSkills": [],
+      "prerequisites": [],
+      "source": "devin-thomas/skills",
+      "hostedVersions": []
+    },
+    {
+      "kind": "skill",
+      "id": "style",
+      "title": "Style",
+      "summary": "Scan code against the matching Starter Pack style guide and report changes, or apply them with refactor.",
+      "category": "build",
+      "order": 7,
+      "version": "1.1.0",
+      "relatedSkills": [],
+      "prerequisites": [],
+      "source": "devin-thomas/skills",
+      "hostedVersions": []
+    },
+    {
+      "kind": "skill",
+      "id": "branded-sign-in",
+      "title": "Branded Sign-In",
+      "summary": "Branded authentication and authorization surfaces, provider, method and requesting-client artwork, original logo geometry and browser acceptance.",
+      "category": "build",
+      "order": 8,
+      "version": "1.2.0",
+      "relatedSkills": [
+        "surface-sweep"
+      ],
+      "prerequisites": [],
+      "source": "devin-thomas/skills",
+      "hostedVersions": []
+    },
+    {
+      "kind": "skill",
+      "id": "agent-cli",
+      "title": "Agent CLI",
+      "summary": "Delegate bounded work or establish a verified persistent agent chat or handoff through a supported CLI.",
+      "category": "build",
+      "order": 9,
+      "version": "1.2.0",
+      "relatedSkills": [],
+      "prerequisites": [],
+      "source": "devin-thomas/skills",
+      "hostedVersions": []
+    },
+    {
+      "kind": "skill",
+      "id": "agent-prompt",
+      "title": "Agent Prompt",
+      "summary": "Build branded agent handoffs with short guide-backed prompts, host styling, and optional visual defaults.",
+      "category": "build",
+      "order": 10,
+      "version": "1.1.1",
+      "relatedSkills": [
+        "no-useless-copy",
+        "branded-sign-in"
+      ],
+      "prerequisites": [],
+      "source": "devin-thomas/skills",
+      "hostedVersions": []
+    },
+    {
+      "kind": "skill",
+      "id": "kits",
+      "title": "Kits",
+      "summary": "Check the Uppercut Labs kits for a released package that covers a need before writing new code, and use it when it fits.",
+      "category": "build",
+      "order": 11,
+      "version": "1.0.0",
+      "relatedSkills": [],
+      "prerequisites": [],
+      "source": "devin-thomas/skills",
+      "hostedVersions": []
+    },
+    {
+      "kind": "skill",
+      "id": "review-page",
+      "title": "Review Page",
+      "summary": "Put finished work on a phone-friendly review page, send the link, and read the reviewer's verdicts and answers back.",
+      "category": "build",
+      "order": 12,
+      "version": "1.0.0",
+      "relatedSkills": [
+        "kits"
+      ],
+      "prerequisites": [],
+      "source": "devin-thomas/skills",
+      "hostedVersions": []
+    },
+    {
+      "kind": "skill",
+      "id": "claude-artifact-workflows",
+      "title": "Claude Artifact Workflows",
+      "summary": "Build a single-file interactive page for planning, review or a one-job tool, prove it in a real browser, and turn the reviewer's decisions into an execution plan.",
+      "category": "build",
+      "order": 13,
+      "version": "1.0.0",
+      "relatedSkills": [
+        "review-page"
+      ],
+      "prerequisites": [],
+      "source": "devin-thomas/skills",
+      "hostedVersions": []
+    },
+    {
+      "kind": "skill",
+      "id": "subagent-orchestration",
+      "title": "Subagent Orchestration",
+      "summary": "Plan and supervise bounded parallel sub-agents for investigation, implementation, review and verification, with model and effort routing.",
+      "category": "build",
+      "order": 14,
+      "version": "1.0.0",
+      "relatedSkills": [
+        "agent-cli"
+      ],
+      "prerequisites": [],
+      "source": "devin-thomas/skills",
+      "hostedVersions": []
+    },
+    {
+      "kind": "skill",
+      "id": "better-ui",
+      "title": "Better UI",
+      "summary": "Make a web UI look and behave finished: choose libraries over hand-built parts, build components to their behaviour contracts, check interface guidelines and polish, each with a browser checker.",
+      "category": "build",
+      "order": 15,
+      "version": "1.1.0",
+      "relatedSkills": [
+        "no-useless-copy",
+        "surface-sweep"
+      ],
+      "prerequisites": [],
+      "source": "devin-thomas/skills",
+      "hostedVersions": []
+    },
+    {
+      "kind": "skill",
+      "id": "material-design",
+      "title": "Material Design",
+      "summary": "Make web and Android interfaces follow Material 3 with official Material Symbols: one icon family, state shown in the glyph, rounded tonal surfaces and icon-only controls that keep their accessible names.",
+      "category": "build",
+      "order": 16,
+      "version": "1.0.0",
+      "relatedSkills": [
+        "better-ui",
+        "no-useless-copy"
+      ],
+      "prerequisites": [],
+      "source": "devin-thomas/skills",
+      "hostedVersions": []
+    },
+    {
+      "kind": "skill",
+      "id": "prerender-for-agents",
+      "title": "Prerender for Agents",
+      "summary": "Prerender a client-rendered site into static HTML at build time so agents, crawlers and readers without JavaScript get its content, with a sitemap, robots.txt, llms.txt and regression guards.",
+      "category": "build",
+      "order": 17,
+      "version": "1.0.0",
+      "relatedSkills": [
+        "pwa-development",
+        "better-ui"
+      ],
+      "prerequisites": [],
+      "source": "devin-thomas/skills",
+      "hostedVersions": []
+    },
+    {
+      "kind": "skill",
+      "id": "pwa-development",
+      "title": "PWA Development",
+      "summary": "Design, implement, audit, debug, validate, or release progressive web apps with platform-aware guidance.",
+      "category": "specialized",
+      "order": 1,
+      "version": "1.1.0",
+      "relatedSkills": [],
+      "prerequisites": [],
+      "source": "devin-thomas/skills",
+      "hostedVersions": []
+    },
+    {
+      "kind": "skill",
+      "id": "vidchopper-cli",
+      "title": "VidChopper CLI",
+      "summary": "Plan, review, export, and verify local video chapter clips with VidChopperCLI and ChapterFiles on Windows and Apple Silicon macOS.",
+      "category": "specialized",
+      "order": 2,
+      "version": "1.2.0",
+      "relatedSkills": [],
+      "prerequisites": [
+        {
+          "platform": "windows",
+          "reason": "Supported on Windows 10/11 x64"
+        },
+        {
+          "platform": "macos",
+          "reason": "Supported on macOS 15+ Apple Silicon"
+        },
+        {
+          "application": "VidChopperCLI 1.2.0",
+          "reason": "Verified against VidChopperCLI 1.2.0 / schema 1 / skill-contract 1"
+        }
+      ],
+      "source": "devin-thomas/vid-chopper",
+      "hostedVersions": []
+    },
+    {
+      "kind": "skill",
+      "id": "desktop-app",
+      "title": "Desktop App",
+      "summary": "Build or improve a fast, measured desktop app: SwiftUI on macOS, a Rust utility on Windows, or an Electron content app over a bundled tool on all three systems.",
+      "category": "specialized",
+      "order": 3,
+      "version": "1.0.0",
+      "relatedSkills": [
+        "style",
+        "branded-sign-in"
+      ],
+      "prerequisites": [],
+      "source": "devin-thomas/skills",
+      "hostedVersions": []
+    },
+    {
+      "kind": "skill",
+      "id": "watch-this-video",
+      "title": "Watch This Video",
+      "summary": "Analyze a video with local Whisper, glossary correction and direct visual review, and write a timestamped evidence report.",
+      "category": "specialized",
+      "order": 4,
+      "version": "1.0.0",
+      "relatedSkills": [
+        "watch-this"
+      ],
+      "prerequisites": [],
+      "source": "devin-thomas/skills",
+      "hostedVersions": []
+    },
+    {
+      "kind": "skill",
+      "id": "watch-this",
+      "title": "Watch This",
+      "summary": "Turn a video into a tested, reusable agent skill, using watch-this-video for the evidence.",
+      "category": "specialized",
+      "order": 5,
+      "version": "1.0.0",
+      "relatedSkills": [
+        "watch-this-video"
+      ],
+      "prerequisites": [
+        {
+          "skillId": "watch-this-video",
+          "reason": "Uses watch-this-video for the video evidence"
+        }
+      ],
+      "source": "devin-thomas/skills",
+      "hostedVersions": []
+    },
+    {
+      "kind": "skill",
+      "id": "perfect-playlist",
+      "title": "Perfect Playlist",
+      "summary": "Build exact Spotify playlists using the Perfect Playlist CLI with structured music selection.",
+      "category": "fun",
+      "order": 1,
+      "version": "1.1.0",
+      "relatedSkills": [],
+      "prerequisites": [],
+      "source": "devin-thomas/skills",
+      "hostedVersions": []
+    }
+  ],
+  "pointers": [
+    {
+      "kind": "pointer",
+      "id": "cappy",
+      "title": "Cappy",
+      "summary": "Set up and run Cappy to capture reproducible game footage: connect the Godot addon, configure OBS and FFmpeg presets, record, replay, compare builds, and read Cappy errors.",
+      "homepage": "https://cappy.uppercut-labs.com",
+      "skills": [
+        {
+          "id": "cappy",
+          "repository": "uppercut-labs/cappy",
+          "path": ".agents/skills/cappy/SKILL.md",
+          "dvnSelector": "public/cappy",
+          "hostedUrl": "https://docs.uppercut-labs.com/cappy/skill/SKILL.md"
+        }
+      ],
+      "install": [
+        {
+          "kind": "npm",
+          "text": "npm install --save-dev @uppercut-labs/cappy",
+          "url": "https://www.npmjs.com/package/@uppercut-labs/cappy"
+        }
+      ],
+      "replaces": []
+    }
+  ],
+  "retired": [],
+  "install": {
+    "package": "@uppercut-labs/skills",
+    "version": "1.7.0",
+    "command": "npx @uppercut-labs/skills@1.7.0"
+  }
+}
