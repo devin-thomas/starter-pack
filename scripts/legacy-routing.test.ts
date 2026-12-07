@@ -115,3 +115,22 @@ test("Worker and real static-assets pipeline preserve the legacy routing contrac
   });
   assert.equal(disabled.status, 200, "missing switch keeps legacy human pages usable");
 });
+
+test("moved and retired pages answer with one permanent redirect", { timeout: 30_000 }, async (t) => {
+  await loadContent();
+  const mf = await createLocalWorker("enabled");
+  t.after(() => mf.dispose());
+  for (const [from, to] of [
+    ["/start/try", "/start/make"],
+    ["/start/try.md", "/start/make.md"],
+    ["/skills/programmatic-harness", "/skills"],
+  ]) {
+    const response = await mf.dispatchFetch(origins.canonicalOrigin + from, { redirect: "manual" });
+    await response.arrayBuffer();
+    assert.equal(response.status, 301, from);
+    assert.equal(response.headers.get("Location"), origins.canonicalOrigin + to, from);
+    const destination = await mf.dispatchFetch(origins.canonicalOrigin + to, { redirect: "manual" });
+    await destination.arrayBuffer();
+    assert.equal(destination.status, 200, to);
+  }
+});
