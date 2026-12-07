@@ -57,6 +57,12 @@ test("reading pages identify themselves and link their public Markdown and disco
     const title = head.match(/<title>([^<]+)<\/title>/)?.[1];
     const description = head.match(/<meta name="description" content="([^"]+)"/)?.[1];
     assert.ok(title && description, route);
+    // Pages that rank but earned no clicks (Search Console, 2026-12-07) keep snippets that fit a result.
+    if (["/recommendations", "/resources", "/help/cloudflare-iphone"].includes(route)) {
+      assert.ok(title.length <= 60, `${route} title is ${title.length} characters`);
+      assert.ok(description.length <= 155, `${route} description is ${description.length} characters`);
+      assert.doesNotMatch(description, /for Devin Thomas/, route);
+    }
     assert.ok(!titles.has(title), `Duplicate title on ${route}`);
     titles.add(title);
     assert.ok(head.includes(`property="og:title" content="${title}"`), route);

@@ -471,6 +471,9 @@ async function withPreviewHeaders(
 const movedRoutes: Readonly<Record<string, string>> = {
   "/start/try": "/start/make",
   "/start/try.md": "/start/make.md",
+  // Programmatic Harness was retired as a step and never became a published
+  // skill page; Google still shows the address (Search Console, 2026-12-07).
+  "/skills/programmatic-harness": "/skills",
 };
 
 export default {
