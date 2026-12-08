@@ -677,7 +677,7 @@ export async function generateResources(data: SiteData, output: string) {
   );
   await write(
     `${output}/robots.txt`,
-    `User-agent: *\nAllow: /\n\n# Public learner resources must remain available to Gemini.\n${googleResourcePolicy}\n# Google Search skips the downloadable Progress Workbench, whose script holds field paths it read as links.\n${googlebotPolicy}\nSitemap: ${origin}/sitemap.xml\n`,
+    `User-agent: *\nAllow: /\n\n# Public learner resources must remain available to Gemini.\n${googleResourcePolicy}\n# Google Search skips the downloadable Progress Workbench and npm manifests, whose field paths and dependency names it read as links.\n${googlebotPolicy}\nSitemap: ${origin}/sitemap.xml\n`,
   );
   await write(
     `${output}/sitemap.xml`,

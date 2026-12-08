@@ -5,8 +5,11 @@ export const googleResourcePaths = ["/agent/", "/skills/", "/style/", "/phases/"
 export const googleResourcePolicy = `User-agent: Google-Extended\n${googleResourcePaths.map(path => `Allow: ${path}`).join("\n")}\n`;
 // The downloadable Progress Workbench inlines its progress-file validator, whose field paths
 // (/phase/status, /method) Google Search read as links and reported as 404s. Search crawling skips
-// that download only; Googlebot obeys just this group, so it restates Allow: / for everything else.
-export const googlebotPolicy = "User-agent: Googlebot\nDisallow: /artifacts/progress-workbench/\nAllow: /\n";
+// that download only. The same goes for the npm manifests inside the skill starters and the agent-native
+// example: their dependency names (@base-ui/react, node_modules/@scope/pkg) are read as relative links
+// and reported as 404s. Search crawling skips those files; Googlebot obeys just this group, so it
+// restates Allow: / for everything else.
+export const googlebotPolicy = "User-agent: Googlebot\nDisallow: /artifacts/progress-workbench/\nDisallow: /*/package.json$\nDisallow: /*/package-lock.json$\nAllow: /\n";
 
 export function assertSameRobots(actual: string, expected: string) {
   const source = expected.trimEnd();
