@@ -1732,11 +1732,6 @@ export function App({ path, data }: AppProps): ReactElement {
             </span>
           </div>
         </div>
-        <div className="header-status">
-          Free to use
-          <span aria-hidden="true">·</span>
-          No account required
-        </div>
         <nav className="header-links" aria-label="Site links">
           <a
             className="header-guide"
