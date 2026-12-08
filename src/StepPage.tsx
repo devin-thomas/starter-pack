@@ -26,6 +26,8 @@ import type {
   Step,
 } from "./flow";
 import { BrandIcon, Icon, isBrandName } from "./Icons";
+import { phasePath } from "./phase-flow";
+import { phase2Steps } from "./phase-steps";
 import { StepAsk } from "./StepAsk";
 import { SubscriptionStep } from "./SubscriptionStep";
 import {
@@ -35,6 +37,7 @@ import {
   OnlineStepPanel,
 } from "./AppSteps";
 import type { StepAskProgress } from "./step-ask";
+import { stuckAgentMessage } from "./step-ask";
 import type { RecommendationEntry } from "./site-data";
 import { buttonVariants } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
@@ -161,7 +164,7 @@ const reducedStepVariants = {
   exit: { opacity: 1, x: 0, transition: { duration: 0 } },
 };
 
-function StepMotionCard({
+export function StepMotionCard({
   direction,
   children,
 }: {
@@ -183,7 +186,7 @@ function StepMotionCard({
   );
 }
 
-function isPlainClick(event: MouseEvent<HTMLAnchorElement>): boolean {
+export function isPlainClick(event: MouseEvent<HTMLAnchorElement>): boolean {
   return (
     event.button === 0 &&
     !event.metaKey &&
@@ -367,6 +370,10 @@ export function StepPage({
         step={step}
         checked={checked}
         choices={choices}
+        stuckMessage={{
+          to: `Or tell ${choices.aiApp ? aiAppLabels[choices.aiApp] : "your AI app"}:`,
+          text: stuckAgentMessage(1, step.title),
+        }}
         onProgress={(progress: StepAskProgress): void => {
           const known: boolean = step.checks.some(
             (check) => check.id === progress.check,
@@ -542,7 +549,7 @@ export function StepFinishPage({
         )
       : null;
   const nextHref = gate.complete
-    ? "/phases/2#complete-computer-setup"
+    ? phasePath(2, phase2Steps[0]?.key ?? "computer-agent")
     : remaining[0]?.href;
   const about: string | undefined = choices.appAbout?.trim();
   const harness: HarnessId | undefined = phase2Harness(choices);

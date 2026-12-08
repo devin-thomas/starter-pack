@@ -119,7 +119,7 @@ test("both workflows produce inspectable plan files and an explicit approval", (
     assert.ok(templates.includes(`/artifacts/grill-to-build/${file}`), file);
   assert.match(phase, /Plan my project with Grill to Build/);
   assert.match(phase, /Nothing is built before you say go/);
-  assert.match(phase, /Say \*\*Use Quick Build instead\.\*\*[\s\S]*Your agent switches only when you ask/);
+  assert.match(phase, /tell your agent\. It can switch to Quick Build[\s\S]*Your agent switches only when you ask/);
   assert.match(phase, /If you would rather grow the app you made in Phase 1, tell your agent; otherwise it suggests starting fresh/);
   assert.match(planning, /explain the technical ideas/);
   assert.match(planning, /never about frameworks, libraries, databases, or hosting internals/);

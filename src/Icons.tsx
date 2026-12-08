@@ -24,6 +24,8 @@ export const iconNames = [
   "settings-2",
   "route",
   "info",
+  "lightbulb",
+  "music",
 ] as const;
 export type IconName = (typeof iconNames)[number];
 
@@ -79,6 +81,16 @@ const brands = {
   codex: { name: "Codex", color: false },
   v0: { name: "v0", color: false },
   youtube: { name: "YouTube", color: true },
+  apple: { name: "Apple", color: false },
+  android: { name: "Android", color: false },
+  linux: { name: "Linux", color: false },
+  windows: { name: "Windows", color: true },
+  git: { name: "Git", color: false },
+  python: { name: "Python", color: false },
+  mcp: { name: "MCP", color: false },
+  pypi: { name: "PyPI", color: false },
+  npm: { name: "npm", color: false },
+  vscode: { name: "VS Code", color: true },
 } as const satisfies Readonly<Record<string, BrandDefinition>>;
 export type BrandName = keyof typeof brands;
 
@@ -98,6 +110,9 @@ export const commonAgents = [
   { name: "chatgpt", label: "ChatGPT", harness: "Codex" },
 ] as const satisfies readonly CommonAgent[];
 
+/** Marks whose file is a PNG; every other mark is an SVG. */
+const pngBrands: ReadonlySet<string> = new Set(["google-ai-studio", "vscode"]);
+
 export function isBrandName(name: string): name is BrandName {
   return Object.hasOwn(brands, name);
 }
@@ -108,7 +123,7 @@ type BrandIconProps = {
 };
 
 export function BrandIcon({ name, size = 24 }: BrandIconProps): ReactElement {
-  const src: string = `/icons/brands/${name}.${name === "google-ai-studio" ? "png" : "svg"}`;
+  const src: string = `/icons/brands/${name}.${pngBrands.has(name) ? "png" : "svg"}`;
   const style: CSSProperties = { width: size, height: size };
   return brands[name].color ? (
     <img

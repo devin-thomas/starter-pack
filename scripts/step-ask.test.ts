@@ -454,7 +454,7 @@ test("the conversation is a panel from 1280px and a dialog below that", () => {
     "utf8",
   );
   assert.match(css, /@media \(min-width: 1280px\)/);
-  // The step and the panel are one centred pair; the panel is 30% of the
+  // The step and the panel are one centered pair; the panel is 30% of the
   // window, at most 560px so its text keeps a readable measure.
   assert.match(
     css,

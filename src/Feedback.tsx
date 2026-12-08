@@ -385,7 +385,7 @@ export function Feedback(): ReactElement {
                 />
                 <span>
                   You may feature my submitted story, project link, and name on
-                  Starter Pack. My email will never be published. (Optional)
+                  Starter Pack. (Optional)
                 </span>
               </label>
             )}
@@ -399,11 +399,8 @@ export function Feedback(): ReactElement {
               />
             </div>
             <p id={`${id}-privacy`} className="feedback-privacy">
-              Your submission is processed by Cloudflare and emailed through
-              Resend to Devin’s Starter Pack inbox. It stays private unless you
-              give permission to feature your story. Nothing is published
-              automatically. Please leave out passwords, API keys, private
-              conversations, and progress files.{" "}
+              Your message goes to Devin’s Starter Pack inbox. Leave out
+              passwords, API keys, private conversations and progress files.{" "}
               <a href="/about#feedback-and-project-stories">
                 How submissions are handled
               </a>

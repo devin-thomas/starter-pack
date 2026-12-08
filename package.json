@@ -1,6 +1,6 @@
 {
   "name": "starter-pack",
-  "version": "2.0.0",
+  "version": "2.1.0",
   "private": true,
   "type": "module",
   "description": "An accountless starter pack for making and deploying software with your own agent.",
@@ -19,7 +19,7 @@
     "prepare:startup": "tsx scripts/prepare-startup.ts",
     "sync-skills": "node scripts/sync-skills.mjs",
     "check": "node scripts/check-starterpack-plugin.mjs && tsx scripts/prepare-startup.ts --check && npm run typecheck && npm run check:format && npm run check:style && npm run test:workbench && npm run test:startup && npm run build && npm run test:routes && npm run verify:style",
-    "test:workbench": "tsx --test scripts/workbench.test.ts scripts/guided-steps.test.ts scripts/flow.test.ts scripts/step-prompt.test.ts scripts/resume-progress.test.ts scripts/brand-manifest.test.ts scripts/step-page.test.ts scripts/step-ask.test.ts scripts/reply-links.test.ts scripts/workbench-recovery.test.ts scripts/registry.test.ts scripts/phase-2-workflow.test.ts scripts/phase-3-entry.test.ts scripts/agent-native-example.test.ts public/artifacts/agent-native-example/test/pantry.test.mjs",
+    "test:workbench": "tsx --test scripts/workbench.test.ts scripts/guided-steps.test.ts scripts/flow.test.ts scripts/phase-flow.test.ts scripts/design-rules.test.ts scripts/step-prompt.test.ts scripts/resume-progress.test.ts scripts/brand-manifest.test.ts scripts/step-page.test.ts scripts/step-ask.test.ts scripts/reply-links.test.ts scripts/workbench-recovery.test.ts scripts/registry.test.ts scripts/phase-2-workflow.test.ts scripts/phase-3-entry.test.ts scripts/agent-native-example.test.ts public/artifacts/agent-native-example/test/pantry.test.mjs",
     "test:step-ask-browser": "node scripts/step-ask-browser.mjs",
     "test:agent-panel-browser": "node scripts/agent-panel-browser.mjs",
     "test:agent-check-browser": "node scripts/agent-check-browser.mjs",

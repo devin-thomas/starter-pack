@@ -21,7 +21,7 @@ function currentTheme(): Theme {
 
 function applyTheme(theme: Theme): void {
   const root = document.documentElement;
-  // Switch every colour at once: no per-control colour fades during the swap.
+  // Switch every color at once: no per-control color fades during the swap.
   root.dataset["themeSwitching"] = "";
   root.dataset["theme"] = theme;
   requestAnimationFrame((): void => {

@@ -104,7 +104,7 @@ test("the recorded verification example fits the agent-mcp progress contract", (
   assert.equal(sample.expected_output_check, "passed");
   assert.equal(sample.negative_case_check, "passed");
   assert.equal(sample.learner_confirmed, true);
-  assert.match(readme, /Practising with EditBay or Cappy does not count on its own/);
+  assert.match(readme, /Practicing with EditBay or Cappy does not count on its own/);
 });
 
 // Planning and private-repository words, built from parts so this public file never spells them out.

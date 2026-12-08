@@ -442,7 +442,7 @@ Invalid external/user/data/configuration state possible in release
 
 Assertions are debug-only and their expressions must have no side effects. Never make assert() the only release protection for data that can actually be invalid.
 
-push_error() reports a problem; it does not define control flow. Use null only for expected absence, not as one value meaning failed, invalid, cancelled, and missing simultaneously.
+push_error() reports a problem; it does not define control flow. Use null only for expected absence, not as one value meaning failed, invalid, canceled, and missing simultaneously.
 
 ## G022 — Organize res:// by game concept and ownership
 

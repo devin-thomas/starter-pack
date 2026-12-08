@@ -196,7 +196,7 @@ Actions that change things need more care: a separate tool for each action, your
 
 ## Record your result
 
-Phase 3 counts an MCP capability when a real client calls **your own** server's tool, the answer is checked, one failure is checked, and you confirm it. Practising with EditBay or Cappy does not count on its own. Your agent saves a short note in the `agent-mcp` step of your private progress file, for example:
+Phase 3 counts an MCP capability when a real client calls **your own** server's tool, the answer is checked, one failure is checked, and you confirm it. Practicing with EditBay or Cappy does not count on its own. Your agent saves a short note in the `agent-mcp` step of your private progress file, for example:
 
 ```json
 {

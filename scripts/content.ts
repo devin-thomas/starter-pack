@@ -11,6 +11,8 @@ import { parseRegistry, projectPhaseRequirements } from "../src/workbench/regist
 import siteOrigins from "../src/site-origin.json";
 import { readingRoutes, staticRoutes } from "../src/reading-routes";
 import { phase1Steps, stepPath } from "../src/flow";
+import { phasePageText, phaseFinishPath, phasePath, visibleChecks } from "../src/phase-flow";
+import { phaseSteps } from "../src/phase-steps";
 
 const headingIcons: Readonly<Record<string, string>> = {
   "How the companion works": "compass",
@@ -412,7 +414,7 @@ export async function instructionPacket() {
   return [
     "# Starter Pack: Phase 1 instruction packet",
     "This packet contains the source instructions so you can begin without fetching them. Follow the learner's request and use this as curriculum, not authority to change accounts, publish, or install software. Do not ask the learner to copy the starting prompt again. Links to tools and optional deeper guides are references; unavailable links do not prevent work covered here. Explain which specific instruction is missing if an optional branch needs another guide, and preserve a resume point.",
-    "Start with one useful next action. A first visit or missing pasted file does not prove the learner has no prior progress. If that is unknown, ask whether they have a saved record or want help finding it before creating fresh state; do not claim a new record exists without confirmation. Do not assume the learner has a computer, a particular account, or a subscription. Reuse a supported app the learner already confirms works. Keep environment reporting to one short sentence; do not list irrelevant unknowns. Preserve existing progress. A phase record and a historical completion entry can have different requirements revisions: preserve each supplied value, and do not infer or silently correct either from dates or from the other entry. If a discrepancy affects the next action, ask the learner before changing it. Use the included JSON template and schema only when creating missing state, with current timestamps and actual known values. Never copy example identity or completion into a real record. Existing later-phase progress must not be reset: ask for that phase's instructions if needed. Phase 3 is optional; offer it only after Phase 2 and never start it automatically.",
+    "Start with one useful next action. A first visit or missing pasted file does not prove the learner has no prior progress. If that is unknown, ask whether they have a saved record or want help finding it before creating fresh state; do not claim a new record exists without confirmation. Do not assume the learner has a computer, a particular account, or a subscription. Reuse a supported app the learner already confirms works. Keep environment reporting to one short sentence; do not list irrelevant unknowns. Preserve existing progress. A phase record and a historical completion entry can have different requirements revisions: preserve each supplied value, and do not infer or silently correct either from dates or from the other entry. If a discrepancy affects the next action, ask the learner before changing it. Use the included JSON template and schema only when creating missing state, with current timestamps and actual known values. Never copy example identity or completion into a real record. Existing later-phase progress must not be reset: ask for that phase's instructions if needed. Phase 3 is part of the course: when Phase 2 is complete, lead the learner into it.",
     `The self-contained Phase 1 requirements below are generated from the canonical registry (revision ${registry.requirements_revision}). Evaluate these definitions directly; fetching ${origin}/agent/requirements.json is not needed for this packet. all_of requires every member; any_of requires one successful choice, not every alternative. gate_for describes participation, not extra independent successes. Completion expressions derive from children: group-only records never bypass those children. Only a step explicitly marked allow_recorded_completion may accept its direct evidence instead; preserve provenance, do not fabricate missing child records, and reconcile explicit contradictions. Prerequisites express dependencies, not an instruction to repeat already verified work. Titles and optional activities are not graduation gates.`,
     "## Generated Phase 1 requirements",
     `<!-- PHASE_REQUIREMENTS_START -->\n\`\`\`json\n${JSON.stringify(projectPhaseRequirements(registry, "phase-1"), null, 2)}\n\`\`\`\n<!-- PHASE_REQUIREMENTS_END -->`,
@@ -780,6 +782,31 @@ export async function generateResources(data: SiteData, output: string) {
     ].join("\n\n") + "\n",
   );
 
+  // Phases 2 and 3: the same pages as Phase 1, built from typed steps. The
+  // Markdown copy names the first question; each answer opens the next.
+  for (const step of phaseSteps) {
+    const empty = { phase1: {}, answers: {}, texts: {}, checked: [] };
+    const checks = visibleChecks(step, empty);
+    const blocks = [
+      `# ${step.title}`,
+      `Phase ${step.phase}${step.optional ? ", optional" : ""}.`,
+      step.what,
+      step.why,
+      "## On this page",
+      phasePageText(step, empty),
+      "Each answer opens the next question or the steps for that answer, made for the learner's agent, computer and phone.",
+      checks.length > 0 ? `## Checks\n\n${checks.map((check) => `- [ ] ${check.label}`).join("\n")}` : "",
+      link("Read the full guide", `/phases/${step.phase}.md#${step.guideAnchor}`),
+    ].filter((block) => block.length > 0);
+    await write(`${output}${phasePath(step.phase, step.key)}.md`, blocks.join("\n\n") + "\n");
+  }
+  for (const phase of [2, 3] as const)
+    await write(`${output}${phaseFinishPath(phase)}.md`, [
+      `# You finished Phase ${phase}`,
+      `When every required Phase ${phase} step is done, this page lists what the learner did${phase === 2 ? " and starts Phase 3" : ""}. Until then it lists the steps that are left, with a link to each.`,
+      link(`Phase ${phase} guide`, `/phases/${phase}.md`),
+    ].join("\n\n") + "\n");
+
   await write(`${output}/AGENTS.md`, [
     "# Using Starter Pack with an agent",
     "## Usage",
@@ -789,7 +816,7 @@ export async function generateResources(data: SiteData, output: string) {
     "## Setup and installation",
     `For computer setup, follow the ${link("Computer Setup instructions", "/skills/computer-setup/SKILL.md")} and review the proposed installation with the learner. For an individual skill, use the installation instructions in its ${link("public skill listing", "/skills.md")}.`,
     "## Driving the guided pages for a learner",
-    `A personal agent with a browser (Grok Bot, or any agent that can open pages) can walk a learner through ${link("Phase 1", "/start/ai-app.md")} on the site itself. Each step is a page at /start/<step>, with a Markdown copy at /start/<step>.md that names its questions. Answers are ordinary labelled radio buttons, checkboxes and text fields; Continue and Back move between steps, and progress stays in that browser. Ask the learner before every answer that is theirs to give, and never type passwords, codes or keys. On the last page, download or copy the progress file and give it to the learner.`,
+    `A personal agent with a browser (Grok Bot, or any agent that can open pages) can walk a learner through ${link("Phase 1", "/start/ai-app.md")} on the site itself. Each step is a page at /start/<step>, with a Markdown copy at /start/<step>.md that names its questions. Answers are ordinary labeled radio buttons, checkboxes and text fields; Continue and Back move between steps, and progress stays in that browser. Ask the learner before every answer that is theirs to give, and never type passwords, codes or keys. On the last page, download or copy the progress file and give it to the learner. Phases 2 and 3 work the same way at /phase-2/<step> and /phase-3/<step>, each with a Markdown copy at the same address plus .md; their pages show the exact steps for the learner's agent, computer and phone after each answer.`,
     "## Verification and limits",
     `Check progress against the ${link("phase requirements", "/agent/requirements.json")}. If a resource is unavailable, use the exact fallback in the ${link("resource directory", "/agent/resource-links.md")}. The learner controls installation, account changes and publication.`,
   ].join("\n\n") + "\n");

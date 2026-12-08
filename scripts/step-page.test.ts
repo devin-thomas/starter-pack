@@ -246,7 +246,7 @@ test("StepFinishPage gate count excludes optional extra credit", () => {
   assert.match(requiredDoneHtml, /Start Phase 2/);
   assert.match(
     requiredDoneHtml,
-    /class="[^"]*\bprimary-action" href="\/phases\/2#complete-computer-setup"/,
+    /class="[^"]*\bprimary-action" href="\/phase-2\/computer-agent"/,
   );
   // The prompt travels inside the file, not as a wall of text on the page.
   assert.equal(

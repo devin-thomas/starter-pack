@@ -1,35 +1,35 @@
 {
   "schemaVersion": 1,
   "plugin": "starterpack",
-  "version": "2.0.0",
+  "version": "2.1.0",
   "skills": [
     {
       "id": "starter-pack",
       "source": "devin-thomas/skills",
-      "revision": "5d8bdfce37433510901bf425b90d834f192cc9c6",
+      "revision": "91dbd6e9f00002d019689474e268493bfff91b05",
       "files": [
         {
           "path": "SKILL.md",
-          "gitBlobSha": "8bace8746dff07eb22e0f7c5efcbd5997e682ba1"
+          "gitBlobSha": "14fe27784b072eae1e554ffaf38f7865d7feb605"
         },
         {
           "path": "dvn.json",
-          "gitBlobSha": "6197e355831beb1eef929c06c959d4bec904edea"
+          "gitBlobSha": "a5a4eefc307b664ad9b63776ebf9e2eee40e2e11"
         }
       ]
     },
     {
       "id": "computer-setup",
       "source": "devin-thomas/skills",
-      "revision": "f2e82890085c4cae09490043c232113cd023344b",
+      "revision": "9baab21c37155ac53ad65496f7693e16e0591c7c",
       "files": [
         {
           "path": "SKILL.md",
-          "gitBlobSha": "ae30ca8427349202827d43c0b72c58d4b82c273c"
+          "gitBlobSha": "20bde0995cb31e263e78c062a490889fe32ee3cc"
         },
         {
           "path": "dvn.json",
-          "gitBlobSha": "0a44c38789883554c4b34da8f882736c52fec0db"
+          "gitBlobSha": "fcb5259b91c054028c34bf029f674b778997dfad"
         }
       ]
     },
@@ -382,7 +382,7 @@
     {
       "id": "no-useless-copy",
       "source": "devin-thomas/skills",
-      "revision": "9071ad1294c9510e927c19b2abce2be887f22cec",
+      "revision": "0c2a8d0b6eeb228d56c797a13ae5704cb2679623",
       "files": [
         {
           "path": "README.md",
@@ -390,7 +390,7 @@
         },
         {
           "path": "SKILL.md",
-          "gitBlobSha": "9d597c0e688a2cdb6b65a490ac79c49c5a22a807"
+          "gitBlobSha": "7fd79cbd9e70bd67d06144f46257b7b9e1d5c4eb"
         },
         {
           "path": "agents/openai.yaml",
@@ -398,14 +398,14 @@
         },
         {
           "path": "dvn.json",
-          "gitBlobSha": "44d50b53e12d7a05253b103e169a2d3bf35cbefb"
+          "gitBlobSha": "a677a6cb2ef3295df3e01d7ceeca5139ba6e5596"
         }
       ]
     },
     {
       "id": "style",
       "source": "devin-thomas/skills",
-      "revision": "865151d4ac86968b16fc39ec00da6658d99a69b4",
+      "revision": "43fa2527e25b969ae71359f97d082acf4145ab3d",
       "files": [
         {
           "path": "SKILL.md",
@@ -417,14 +417,14 @@
         },
         {
           "path": "dvn.json",
-          "gitBlobSha": "b6461b9c1f0444369e96afa71e228dddfba48169"
+          "gitBlobSha": "7c5587ea9a39edd21680498441a0b4b7fe34f608"
         }
       ]
     },
     {
       "id": "branded-sign-in",
       "source": "devin-thomas/skills",
-      "revision": "ae4e470500d2ae16c793128a528c5e8fa2f4ebb6",
+      "revision": "a9d3967fafe1958611cc30b9c83434182f1ebce7",
       "files": [
         {
           "path": "LICENSE",
@@ -432,7 +432,7 @@
         },
         {
           "path": "SKILL.md",
-          "gitBlobSha": "05f7ffb3c15ef0b67fc2276a86c872a3830323a1"
+          "gitBlobSha": "d933356f9f1eaf20dba75e782a035f7452cd7ec6"
         },
         {
           "path": "agents/openai.yaml",
@@ -440,7 +440,11 @@
         },
         {
           "path": "dvn.json",
-          "gitBlobSha": "1e10747eb2fc8c4db647ffd65e84cc1d950e4228"
+          "gitBlobSha": "dad18ef60805e712106322f5e7ce646cfcac208f"
+        },
+        {
+          "path": "references/account-linking.md",
+          "gitBlobSha": "776ee7986c834327e89a5b40baa948d967162296"
         },
         {
           "path": "references/authorization-screens.md",
@@ -701,7 +705,7 @@
     {
       "id": "better-ui",
       "source": "devin-thomas/skills",
-      "revision": "d797b766ffd34bc59a0e23af8252a2f53d614c22",
+      "revision": "acded66fc39ee7dcf6d1b565b4ed4a5a55974eae",
       "files": [
         {
           "path": "LICENSE",
@@ -709,11 +713,11 @@
         },
         {
           "path": "NOTICE.md",
-          "gitBlobSha": "3aa35d6c43b698c63b29e223116fb1c11f768bd4"
+          "gitBlobSha": "2bb51e2d3582f546a186ed7661776cbc08bc1e68"
         },
         {
           "path": "SKILL.md",
-          "gitBlobSha": "f1e73260b3b85c0b261ea5bbfc2ff7091d07d8d1"
+          "gitBlobSha": "dcb865ff8f746aaeaf99a651818df30d1b580efc"
         },
         {
           "path": "agents/openai.yaml",
@@ -721,23 +725,23 @@
         },
         {
           "path": "dvn.json",
-          "gitBlobSha": "f437726be8fe24d9baba8a484f218add129171c9"
+          "gitBlobSha": "9403aba8fea2d7af5a7c9552efd76af2da5ddf4c"
         },
         {
           "path": "references/component-contracts.md",
-          "gitBlobSha": "7d1a688295220b424bd6eae69f2ee6c0830775df"
+          "gitBlobSha": "17bdbc70fb4e5a5d25ad18d768b79c2c4223880e"
         },
         {
           "path": "references/component-foundations.md",
-          "gitBlobSha": "76be52f26309f22542a6e840d5245e8bd06cee88"
+          "gitBlobSha": "41c55225155c91149a7faa0f6524f093458edbec"
         },
         {
           "path": "references/component-patterns.md",
-          "gitBlobSha": "8e41b4ed6247827e076abb85915c4baf30e1eb9b"
+          "gitBlobSha": "28282ad0ba791a948172dbd728e000829c168822"
         },
         {
           "path": "references/interface-guidelines.md",
-          "gitBlobSha": "1e657d7952361b59cc016dacc9764ff7b1809350"
+          "gitBlobSha": "90ab661047bda1bd0ca222ae2661dd2e34d8d91a"
         },
         {
           "path": "references/library-selection-evidence.md",
@@ -761,7 +765,7 @@
         },
         {
           "path": "references/polish-review.md",
-          "gitBlobSha": "55e45d969aedd83b1e999d4ef527201e6f62d80f"
+          "gitBlobSha": "dcbfab136dd55ae97d5a946e592385ba554e03f2"
         },
         {
           "path": "scripts/better_ui_gate.py",
@@ -777,11 +781,11 @@
         },
         {
           "path": "scripts/component_check.mjs",
-          "gitBlobSha": "90c4e4b1e50f3df39ae64f0b84c9cac9e6df6fce"
+          "gitBlobSha": "487ab860e61e7a91ad465220514b297f752f3639"
         },
         {
           "path": "scripts/guidelines_check.mjs",
-          "gitBlobSha": "17bafa8f4dd327e07f1ab0606dc57553d29e7f5d"
+          "gitBlobSha": "e00d17fcb383c35ff9a7e009d9fb0ee3c98bc9e1"
         },
         {
           "path": "scripts/polish_audit.py",
@@ -797,7 +801,7 @@
         },
         {
           "path": "scripts/ui_library_audit.py",
-          "gitBlobSha": "9511c00fe45f4ed35772411e5d9542cedc5ae3d0"
+          "gitBlobSha": "c00be3891aaa4c83536eb90fe602e43eb2881e78"
         },
         {
           "path": "tests/component_selftest.mjs",
@@ -809,7 +813,7 @@
         },
         {
           "path": "tests/fixtures/components/destructive-cases.json",
-          "gitBlobSha": "e6e2f2c4fe6c9589d20410b31127e29128581bdb"
+          "gitBlobSha": "fec2e35394bda24e0360e1dd30b5be81089822fd"
         },
         {
           "path": "tests/fixtures/components/destructive-signals.html",
@@ -1054,7 +1058,7 @@
     {
       "id": "desktop-app",
       "source": "devin-thomas/skills",
-      "revision": "8bcf32c6e8f76c7b3588406b401f6d50aae030e8",
+      "revision": "461e41a24a928a1c5dedfef0ff3a6e955d65ef0d",
       "files": [
         {
           "path": "LICENSE",
@@ -1070,11 +1074,11 @@
         },
         {
           "path": "dvn.json",
-          "gitBlobSha": "644fe2f37c5ef0b3d306881e76999b57d0719f1c"
+          "gitBlobSha": "d612670a2487c966f10c5b68a215dfbd7fe4f171"
         },
         {
           "path": "references/content-app.md",
-          "gitBlobSha": "7802cc615812d6f7649fc1ab403b3ea65604954d"
+          "gitBlobSha": "bfe4004ec2ba73200e78792b5e9b758a3f789ddb"
         },
         {
           "path": "references/data-architecture-evidence.md",
@@ -1090,19 +1094,19 @@
         },
         {
           "path": "references/measurement.md",
-          "gitBlobSha": "d3265a99534abc610790ad95f73e641683a12dca"
+          "gitBlobSha": "a4437f425b3d1f48e73a833ef794a493248a6fb2"
         },
         {
           "path": "references/packaging.md",
-          "gitBlobSha": "f326b4a2f3295a35ba048367996ab235961b5a01"
+          "gitBlobSha": "c6d57a1dc1567709d918a22c187addc875a8a272"
         },
         {
           "path": "references/premium-bar.md",
-          "gitBlobSha": "b7e5f69f3cccbd2dc5f81682ebb52704ad625792"
+          "gitBlobSha": "53f0d13f21ac25dd80be04d4352b283efb4b3bfe"
         },
         {
           "path": "references/release-evidence.md",
-          "gitBlobSha": "e07766424bf8b8f6239437e9e0f99faf3c5b41b9"
+          "gitBlobSha": "647b351f5779a5e5d5dabe104f435fcca462d036"
         },
         {
           "path": "references/release.md",
@@ -1170,7 +1174,7 @@
         },
         {
           "path": "starters/fastwin/src/canvas.rs",
-          "gitBlobSha": "39f1fd051a7214611b4a0a433e76358793a98e7d"
+          "gitBlobSha": "07cb675e7031b98e7ef48dd5bdab850bc9065c91"
         },
         {
           "path": "starters/fastwin/src/display.rs",
@@ -1202,7 +1206,7 @@
         },
         {
           "path": "starters/fastwin/src/text.rs",
-          "gitBlobSha": "d8889924c742f598236945294978ea4ed2b98913"
+          "gitBlobSha": "ce06144158824d366ebd848370326dcab0fcf6d1"
         },
         {
           "path": "starters/macos/.gitignore",
@@ -1266,11 +1270,11 @@
         },
         {
           "path": "starters/web-three-systems/PROVENANCE.md",
-          "gitBlobSha": "443052a8b7313a1c563d94bc5cd31a9c7dcfac35"
+          "gitBlobSha": "9c9e661fa4a4125480f209e0c867ca5f46c6b608"
         },
         {
           "path": "starters/web-three-systems/README.md",
-          "gitBlobSha": "1772986b80ec0f6edacb675f371b04df63a99757"
+          "gitBlobSha": "3fbe95471bde0eb2580dcd59db6e705572bd8d85"
         },
         {
           "path": "starters/web-three-systems/app.config.json",
@@ -1282,7 +1286,7 @@
         },
         {
           "path": "starters/web-three-systems/docs/DECISIONS.md",
-          "gitBlobSha": "cab54f97ab453bf3a5816e8b73baa2335ca080fa"
+          "gitBlobSha": "8bd9e50e72c308f19b5aacc1cc8e30ca9aac37b1"
         },
         {
           "path": "starters/web-three-systems/docs/JOURNEYS.md",
@@ -1298,7 +1302,7 @@
         },
         {
           "path": "starters/web-three-systems/electron/bounds.ts",
-          "gitBlobSha": "94145e844cd8d2e42cbf21c9df599d9c02f86cea"
+          "gitBlobSha": "739510be8dd72f5c31b9ac3aa69ca4604a853c6a"
         },
         {
           "path": "starters/web-three-systems/electron/control.ts",
@@ -1310,7 +1314,7 @@
         },
         {
           "path": "starters/web-three-systems/electron/main.ts",
-          "gitBlobSha": "0f10bdab28a7114fef9588d75b2374aad93b61f4"
+          "gitBlobSha": "6f06f06c109a32dacdd7b800fed6e84ac4ebe2d1"
         },
         {
           "path": "starters/web-three-systems/electron/memory.ts",
@@ -1318,7 +1322,7 @@
         },
         {
           "path": "starters/web-three-systems/electron/menu.ts",
-          "gitBlobSha": "b7ac1080f7ada4829da0fa7d24b25edc3b22036d"
+          "gitBlobSha": "0597509d518af3769886685f97d6a5d4f5cc6576"
         },
         {
           "path": "starters/web-three-systems/electron/no-dialog.ts",
@@ -1330,7 +1334,7 @@
         },
         {
           "path": "starters/web-three-systems/electron/platform.ts",
-          "gitBlobSha": "167530a8b2163f9d48aa8906903b64f099491dba"
+          "gitBlobSha": "5624fc831d23a8354c666731b459ceb2e9c8d8d0"
         },
         {
           "path": "starters/web-three-systems/electron/preload.ts",
@@ -1366,7 +1370,7 @@
         },
         {
           "path": "starters/web-three-systems/electron/tool/locate.ts",
-          "gitBlobSha": "ba6e45914325602db588afeb10ee2beab5525700"
+          "gitBlobSha": "0a65fa816ebffc684b04395ae26765d609421812"
         },
         {
           "path": "starters/web-three-systems/electron/tool/progress.ts",
@@ -1378,11 +1382,11 @@
         },
         {
           "path": "starters/web-three-systems/electron/window.ts",
-          "gitBlobSha": "6885e3d2ce7860f3d5de4554473e5162f0edfe0a"
+          "gitBlobSha": "3dfc89700ab9a60754b17e7b31156c4328b5add3"
         },
         {
           "path": "starters/web-three-systems/index.html",
-          "gitBlobSha": "ec686824da1df154b3643e1738ac5e131e49d82b"
+          "gitBlobSha": "95cec12d9e7f56d5ce501ea2c861eef28f13b51f"
         },
         {
           "path": "starters/web-three-systems/measure/analyze.py",
@@ -1406,7 +1410,7 @@
         },
         {
           "path": "starters/web-three-systems/measure/shell-check.ts",
-          "gitBlobSha": "c25def7bbb9b51865020f898836a545cba337448"
+          "gitBlobSha": "7f205a549e6535bfe63043574b01997e5400a28b"
         },
         {
           "path": "starters/web-three-systems/measure/shell-evidence.ts",
@@ -1426,7 +1430,7 @@
         },
         {
           "path": "starters/web-three-systems/qa/audit.ts",
-          "gitBlobSha": "9d4b147eb8b8a20fa5c124025306873916be2424"
+          "gitBlobSha": "ce354d4316d912bda10f17549f65367f6b35a4d0"
         },
         {
           "path": "starters/web-three-systems/qa/banned-terms.json",
@@ -1446,7 +1450,7 @@
         },
         {
           "path": "starters/web-three-systems/qa/lib.ts",
-          "gitBlobSha": "8e526952eb0ea7337b68189a901c8d4946f3776c"
+          "gitBlobSha": "799b4ebaa416b5337d982779cc1e0b6401af7c16"
         },
         {
           "path": "starters/web-three-systems/qa/planted-breaks.ts",
@@ -1458,11 +1462,11 @@
         },
         {
           "path": "starters/web-three-systems/qa/shots.ts",
-          "gitBlobSha": "fb18ef8125f181bc4417a9f54fbe3415f46c4bca"
+          "gitBlobSha": "a259b2b70b35b72a6bbd1da5a5d3a9cb639140dd"
         },
         {
           "path": "starters/web-three-systems/qa/theme-start.ts",
-          "gitBlobSha": "de1b10513d089a358e2727a4946f82478b6bd35c"
+          "gitBlobSha": "5e2886973d1d263f0cf5dbc6ad34a232ee85943c"
         },
         {
           "path": "starters/web-three-systems/qa/tsconfig.json",
@@ -1474,7 +1478,7 @@
         },
         {
           "path": "starters/web-three-systems/qa/visual.ts",
-          "gitBlobSha": "c9efd9cb690b88688251bbc5c90c864db16e7d7a"
+          "gitBlobSha": "593b1b4a2f7603a89fb17c35bf99474821d7ddbf"
         },
         {
           "path": "starters/web-three-systems/scripts/build-electron.ts",
@@ -1610,11 +1614,11 @@
         },
         {
           "path": "starters/web-three-systems/scripts/linux/make-packages.sh",
-          "gitBlobSha": "04586b04bf913fa39b7e7100d15d9a5d2a07b41b"
+          "gitBlobSha": "825f1238544141ed86eb80184451eeafaa53246b"
         },
         {
           "path": "starters/web-three-systems/scripts/linux/portable-README.txt.in",
-          "gitBlobSha": "7fc1224f261b207e3a205823c1856abb5c0a9ecc"
+          "gitBlobSha": "7ebc0797b80f558a6fb2082b7fcaf9c01fb0da18"
         },
         {
           "path": "starters/web-three-systems/scripts/linux/portable-install.sh.in",
@@ -1666,7 +1670,7 @@
         },
         {
           "path": "starters/web-three-systems/src/App.tsx",
-          "gitBlobSha": "58fddef9103cb08d6c3594cebc0bb10c4f5760e3"
+          "gitBlobSha": "de95be18d4dcabd9cfec41848cb58394ce7fd1da"
         },
         {
           "path": "starters/web-three-systems/src/bridge.fake.ts",
@@ -1738,7 +1742,7 @@
         },
         {
           "path": "starters/web-three-systems/src/styles/app.css",
-          "gitBlobSha": "af2699bee228a0c24f89640da17521b9fdb2b820"
+          "gitBlobSha": "1d2ee79653a14485118f14f2ec9a6689fe113991"
         },
         {
           "path": "starters/web-three-systems/test/adapter.test.ts",
@@ -1758,7 +1762,7 @@
         },
         {
           "path": "starters/web-three-systems/test/dark-default.test.ts",
-          "gitBlobSha": "f3cf563194e53cc5168d5521f66e7ecd76a368ac"
+          "gitBlobSha": "a79cbcce34ef3727f8785a60435caa333e27e637"
         },
         {
           "path": "starters/web-three-systems/test/helpers.ts",
@@ -1878,7 +1882,7 @@
         },
         {
           "path": "starters/web-three-systems/third-party/THIRD-PARTY-NOTICES.txt",
-          "gitBlobSha": "1d8436ea654620769f6aa7b537cdf3f173aa8a8d"
+          "gitBlobSha": "4bd8f224f6696aa900986825d8e877d2656a60b8"
         },
         {
           "path": "starters/web-three-systems/tokens/build.ts",
@@ -1886,7 +1890,7 @@
         },
         {
           "path": "starters/web-three-systems/tokens/design-tokens.json",
-          "gitBlobSha": "dafc5776723cfc434101518989ac33475319261b"
+          "gitBlobSha": "06ad004a3ce1c650352f4c8795cdae77721342cc"
         },
         {
           "path": "starters/web-three-systems/tool/placeholder/README.md",
@@ -1914,11 +1918,11 @@
         },
         {
           "path": "starters/windows-web/PROVENANCE.md",
-          "gitBlobSha": "08da408fa32d4f3e56737bc35bd6ee1e15c819ad"
+          "gitBlobSha": "dccb448f974962d1a5f47baf8a834a4f46ffff55"
         },
         {
           "path": "starters/windows-web/README.md",
-          "gitBlobSha": "23f18dd733bc01d5622eb676d5f1653aaa655052"
+          "gitBlobSha": "5a737a2be925359f591222472684f1c049877aa3"
         },
         {
           "path": "starters/windows-web/app.config.json",
@@ -1938,7 +1942,7 @@
         },
         {
           "path": "starters/windows-web/electron/main.cjs",
-          "gitBlobSha": "dcc8a651d7659bf6ca694d385735f0dbaada7c9d"
+          "gitBlobSha": "62a7b555a4ca7549503d2fabc51b0ca847a646ea"
         },
         {
           "path": "starters/windows-web/electron/preload.cjs",
@@ -1950,7 +1954,7 @@
         },
         {
           "path": "starters/windows-web/index.html",
-          "gitBlobSha": "59bd0158cb07c111d84a419a8c444f5e39107e10"
+          "gitBlobSha": "e62d2582821405a687d96c49a326c1cc2c3a9669"
         },
         {
           "path": "starters/windows-web/measure/analyze.py",
@@ -1974,7 +1978,7 @@
         },
         {
           "path": "starters/windows-web/qa/audit.mjs",
-          "gitBlobSha": "26896f5822707c33e3c6d9a361312b5010068651"
+          "gitBlobSha": "7070a372d479bb4bafe246608501989b8ed63ca2"
         },
         {
           "path": "starters/windows-web/qa/banned-terms.json",
@@ -2082,7 +2086,7 @@
         },
         {
           "path": "starters/windows-web/src/styles/app.css",
-          "gitBlobSha": "79d9770bad4389c1ce19383239e73963c4584488"
+          "gitBlobSha": "b7fd10de2e35d413f66cbe536e5e03a78da4d59f"
         },
         {
           "path": "starters/windows-web/test/cli.test.cjs",
@@ -2090,7 +2094,7 @@
         },
         {
           "path": "starters/windows-web/test/fake-cli.cjs",
-          "gitBlobSha": "9e29d843868517fe64e7e9232816803d99a26300"
+          "gitBlobSha": "51d49e4bfe124b2553f43073126c9ab652ab095f"
         },
         {
           "path": "starters/windows-web/tokens/build.mjs",
@@ -2098,7 +2102,7 @@
         },
         {
           "path": "starters/windows-web/tokens/design-tokens.json",
-          "gitBlobSha": "9f12fed16a7cedb294697abc3e03d9167d4ae106"
+          "gitBlobSha": "cc5701b4b5edfede54d068c59d304e19c3e525a7"
         },
         {
           "path": "starters/windows-web/tsconfig.json",

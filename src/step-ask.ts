@@ -1,4 +1,4 @@
-import type { FlowState, StepKey } from "./flow";
+import type { FlowState } from "./flow";
 
 /**
  * One ask-about-this-step session: send, stop, retry, and status.
@@ -71,8 +71,11 @@ export type StepAskSession = {
 };
 
 export type StepAskOptions = {
-  readonly step: StepKey;
+  /** The step key, from any phase. */
+  readonly step: string;
   readonly progress: () => string;
+  /** The learner's answers on a Phase 2 or 3 step, so the reply matches the page. */
+  readonly answers?: () => Readonly<Record<string, string>> | undefined;
   readonly endpoint?: string;
   readonly fetch?: typeof fetch;
   readonly onChange: (snapshot: StepAskSnapshot) => void;
@@ -355,7 +358,12 @@ export function createStepAsk(options: StepAskOptions): StepAskSession {
           accept: "text/event-stream",
           "content-type": "application/json",
         },
-        body: JSON.stringify({ step: options.step, progress, messages }),
+        body: JSON.stringify({
+          step: options.step,
+          progress,
+          messages,
+          ...(options.answers?.() ? { answers: options.answers() } : {}),
+        }),
         signal: controller.signal,
       });
       if (id !== runId) return;
@@ -409,4 +417,44 @@ export function createStepAsk(options: StepAskOptions): StepAskSession {
     status: (): StepAskStatus => status,
     snapshot,
   };
+}
+
+/** A ready-made question for a learner who is stuck. */
+export type StuckPrompt = {
+  /** What the button says. */
+  readonly label: string;
+  /** What Starter Bot receives. */
+  readonly question: string;
+};
+
+/**
+ * The questions behind "Stuck? Ask Starter Bot", for any step of any phase:
+ * walk through the step, recover from an error, explain it again, or say
+ * where the learner is in the pack. Each one is a whole question, so the
+ * learner does not need to know what to ask.
+ */
+export function stuckPrompts(step: {
+  readonly title: string;
+}): readonly StuckPrompt[] {
+  return [
+    {
+      label: "Walk me through this step",
+      question: `I'm stuck on "${step.title}". Walk me through it one action at a time, and ask me what I see on my screen before the next action.`,
+    },
+    {
+      label: "Something went wrong",
+      question: `Something went wrong on "${step.title}". Help me work out what happened and what to try next. Ask me for the exact message I see.`,
+    },
+    { label: "Wait, what?", question: waitWhatQuestion },
+    {
+      label: "Where am I in Starter Pack?",
+      question:
+        "Where am I in Starter Pack? Tell me what I have done so far, what this step is for, and what comes after it.",
+    },
+  ];
+}
+
+/** Words a learner can give their own agent when they are stuck. */
+export function stuckAgentMessage(phase: 1 | 2 | 3, title: string): string {
+  return `I'm doing Starter Pack, Phase ${phase}, on the step "${title}", and I'm stuck. Ask me what I see on my screen, then give me one small action at a time in plain words.`;
 }

@@ -125,7 +125,6 @@ function rows(target: HTMLElement, values: [string, unknown][]) {
       "Remote access": "route",
       Account: "mail",
       Notifications: "mail",
-      "Cloudflare Access": "shield-check",
       Repository: "folder-git-2",
       "Live url": "rocket",
       Path: "file-text",
@@ -335,7 +334,7 @@ function render() {
   heading.id = "current-title";
   if (phase.id !== progress.phase.current) {
     heading.textContent = phase.preview ? "A look ahead" : "Your recorded work";
-    current.append(heading, node("p", phase.preview ? "Phase 3 is a preview and optional. Start it with your agent only when you choose to." : "The steps below reflect your saved file."));
+    current.append(heading, node("p", phase.preview ? "Phase 3 is a preview. Start it with your agent when you are ready." : "The steps below reflect your saved file."));
   } else if (phaseCompletion(progress, phase.id, catalog)) {
     heading.textContent = "Phase recorded as complete";
     current.append(heading, node("p", "Your completion is preserved. Review any current-revision updates with your agent, or choose the next phase when ready."));
@@ -383,7 +382,7 @@ function render() {
     const email = node("section");
     email.append(sectionTitle("Development email", "mail"));
     const prefs = progress.choices.development_email;
-    rows(email, [["Account", prefs.account_email], ["Notifications", prefs.notification_email], ["Cloudflare Access", prefs.access_email]]);
+    rows(email, [["Account", prefs.account_email], ["Notifications", prefs.notification_email]]);
     if (record(prefs.service_overrides)) rows(email, Object.entries(prefs.service_overrides).map(([key, value]) => [`${humanize(key)} sign-in note`, value]));
     context.append(email);
   }

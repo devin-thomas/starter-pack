@@ -1,0 +1,9 @@
+{
+  "schemaVersion": 1,
+  "skillName": "no-useless-copy",
+  "skillBlobSha": "7fd79cbd9e70bd67d06144f46257b7b9e1d5c4eb",
+  "auditComplete": true,
+  "resources": [],
+  "stages": [],
+  "dependencies": []
+}

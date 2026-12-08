@@ -1,5 +1,33 @@
 # Changelog
 
+## 2.1.0 (2026-12-08)
+
+Phase 2 and Phase 3 are now guided, one step per page, like Phase 1. Phase 3 is part of the course, and your agent leads you into it when Phase 2 is done.
+
+### Phase 2, step by step
+
+- **One task per page.** Phase 2 walks through your computer agent, bringing your progress, Computer Setup, your private progress repository, connecting your phone and computer, your project idea, building it, putting it online and the final save. Each page has a checklist of what your agent checks, and a finish page.
+- **Plan with Grill to Build.** The project step gives you a prompt to copy that carries your idea and asks your agent to plan it with Grill to Build. The interview stops early when your idea is already clear.
+- **A private choice for hosting.** Besides Cloudflare and Vercel, a project only for you can run on your computer with Tailscale (Internal). Tailscale Serve gives it a link that opens only on your own devices.
+
+### Phase 3, step by step
+
+- **Part of the course.** After Phase 2, your agent leads you into Phase 3, Make It Agent Native. One verified level finishes it.
+- **Choose a level.** Level 1 makes your site easy for agents to find and read. Level 2 is "Run actions & commands": a command or a web API. Level 3 connects your assistant through MCP, and Level 4 is Uppercut Agent Native.
+- **Plan it with your agent.** The plan step builds a prompt from your level and your goal, asking your agent for the most useful agent interface. Level 1 starts with Prerender for Agents.
+- **Finish.** The Phase 3 finish page has a card for working on your project with Devin at Uppercut Labs.
+
+### Writing
+
+- Pages say what happens and where things are kept, in United States spelling.
+- The progress Workbench opens on your phone only over your private Tailscale connection. The Cloudflare Access route is gone.
+- Antigravity's command line is called the Antigravity CLI.
+- Phase 2 shows Song2Vid and Resample Studio as examples of projects that started small.
+
+### Skills
+
+- starter-pack 1.2.0, computer-setup 1.2.0 and no-useless-copy 1.2.0 match the new course. style 1.1.2, better-ui 1.1.1 and desktop-app 1.0.2 use United States spelling. They ship in skills release 2.1.0.
+
 ## 2.0.0 (2026-12-05)
 
 Starter Pack is now a guided course. Phase 1 is a series of short pages, one task each, with a guide that answers questions beside you. The course text, the skills and the progress file you keep all carry over: your existing progress file still works.

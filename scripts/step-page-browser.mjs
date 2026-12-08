@@ -406,7 +406,7 @@ try {
       assert.match((await primary.textContent()) ?? "", /Start Phase 2/);
       assert.equal(
         await primary.getAttribute("href"),
-        "/phases/2#complete-computer-setup",
+        "/phase-2/computer-agent",
       );
       assert.equal(await page.locator(".finish-prompt").count(), 0);
       // A different agent than the AI app's goes into the file.

@@ -57,7 +57,7 @@ test("the Level 1 example names Song2Vid and cites its site at the recorded comm
     "Release 1.1.0 added the command and published the Agent Guide.",
     "The current release is 1.2.0.",
     "a Mac needs macOS 14 or later and a PC needs Windows 10 or 11 (64-bit)",
-    "The repository licence is MIT.",
+    "The repository license is MIT.",
   ];
   for (const line of required) assert.ok(example.includes(line), line);
   assert.equal(example.includes("/examples/agent-ready-website/"), false);

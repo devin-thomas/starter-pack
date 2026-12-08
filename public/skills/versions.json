@@ -3,15 +3,15 @@
   "skills": [
     {
       "id": "starter-pack",
-      "version": "1.1.3",
+      "version": "1.2.0",
       "current": "/skills/starter-pack/current/SKILL.md",
-      "versioned": "/skills/starter-pack/1.1.3/SKILL.md"
+      "versioned": "/skills/starter-pack/1.2.0/SKILL.md"
     },
     {
       "id": "computer-setup",
-      "version": "1.1.3",
+      "version": "1.2.0",
       "current": "/skills/computer-setup/current/SKILL.md",
-      "versioned": "/skills/computer-setup/1.1.3/SKILL.md"
+      "versioned": "/skills/computer-setup/1.2.0/SKILL.md"
     },
     {
       "id": "grill-to-build",
@@ -75,21 +75,21 @@
     },
     {
       "id": "no-useless-copy",
-      "version": "1.1.0",
+      "version": "1.2.0",
       "current": "/skills/no-useless-copy/current/SKILL.md",
-      "versioned": "/skills/no-useless-copy/1.1.0/SKILL.md"
+      "versioned": "/skills/no-useless-copy/1.2.0/SKILL.md"
     },
     {
       "id": "style",
-      "version": "1.1.1",
+      "version": "1.1.2",
       "current": "/skills/style/current/SKILL.md",
-      "versioned": "/skills/style/1.1.1/SKILL.md"
+      "versioned": "/skills/style/1.1.2/SKILL.md"
     },
     {
       "id": "branded-sign-in",
-      "version": "1.2.0",
+      "version": "1.3.1",
       "current": "/skills/branded-sign-in/current/SKILL.md",
-      "versioned": "/skills/branded-sign-in/1.2.0/SKILL.md"
+      "versioned": "/skills/branded-sign-in/1.3.1/SKILL.md"
     },
     {
       "id": "agent-cli",
@@ -129,9 +129,9 @@
     },
     {
       "id": "better-ui",
-      "version": "1.1.0",
+      "version": "1.1.1",
       "current": "/skills/better-ui/current/SKILL.md",
-      "versioned": "/skills/better-ui/1.1.0/SKILL.md"
+      "versioned": "/skills/better-ui/1.1.1/SKILL.md"
     },
     {
       "id": "material-design",
@@ -171,9 +171,9 @@
     },
     {
       "id": "desktop-app",
-      "version": "1.0.1",
+      "version": "1.0.2",
       "current": "/skills/desktop-app/current/SKILL.md",
-      "versioned": "/skills/desktop-app/1.0.1/SKILL.md"
+      "versioned": "/skills/desktop-app/1.0.2/SKILL.md"
     },
     {
       "id": "watch-this-video",

@@ -133,18 +133,18 @@ test("invalid payload and malformed JSON never reach notification service", asyn
   assert.equal(h.calls.length, 0);
 });
 
-test("streamed body without content-length is bounded and cancelled", async () => {
+test("streamed body without content-length is bounded and canceled", async () => {
   const h = harness();
-  let cancelled = false;
+  let canceled = false;
   const stream = new ReadableStream<Uint8Array>({
     start(controller) { controller.enqueue(new Uint8Array(24_001)); controller.enqueue(new Uint8Array(24_001)); },
-    cancel() { cancelled = true; },
+    cancel() { canceled = true; },
   });
   const init: RequestInit & { duplex: "half" } = { method: "POST", headers: request().headers, body: stream, duplex: "half" };
   const input = new Request(`${origin}/api/feedback`, init);
   assert.equal(input.headers.get("Content-Length"), null);
   assert.equal((await handleFeedback(input, h.env, h.send)).status, 400);
-  assert.equal(cancelled, true);
+  assert.equal(canceled, true);
   assert.equal(h.calls.length, 0);
 });
 

@@ -1,0 +1,37 @@
+{
+  "schemaVersion": 1,
+  "skillName": "branded-sign-in",
+  "skillBlobSha": "d933356f9f1eaf20dba75e782a035f7452cd7ec6",
+  "auditComplete": true,
+  "resources": [
+    {
+      "key": "authorization-screens",
+      "path": "references/authorization-screens.md",
+      "gitBlobSha": "940956c0cd22db5fa2d00df180adcb1e98cb2b8b",
+      "required": "optional"
+    },
+    {
+      "key": "account-linking",
+      "path": "references/account-linking.md",
+      "gitBlobSha": "776ee7986c834327e89a5b40baa948d967162296",
+      "required": "optional"
+    }
+  ],
+  "stages": [
+    {
+      "key": "authorization-screens",
+      "resources": [
+        "authorization-screens"
+      ],
+      "dependencies": []
+    },
+    {
+      "key": "account-linking",
+      "resources": [
+        "account-linking"
+      ],
+      "dependencies": []
+    }
+  ],
+  "dependencies": []
+}

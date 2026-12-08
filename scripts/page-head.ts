@@ -2,11 +2,15 @@ import { spawnSync } from "node:child_process";
 import type { SiteData } from "../src/site-data";
 import { pageEntry } from "../src/skill-catalog";
 import { phase1Steps, stepPath } from "../src/flow";
+import { phasePath } from "../src/phase-flow";
+import { phaseSteps } from "../src/phase-steps";
 import siteOrigins from "../src/site-origin.json";
 
 const pages: Record<string, [title: string, description: string, ...sources: string[]]> = {
   "/": ["Starter Pack", "Make your first working app, then build and deploy something meaningful with your own agent.", "public/prompts/get-started.txt"],
   "/start/finish": ["You finished Phase 1", "Save your progress file, then start Phase 2 on your computer.", "src/StepPage.tsx"],
+  "/phase-2/finish": ["You finished Phase 2", "Your computer is set up, and your project is online and saved on GitHub.", "src/PhaseStepPage.tsx"],
+  "/phase-3/finish": ["You finished Phase 3", "A real agent can now use your project, and you proved it.", "src/PhaseStepPage.tsx"],
   "/guide": ["Starter Pack guide: make your first app with an AI agent", "A phase-by-phase guide for making your first working app with your own AI coding agent, from Uppercut Labs.", "content/pages/guide.md"],
   "/style": ["Style guides", "Coding conventions for Uppercut Labs projects and agent-directed work.", "content/style"],
   "/recommendations": ["Tools and hosting to build your first AI app", "The tools you need, app builders to try first, and hosting options for making and deploying your first working app with an AI coding agent.", "content/recommendations.json"],
@@ -35,7 +39,7 @@ function escapeHtml(value: string) {
 
 export function addPageHead(template: string, route: string, data: SiteData) {
   const phase = data.phases.find(item => route === `/phases/${item.order}`);
-  const step = phase1Steps.find(item => route === stepPath(item.key));
+  const step = phase1Steps.find(item => route === stepPath(item.key)) ?? phaseSteps.find(item => route === phasePath(item.phase, item.key));
   const guide = data.styles.guides.find(item => route === item.route);
   const skill = route.startsWith("/skills/") ? pageEntry(data.skills.manifest, route.slice("/skills/".length)) : undefined;
   const lesson = data.lessons.find(item => route === item.route);
@@ -44,7 +48,7 @@ export function addPageHead(template: string, route: string, data: SiteData) {
   const description = guide?.humanSummary ?? (step ? `${step.what} ${step.why}` : undefined) ?? phase?.summary ?? lesson?.summary ?? skill?.summary ?? page?.[1];
   if (!title || !description) throw new Error(`Missing page metadata for ${route}`);
   const updated = guide?.updated ?? phase?.updated ?? lesson?.updated ?? (skill && data.skills.lessons[skill.id]?.updated);
-  const dateModified = updated ? new Date(updated).toISOString().slice(0, 10) : step ? sourceDate(["src/flow.ts"]) : page ? sourceDate(page.slice(2)) : skill ? sourceDate(["content/skills/catalog.generated.json"]) : undefined;
+  const dateModified = updated ? new Date(updated).toISOString().slice(0, 10) : step ? sourceDate(["src/flow.ts", "src/phase-steps.ts"]) : page ? sourceDate(page.slice(2)) : skill ? sourceDate(["content/skills/catalog.generated.json"]) : undefined;
   const origin = siteOrigins.canonicalOrigin;
   const url = origin + route;
   const article = Boolean(phase || lesson || guide || skill || route === "/help/cloudflare-iphone");

@@ -468,7 +468,7 @@ export function HarnessPicker({
   );
 }
 
-/** Colours of the confetti: the site's blue with bright, celebratory accents. */
+/** Colors of the confetti: the site's blue with bright, celebratory accents. */
 const confettiColors: readonly string[] = [
   "#4c8dff",
   "#8ab4ff",
@@ -494,7 +494,7 @@ export function GraduationConfetti({
 }): ReactElement {
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
   useEffect((): (() => void) => {
-    let cancelled = false;
+    let canceled = false;
     let stop: (() => void) | undefined;
     const canvas: HTMLCanvasElement | null = canvasRef.current;
     const reduced: boolean = window.matchMedia(
@@ -502,7 +502,7 @@ export function GraduationConfetti({
     ).matches;
     if (canvas && !reduced)
       void import("canvas-confetti").then(({ default: confetti }): void => {
-        if (cancelled) return;
+        if (canceled) return;
         const fire = confetti.create(canvas, {
           resize: true,
           useWorker: false,
@@ -540,7 +540,7 @@ export function GraduationConfetti({
         burst(0.1, { spread: 120, startVelocity: 45 });
         const end: number = performance.now() + 1200;
         const cannons = (): void => {
-          if (cancelled) return;
+          if (canceled) return;
           void fire({
             particleCount: 3,
             angle: 60,
@@ -562,7 +562,7 @@ export function GraduationConfetti({
         requestAnimationFrame(cannons);
       });
     return (): void => {
-      cancelled = true;
+      canceled = true;
       stop?.();
     };
   }, [from]);

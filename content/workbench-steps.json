@@ -539,7 +539,7 @@
         "learner_report"
       ],
       "guide": "/skills/grill-to-build/current/SKILL.md",
-      "completion_meaning": "The intended deployed application performs its primary user behavior at the live URL, with clear agent-tested or learner-reported evidence and target-device gaps stated honestly. HTTP 200, a login page, a screenshot or a successful build alone is not behavioral verification."
+      "completion_meaning": "The intended deployed application performs its primary user behavior at the live URL, or, for a private project that runs on the learner's computer behind Tailscale Serve (never Funnel), at its tailnet link opened on the learner's phone, with clear agent-tested or learner-reported evidence and target-device gaps stated honestly. HTTP 200, a login page, a screenshot or a successful build alone is not behavioral verification."
     },
     "workbench-publishing-extra-credit": {
       "title": "Publish your private Workbench (extra credit)",

@@ -8,8 +8,8 @@
   "notes": [
     "file-json.svg uses the upstream file-braces.svg icon without changes to the SVG content."
   ],
-  "icon_count": 23,
-  "icon_bytes": 8493.0,
+  "icon_count": 25,
+  "icon_bytes": 9172.0,
   "icons": [
     {
       "file": "arrow-right.svg",
@@ -171,6 +171,20 @@
       "svg_content_modified": false,
       "bytes": 309,
       "sha256": "f970e5e71c5dd8761aa4833425c0332fd6f6470d03f0adcf4edd848e52579292"
+    },
+    {
+      "file": "lightbulb.svg",
+      "source": "https://github.com/lucide-icons/lucide/blob/b442632ee6fe6250bf24fef026e44244a33812c9/icons/lightbulb.svg",
+      "svg_content_modified": false,
+      "bytes": 371,
+      "sha256": "e33bbec15b1e64cca958e086850f951c0dc2201cd5778bb3695fda3cb6ea457d"
+    },
+    {
+      "file": "music.svg",
+      "source": "https://github.com/lucide-icons/lucide/blob/b442632ee6fe6250bf24fef026e44244a33812c9/icons/music.svg",
+      "svg_content_modified": false,
+      "bytes": 308,
+      "sha256": "8721b8a3594219c1313c4083049e5a5c049f49c47b1cd93fdb61d52a0803e42b"
     }
   ]
 }
