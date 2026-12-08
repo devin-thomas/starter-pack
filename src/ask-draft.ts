@@ -4,7 +4,6 @@
 
 import type { StorageLike } from "./flow-store";
 import { suggestionLimit } from "./flow";
-import type { StepKey } from "./flow";
 
 export const askDraftStorageKey = "starter-pack-ask-drafts";
 
@@ -49,7 +48,7 @@ function parseAskDrafts(raw: string | null): StoredDrafts {
 
 /** The unsent question for one step, or an empty string when none is stored. */
 export function readAskDraft(
-  step: StepKey,
+  step: string,
   storage: StorageLike | null = defaultStorage(),
 ): string {
   if (!storage) return "";
@@ -65,7 +64,7 @@ export function readAskDraft(
 
 /** Saves one step's unsent question. An empty string removes that step's draft. */
 export function writeAskDraft(
-  step: StepKey,
+  step: string,
   text: string,
   storage: StorageLike | null = defaultStorage(),
 ): void {

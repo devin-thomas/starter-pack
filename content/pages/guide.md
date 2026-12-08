@@ -7,7 +7,7 @@
 
 ## Optional: connect the Starter Pack to Claude or ChatGPT
 
-You never need this to finish a phase. The Starter Pack connector lets Claude or ChatGPT look up the current course steps, work out your next step from the steps you name, and list the current skills. It only reads the public course: it never sees your progress file, accounts or GitHub, needs no sign-in, and refuses passwords, keys and personal details.
+You never need this to finish a phase. The Starter Pack connector lets Claude or ChatGPT look up the current course steps, work out your next step from the steps you name, and list the current skills. It reads the public course and needs no sign-in.
 
 Copy these exactly when your app asks:
 
@@ -71,4 +71,4 @@ Phase 1 deployment is [extra credit](/phases/1#extra-credit-put-your-app-online)
 
 ## What is available now
 
-Phases 1 and 2 are the core path. Phase 3, Make It Agent Native, is optional: give software you made an interface an agent can use, and prove it with a real client. Ask your agent for more depth whenever you want it.
+Phases 1 and 2 set you up and put a real project online. Phase 3, Make It Agent Native, completes the course: give software you made an interface an agent can use, and prove it with a real client. Ask your agent for more depth whenever you want it.

@@ -91,7 +91,7 @@ External non-frozen/resilient enums can require an unknown-case boundary. Handle
 
 Use `T?` for ordinary absence when a richer state provides no benefit. Use guard-let, if-let, or an intentional fallback to establish presence. Do not use force unwraps or implicitly unwrapped optionals as ordinary first-party shortcuts.
 
-Separate absent, invalid, disconnected, and cancelled states when the behavior depends on them. Preserve optionality required by native APIs before normalization. A default value must represent a valid business fallback, not conceal an unexpectedly missing dependency.
+Separate absent, invalid, disconnected, and canceled states when the behavior depends on them. Preserve optionality required by native APIs before normalization. A default value must represent a valid business fallback, not conceal an unexpectedly missing dependency.
 
 **Basis:** [TS:D004](https://starter.uppercut-labs.com/style/TypeScript) · [KT:K009](https://starter.uppercut-labs.com/style/Kotlin)
 

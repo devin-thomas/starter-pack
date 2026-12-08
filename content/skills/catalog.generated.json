@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "package": "@uppercut-labs/skills",
-  "packageVersion": "2.0.0",
+  "packageVersion": "2.1.0",
   "categories": [
     "plan",
     "build",
@@ -15,7 +15,7 @@
       "summary": "Start, resume, or inspect Starter Pack learner progress and route the current phase to its focused resources.",
       "category": "plan",
       "order": 1,
-      "version": "1.1.3",
+      "version": "1.2.0",
       "relatedSkills": [
         "computer-setup",
         "quick-build"
@@ -23,10 +23,11 @@
       "prerequisites": [],
       "hosted": {
         "current": "/skills/starter-pack/current/SKILL.md",
-        "versioned": "/skills/starter-pack/1.1.3/SKILL.md"
+        "versioned": "/skills/starter-pack/1.2.0/SKILL.md"
       },
       "hostedVersions": [
-        "1.1.3"
+        "1.1.3",
+        "1.2.0"
       ],
       "source": "devin-thomas/skills"
     },
@@ -37,17 +38,18 @@
       "summary": "Prepare or resume the Starter Pack computer baseline with approved capability installs, cross-context command checks, and device control.",
       "category": "plan",
       "order": 2,
-      "version": "1.1.3",
+      "version": "1.2.0",
       "relatedSkills": [
         "starter-pack"
       ],
       "prerequisites": [],
       "hosted": {
         "current": "/skills/computer-setup/current/SKILL.md",
-        "versioned": "/skills/computer-setup/1.1.3/SKILL.md"
+        "versioned": "/skills/computer-setup/1.2.0/SKILL.md"
       },
       "hostedVersions": [
-        "1.1.3"
+        "1.1.3",
+        "1.2.0"
       ],
       "source": "devin-thomas/skills"
     },
@@ -284,15 +286,16 @@
       "summary": "Remove filler and redundant interface copy to keep UI text purposeful and direct.",
       "category": "build",
       "order": 6,
-      "version": "1.1.0",
+      "version": "1.2.0",
       "relatedSkills": [],
       "prerequisites": [],
       "hosted": {
         "current": "/skills/no-useless-copy/current/SKILL.md",
-        "versioned": "/skills/no-useless-copy/1.1.0/SKILL.md"
+        "versioned": "/skills/no-useless-copy/1.2.0/SKILL.md"
       },
       "hostedVersions": [
-        "1.1.0"
+        "1.1.0",
+        "1.2.0"
       ],
       "source": "devin-thomas/skills"
     },
@@ -303,15 +306,16 @@
       "summary": "Scan code against the matching Starter Pack style guide and report changes, or apply them with refactor.",
       "category": "build",
       "order": 7,
-      "version": "1.1.1",
+      "version": "1.1.2",
       "relatedSkills": [],
       "prerequisites": [],
       "hosted": {
         "current": "/skills/style/current/SKILL.md",
-        "versioned": "/skills/style/1.1.1/SKILL.md"
+        "versioned": "/skills/style/1.1.2/SKILL.md"
       },
       "hostedVersions": [
-        "1.1.1"
+        "1.1.1",
+        "1.1.2"
       ],
       "source": "devin-thomas/skills"
     },
@@ -319,20 +323,21 @@
       "kind": "skill",
       "id": "branded-sign-in",
       "title": "Branded Sign-In",
-      "summary": "Branded authentication and authorization surfaces, provider, method and requesting-client artwork, original logo geometry and browser acceptance.",
+      "summary": "Branded authentication and authorization surfaces, account linking across sign-in methods, provider, method and requesting-client artwork, original logo geometry and browser acceptance.",
       "category": "build",
       "order": 8,
-      "version": "1.2.0",
+      "version": "1.3.1",
       "relatedSkills": [
         "surface-sweep"
       ],
       "prerequisites": [],
       "hosted": {
         "current": "/skills/branded-sign-in/current/SKILL.md",
-        "versioned": "/skills/branded-sign-in/1.2.0/SKILL.md"
+        "versioned": "/skills/branded-sign-in/1.3.1/SKILL.md"
       },
       "hostedVersions": [
-        "1.2.0"
+        "1.2.0",
+        "1.3.1"
       ],
       "source": "devin-thomas/skills"
     },
@@ -466,7 +471,7 @@
       "summary": "Make a web UI look and behave finished: choose libraries over hand-built parts, build components to their behaviour contracts, check interface guidelines and polish, each with a browser checker.",
       "category": "build",
       "order": 15,
-      "version": "1.1.0",
+      "version": "1.1.1",
       "relatedSkills": [
         "no-useless-copy",
         "surface-sweep"
@@ -474,10 +479,11 @@
       "prerequisites": [],
       "hosted": {
         "current": "/skills/better-ui/current/SKILL.md",
-        "versioned": "/skills/better-ui/1.1.0/SKILL.md"
+        "versioned": "/skills/better-ui/1.1.1/SKILL.md"
       },
       "hostedVersions": [
-        "1.1.0"
+        "1.1.0",
+        "1.1.1"
       ],
       "source": "devin-thomas/skills"
     },
@@ -612,7 +618,7 @@
       "summary": "Build or improve a fast, measured desktop app: SwiftUI on macOS, a Rust utility on Windows, or an Electron content app over a bundled tool on all three systems.",
       "category": "specialized",
       "order": 3,
-      "version": "1.0.1",
+      "version": "1.0.2",
       "relatedSkills": [
         "style",
         "branded-sign-in"
@@ -620,10 +626,11 @@
       "prerequisites": [],
       "hosted": {
         "current": "/skills/desktop-app/current/SKILL.md",
-        "versioned": "/skills/desktop-app/1.0.1/SKILL.md"
+        "versioned": "/skills/desktop-app/1.0.2/SKILL.md"
       },
       "hostedVersions": [
-        "1.0.1"
+        "1.0.1",
+        "1.0.2"
       ],
       "source": "devin-thomas/skills"
     },
@@ -1086,7 +1093,7 @@
   ],
   "install": {
     "package": "@uppercut-labs/skills",
-    "version": "2.0.0",
-    "command": "npx @uppercut-labs/skills@2.0.0"
+    "version": "2.1.0",
+    "command": "npx @uppercut-labs/skills@2.1.0"
   }
 }

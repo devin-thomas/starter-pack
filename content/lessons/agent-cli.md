@@ -203,7 +203,7 @@ With `--json`, every line has `"api_version":"1"` and a `"type"` of `progress`, 
 | 3 | An input can't be used or the chosen Codec is unavailable. | `audio_unreadable`, `image_unreadable`, `image_too_small`, `codec_unavailable` |
 | 4 | The output can't be written. | `output_exists`, `output_not_writable`, `output_not_mp4`, `disk_full`, `output_in_use` (Windows only: another program holds the existing output open, so `--overwrite` could not replace it within 2 seconds; nothing changed) |
 | 5 | Making the video or preview failed, or `--update` could not reach GitHub. | `export_failed`, `network` |
-| 130 | Cancelled by a signal or by standard input with `--cancel-on-eof`. The unfinished file is deleted. | `cancelled` |
+| 130 | Canceled by a signal or by standard input with `--cancel-on-eof`. The unfinished file is deleted. | `cancelled` |
 
 An agent can read `https://song2vid.pages.dev/agent.md`, or run `song2vid --skill` for the same text. It covers both routes, the window and the command, on Mac and on Windows, and the rules an agent follows: ask before `--overwrite`, leave the input files alone, report only what the command printed, and leave the first-open step to the person.
 
@@ -216,4 +216,4 @@ These are optional. Choose one only when your project needs it.
 - **A test that runs the installed command** and fails when output keys change or a private field appears.
 - **Uppercut Agent Native.** The released `@uppercut-labs/agent-native` package, version 1.1.0, describes an operation once and serves it as an HTTP API, a command or an MCP tool. It is an optional accelerator. Installing it is not the finish line; a working command that passes the checks is.
 
-When your milestone is recorded, return to [Phase 3](/phases/3#choose-what-an-agent-should-do). You can stop here, or add an [HTTP API](/phases/3/agent-api) or an MCP tool when your project needs one.
+When your milestone is recorded, return to [Phase 3](/phases/3#choose-what-an-agent-should-do). One verified level finishes Phase 3. Add an [HTTP API](/phases/3/agent-api) or an MCP tool later when your project needs one.

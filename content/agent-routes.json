@@ -1,0 +1,559 @@
+{
+  "checked_at": "2026-12-07",
+  "order": [
+    "claude-code",
+    "grok-bot",
+    "grok-build",
+    "antigravity",
+    "codex"
+  ],
+  "harnesses": {
+    "claude-code": {
+      "label": "Claude Code",
+      "plan": "Claude Pro, $20 a month (or $17 a month billed yearly at $200). Claude Code is included.",
+      "runs_where": "computer",
+      "install": {
+        "windows": {
+          "url": "https://code.claude.com/docs/en/setup",
+          "steps": [
+            "Open PowerShell from the Start menu. The prompt starts with PS.",
+            "Paste this command and press Enter: irm https://claude.ai/install.ps1 | iex",
+            "Wait. The installer shows no progress bar while it downloads.",
+            "Close PowerShell, open a new PowerShell window, and type: claude --version",
+            "You see a version number. Install Git for Windows too, so Claude Code can use Git Bash.",
+            "Go to your project folder and type: claude",
+            "Follow the browser prompt to sign in with your Claude Pro account."
+          ]
+        },
+        "macos": {
+          "url": "https://code.claude.com/docs/en/setup",
+          "steps": [
+            "Open Terminal from Applications > Utilities.",
+            "Paste this command and press Enter: curl -fsSL https://claude.ai/install.sh | bash",
+            "Close Terminal, open a new Terminal window, and type: claude --version",
+            "You see a version number.",
+            "Go to your project folder and type: claude",
+            "Follow the browser prompt to sign in with your Claude Pro account."
+          ]
+        },
+        "linux": {
+          "url": "https://code.claude.com/docs/en/setup",
+          "steps": [
+            "Open a terminal.",
+            "Paste this command and press Enter: curl -fsSL https://claude.ai/install.sh | bash",
+            "Open a new terminal and type: claude --version",
+            "Go to your project folder and type: claude, then sign in through the browser."
+          ]
+        }
+      },
+      "first_message": "Say hello and tell me which folder you are working in. Do not change any files.",
+      "editor": {
+        "label": "Visual Studio Code",
+        "url": "https://code.visualstudio.com/download",
+        "why": "VS Code lets you open and read the files and plans Claude Code writes."
+      },
+      "remote": {
+        "label": "Remote Control",
+        "phone": "The Claude app on iPhone or Android, or claude.ai/code in any phone browser",
+        "steps": [
+          "On the computer, open your project folder in a terminal.",
+          "Type: claude remote-control, and answer y to turn it on.",
+          "Press the spacebar to show a QR code.",
+          "Scan the QR code with your phone. It opens the session in the Claude app.",
+          "Or open claude.ai/code on your phone and pick the session from the list.",
+          "Already in a session? Type /remote-control (or /rc) to connect it.",
+          "Keep the computer on and online. Claude Code reconnects after the computer wakes."
+        ],
+        "url": "https://code.claude.com/docs/en/remote-control"
+      },
+      "sources": [
+        {
+          "url": "https://code.claude.com/docs/en/setup",
+          "title": "Claude Code: Advanced setup (install, verify, sign in)"
+        },
+        {
+          "url": "https://code.claude.com/docs/en/remote-control",
+          "title": "Claude Code: Continue local sessions from any device with Remote Control"
+        },
+        {
+          "url": "https://claude.com/pricing",
+          "title": "Claude pricing"
+        },
+        {
+          "url": "https://marketplace.visualstudio.com/items?itemName=anthropic.claude-code",
+          "title": "Claude Code for VS Code (Anthropic)"
+        },
+        {
+          "url": "https://code.visualstudio.com/download",
+          "title": "Download Visual Studio Code"
+        }
+      ],
+      "notes": "All facts read 2026-12-07. Matches the repo (recommendations.json, 2026-12-05). Remote Control is on Pro, Max, Ultra, Team and Enterprise; API keys are not supported. Alternatives on the setup page: WinGet (winget install Anthropic.ClaudeCode) and Homebrew (brew install --cask claude-code); neither auto-updates, so the native installer is the default here. Git for Windows is optional but recommended so the Bash tool works. A Claude Desktop app also exists and can start Remote Control with /remote-control."
+    },
+    "grok-bot": {
+      "label": "Grok Bot",
+      "plan": "Premium on The X Subscription, $30 a month. It covers Grok, Grok Build, Grok Bot and X benefits in one plan.",
+      "runs_where": "cloud",
+      "install": {
+        "windows": {
+          "url": "https://grok.com/product/download",
+          "steps": [
+            "Open grok.com/product/download in your browser.",
+            "Under Grok Bot, download the Windows installer and run it.",
+            "Choose Sign in and finish in your browser with your Premium account.",
+            "The app makes a Bot named Grok Bot and opens a chat."
+          ]
+        },
+        "macos": {
+          "url": "https://grok.com/product/download",
+          "steps": [
+            "Open grok.com/product/download in your browser.",
+            "Under Grok Bot, download the macOS file for Apple silicon or Intel, and install it.",
+            "Choose Sign in and finish in your browser with your Premium account.",
+            "The app makes a Bot named Grok Bot and opens a chat."
+          ]
+        },
+        "linux": {
+          "url": "https://grok.com/product/download",
+          "steps": [
+            "Open grok.com/product/download in your browser.",
+            "Under Grok Bot, download the .deb, .rpm or AppImage file and install it.",
+            "Choose Sign in and finish in your browser with your Premium account."
+          ]
+        }
+      },
+      "first_message": "Hi Grok Bot. Tell me in one sentence what you can do on your cloud computer. Do not start any task.",
+      "editor": {
+        "label": "Grok Build desktop app",
+        "url": "https://grok.com/product/download",
+        "why": "Grok Bot works on its own cloud computer, so it has no editor on yours. Install Grok Build, which your plan includes, to see and edit files."
+      },
+      "remote": {
+        "label": "Grok Bot app on your phone",
+        "phone": "The Grok Bot app for iPhone (iOS 18 or later) or Android (Android 9 or later)",
+        "steps": [
+          "Install Grok Bot from the App Store or Google Play.",
+          "Sign in with the same account you use on the computer.",
+          "Send Grok Bot a message. It works on its cloud computer, so your computer can stay off.",
+          "To steer work on your own computer, use Grok Build's Remote Control instead (see Grok Build)."
+        ],
+        "url": "https://docs.grok.com/grok-bot/mobile.md"
+      },
+      "sources": [
+        {
+          "url": "https://docs.grok.com/grok-bot/overview",
+          "title": "Grok Bot overview"
+        },
+        {
+          "url": "https://docs.grok.com/grok-bot/get-started.md",
+          "title": "Grok Bot: Get started"
+        },
+        {
+          "url": "https://docs.grok.com/grok-bot/computer-and-apps.md",
+          "title": "Grok Bot: Use the computer and apps"
+        },
+        {
+          "url": "https://docs.grok.com/grok-bot/how-grok-bot-works.md",
+          "title": "How Grok Bot works"
+        },
+        {
+          "url": "https://docs.grok.com/grok-bot/mobile.md",
+          "title": "Grok Bot for Mobile"
+        },
+        {
+          "url": "https://grok.com/pricing",
+          "title": "Grok pricing"
+        },
+        {
+          "url": "https://grok.com/product/download",
+          "title": "Grok downloads"
+        }
+      ],
+      "notes": "Computer Setup question: yes, a Grok Bot user runs Computer Setup on their own computer, and they run it in Grok Build, not Grok Bot. Grok Bot works on its own persistent cloud computer, which xAI says is separate from the Mac or Windows computer in front of you. xAI's docs mention that a Bot can run commands on your local computer only when that capability is enabled and you approve each command, but no page gives the steps to turn it on, so Starter Pack does not teach it. The same Premium plan includes Grok Build, which runs on your computer (desktop app and the grok command). So: keep Grok Bot as the phone companion and for cloud work; install Grok Build on the computer and say 'Run Starter Pack Computer Setup' there. Grok Bot can hand coding work to cloud agents and attach the results. Contradictions with the repo: (1) recommendations.json says 'X Premium is $30 a month, or $300 a year'. grok.com/pricing on 2026-12-07 names the plan 'Premium' on 'The X Subscription' at $30 a month and shows no yearly price; the $300 a year figure is unverified. (2) grok.com/pricing lists a cheaper Plus plan at $8 a month that includes Grok Build but not Grok Bot; Premium is the lowest plan with Grok Bot and cloud agents. (3) The Grok Bot desktop app downloads are free on every platform per grok.com/product/download."
+    },
+    "grok-build": {
+      "label": "Grok Build (formerly Cursor)",
+      "plan": "Included in Premium on The X Subscription, $30 a month, the same plan as Grok Bot. Plus ($8) also has Grok Build, without Grok Bot.",
+      "runs_where": "computer",
+      "install": {
+        "windows": {
+          "url": "https://docs.grok.com/build/agents-window/help/getting-started/install.md",
+          "steps": [
+            "Open grok.com/product/download in your browser.",
+            "Under Grok Build desktop app, download Windows (x64, User) and run the installer.",
+            "Open Grok Build from the Start menu and sign in with your Premium account.",
+            "Optional terminal agent: in PowerShell, run: irm https://x.ai/cli/unified/install.ps1 | iex",
+            "Open a new PowerShell window in your project folder and type: grok"
+          ]
+        },
+        "macos": {
+          "url": "https://docs.grok.com/build/agents-window/help/getting-started/install.md",
+          "steps": [
+            "Open grok.com/product/download in your browser.",
+            "Under Grok Build desktop app, download macOS (ARM64 for Apple silicon, or Universal).",
+            "Move Grok Build into your Applications folder, open it, and sign in.",
+            "Optional terminal agent: in Terminal, run: curl -fsSL https://x.ai/cli/unified/install.sh | bash",
+            "Open a new Terminal window in your project folder and type: grok"
+          ]
+        },
+        "linux": {
+          "url": "https://docs.grok.com/build/agents-window/help/getting-started/install.md",
+          "steps": [
+            "Open grok.com/product/download and download the .deb, .rpm or AppImage file.",
+            "Install it with your package manager, or make the AppImage runnable and open it.",
+            "Sign in with your Premium account.",
+            "Optional terminal agent: run: curl -fsSL https://x.ai/cli/unified/install.sh | bash"
+          ]
+        }
+      },
+      "first_message": "Hello. Tell me which folder you have open and list its top-level files. Do not change anything.",
+      "editor": {
+        "label": "Grok Build desktop app",
+        "url": "https://grok.com/product/download",
+        "why": "The Grok Build desktop app is both the agent and the editor, so you do not need VS Code as well."
+      },
+      "remote": {
+        "label": "Remote Control",
+        "phone": "The Grok Build app for iPhone and iPad (iOS 26 or later). Android has no app yet: open cursor.com/agents in the browser.",
+        "steps": [
+          "Update the Grok Build desktop app to version 3.9.8 or later.",
+          "Open Settings > Agents and turn on Remote Control.",
+          "Also turn on Keep this computer awake in Settings > Agents.",
+          "In the agent's message box, type /remote-control, then send your next message.",
+          "Open the Grok Build app on your iPhone, signed in to the same account. The session is in your inbox.",
+          "Terminal users: run /remote in grok, turn on Remote Control, and approve the phone's pairing code."
+        ],
+        "url": "https://docs.grok.com/build/agents-window/cloud-agent/mobile.md"
+      },
+      "sources": [
+        {
+          "url": "https://docs.grok.com/build/agents-window/help/getting-started/install.md",
+          "title": "Grok Build: Download and install"
+        },
+        {
+          "url": "https://grok.com/product/download",
+          "title": "Grok downloads"
+        },
+        {
+          "url": "https://docs.grok.com/build/agents-window/cloud-agent/mobile.md",
+          "title": "Grok Build Cloud Agents: Mobile"
+        },
+        {
+          "url": "https://docs.grok.com/build/agents-window/help/ai-features/mobile-app.md",
+          "title": "Grok Build for iOS"
+        },
+        {
+          "url": "https://docs.grok.com/build/features/remote-control",
+          "title": "Grok Build Remote Control (terminal)"
+        },
+        {
+          "url": "https://grok.com/pricing",
+          "title": "Grok pricing"
+        }
+      ],
+      "notes": "Read 2026-12-07. Two official download links exist: grok.com/product/download (repo's ide.md) and cursor.com/download (xAI's install doc); both are xAI pages. The download page lists desktop app version 3.33. The terminal install script on grok.com/product/download is curl -fsSL https://grok.com/product/build/install.sh | bash, while the install doc uses https://x.ai/cli/unified/install.sh; this file uses the install doc because it also gives the Windows PowerShell command. Remote Control needs a paid plan; on Teams or Enterprise an admin turns it on first, and cloud data storage must be allowed. The iOS app needs iOS 26; Android is planned with no date. xAI names cursor.com/agents as the web surface for the same agents (grok.com/build is also listed as web access); the repo's cursor.com/agents link for Android stays correct. Say 'Grok Build' on screen; 'Cursor' appears only in the URL and in 'formerly Cursor'."
+    },
+    "antigravity": {
+      "label": "Google Antigravity",
+      "plan": "Google AI Pro, $19.99 a month. Its quota refreshes every five hours up to a weekly limit.",
+      "runs_where": "computer",
+      "install": {
+        "windows": {
+          "url": "https://antigravity.google/download",
+          "steps": [
+            "Open antigravity.google/download in your browser.",
+            "Under Windows, download the App (x64, or ARM64 on Arm PCs) and run it.",
+            "Download Antigravity IDE for Windows from the same page and run it.",
+            "Open the Antigravity app and sign in with the Google account that has AI Pro.",
+            "Optional terminal agent: in PowerShell, run: irm https://antigravity.google/cli/install.ps1 | iex"
+          ]
+        },
+        "macos": {
+          "url": "https://antigravity.google/download",
+          "steps": [
+            "Open antigravity.google/download in your browser.",
+            "Under macOS, download the App for Apple silicon or Intel, open the .dmg and drag it to Applications.",
+            "Download Antigravity IDE for macOS from the same page and install it the same way.",
+            "Open the Antigravity app and sign in with the Google account that has AI Pro.",
+            "Optional terminal agent: in Terminal, run: curl -fsSL https://antigravity.google/cli/install.sh | bash"
+          ]
+        },
+        "linux": {
+          "url": "https://antigravity.google/download",
+          "steps": [
+            "Open antigravity.google/download and download the app and Antigravity IDE (.tar.gz files).",
+            "Extract each file and open the app inside.",
+            "Sign in with the Google account that has AI Pro.",
+            "Optional terminal agent: run: curl -fsSL https://antigravity.google/cli/install.sh | bash"
+          ]
+        }
+      },
+      "first_message": "Hello. Tell me which folder you can see on this computer. Do not change any files.",
+      "editor": {
+        "label": "Antigravity IDE",
+        "url": "https://antigravity.google/download",
+        "why": "Antigravity IDE is Google's editor for the Antigravity route. It is a separate download from the Antigravity app, so install both."
+      },
+      "remote": {
+        "label": "Remote Control",
+        "phone": "Any phone browser at antigravity.google.com",
+        "steps": [
+          "In the Antigravity app, open Settings (Ctrl + , on Windows and Linux, Cmd + , on Mac).",
+          "Go to the Application section and turn on Enable Remote Control.",
+          "Type a Device Name you will recognize, such as My Laptop.",
+          "On your phone, open antigravity.google.com and sign in with the same Google account.",
+          "Use the instance switcher to pick your computer, then send a message.",
+          "Optional: add the page to your home screen to get a notice when an agent needs you.",
+          "Keep the computer on, awake and online."
+        ],
+        "url": "https://antigravity.google/docs/remote-control/"
+      },
+      "sources": [
+        {
+          "url": "https://antigravity.google/download",
+          "title": "Download Google Antigravity"
+        },
+        {
+          "url": "https://antigravity.google/docs/remote-control/",
+          "title": "Antigravity Remote Control"
+        },
+        {
+          "url": "https://antigravity.google/docs/plans/",
+          "title": "Antigravity plans"
+        },
+        {
+          "url": "https://one.google.com/about/ai-premium/",
+          "title": "Google AI plans"
+        }
+      ],
+      "notes": "Read 2026-12-07: App v2.38.0, IDE v2.10.0, CLI v1.5.16. Google AI Pro price ($19.99 a month) comes from Google's AI plans page; the Antigravity plans page links there without a price. Google Workspace accounts do not include Antigravity plans. Contradictions with the repo: (1) recommendations.json calls the terminal tool 'the agy command line'; the download page calls it 'Antigravity CLI' and does not show the command name, so 'agy' is unverified here. (2) The remote-control.md note from September 2026 ('Settings > Application > Remote Control') now matches the vendor page: Settings > Application > Enable Remote Control, plus an optional Device Name. Remote Agents on a Google cloud computer are a separate feature (antigravity.google/docs/remote-agents/) and were not re-read today."
+    },
+    "codex": {
+      "label": "Codex (in ChatGPT)",
+      "plan": "ChatGPT Plus, $20 a month. Codex is included on the web, in the CLI, in the IDE extension and on iOS.",
+      "runs_where": "computer",
+      "install": {
+        "windows": {
+          "url": "https://learn.chatgpt.com/docs/windows/windows-app",
+          "steps": [
+            "Install the ChatGPT desktop app from the Microsoft Store.",
+            "Or in PowerShell, run: winget install --id 9PLM9XGG6VKS -s msstore",
+            "Open ChatGPT and sign in with your Plus account.",
+            "Under Codex, choose Add new project (Ctrl+O) and pick your project folder.",
+            "Below the message box, choose Ask for approval, so Codex asks before it acts."
+          ]
+        },
+        "macos": {
+          "url": "https://learn.chatgpt.com/docs/app",
+          "steps": [
+            "Download the ChatGPT desktop app for Mac: persistent.oaistatic.com/codex-app-prod/Codex.dmg",
+            "Open the .dmg and drag the app to Applications.",
+            "Open it and sign in with your Plus account.",
+            "Open your project folder, then choose New chat under Codex.",
+            "Optional terminal agent: in Terminal, run: curl -fsSL https://chatgpt.com/codex/install.sh | sh"
+          ]
+        },
+        "linux": {
+          "url": "https://learn.chatgpt.com/docs/codex/cli",
+          "steps": [
+            "Open a terminal.",
+            "Run: curl -fsSL https://chatgpt.com/codex/install.sh | sh",
+            "Go to your project folder and type: codex",
+            "Choose Sign in with ChatGPT and finish in your browser."
+          ]
+        }
+      },
+      "first_message": "Hello. Tell me which folder this project is in. Do not change any files.",
+      "editor": {
+        "label": "Visual Studio Code",
+        "url": "https://code.visualstudio.com/download",
+        "why": "VS Code lets you open and read the files and plans Codex writes."
+      },
+      "remote": {
+        "label": "Control this Mac or PC",
+        "phone": "The ChatGPT app for iPhone or Android, signed in to the same account",
+        "steps": [
+          "On the computer, open the ChatGPT desktop app. Phone control starts there, not in the command line.",
+          "Go to Settings > Connections > Control this Mac or PC, and choose Set up.",
+          "Approve remote access, then scan the QR code with your phone.",
+          "Confirm it is the same ChatGPT account, and finish any sign-in check.",
+          "On the phone, open Codex in ChatGPT. Your computer is listed there (some versions say Remote).",
+          "Keep the computer awake and the app open. On a Mac, turn on Keep this Mac awake."
+        ],
+        "url": "https://learn.chatgpt.com/docs/remote-connections"
+      },
+      "sources": [
+        {
+          "url": "https://learn.chatgpt.com/docs/pricing",
+          "title": "ChatGPT pricing"
+        },
+        {
+          "url": "https://learn.chatgpt.com/docs/remote-connections",
+          "title": "Remote connections"
+        },
+        {
+          "url": "https://learn.chatgpt.com/docs/app",
+          "title": "ChatGPT desktop app"
+        },
+        {
+          "url": "https://learn.chatgpt.com/docs/windows/windows-app",
+          "title": "ChatGPT desktop app on Windows"
+        },
+        {
+          "url": "https://learn.chatgpt.com/docs/codex/cli",
+          "title": "Codex CLI"
+        },
+        {
+          "url": "https://learn.chatgpt.com/docs/codex/ide",
+          "title": "Codex IDE extension"
+        },
+        {
+          "url": "https://code.visualstudio.com/download",
+          "title": "Download Visual Studio Code"
+        }
+      ],
+      "notes": "Read 2026-12-07. developers.openai.com/codex now redirects to learn.chatgpt.com. Usage is counted per five-hour period, and weekly limits may also apply; local and cloud work share one allowance. The remote-connections page names the latest ChatGPT mobile app (iOS and Android) and the ChatGPT desktop app for macOS or Windows as the host; it does not name a plan, only Codex access. Unverified: the Codex CLI install command for Windows (the CLI page has a Windows tab whose text did not load; tried WebFetch, Tavily extract and a raw curl), so Windows uses the desktop app. The Linux desktop app exists (learn.chatgpt.com/docs/linux/linux-app) but was not read today, so Linux uses the CLI. Pricing table checkmarks for the desktop app and Codex cloud on Plus did not render; the repo's 'Codex cloud tasks' claim stays from 2026-12-05."
+    }
+  },
+  "tailscale": {
+    "download": {
+      "windows": "https://tailscale.com/download/windows",
+      "macos": "https://tailscale.com/download/mac",
+      "linux": "https://tailscale.com/download/linux",
+      "iphone": "https://tailscale.com/download/ios",
+      "android": "https://tailscale.com/download/android"
+    },
+    "steps": [
+      "Install Tailscale on your computer from its download page.",
+      "Install Tailscale on your phone from the App Store or Google Play.",
+      "Sign in on the computer. Use one account you will keep, such as your GitHub or Google sign-in.",
+      "Sign in on the phone with the exact same account.",
+      "Open Tailscale on the phone. Your computer is in the device list.",
+      "Open Tailscale on the computer. Your phone is in the device list.",
+      "Write down the computer's name as Tailscale shows it. You pick it when you send files."
+    ],
+    "send_to_computer": {
+      "iphone": [
+        "Open the file on your iPhone and tap Share.",
+        "Tap Tailscale. If you do not see it, tap More first.",
+        "Tap your computer's name."
+      ],
+      "android": [
+        "Open the file on your Android phone and tap Share.",
+        "Tap Tailscale. If you do not see it, tap More first.",
+        "Tap your computer's name."
+      ]
+    },
+    "send_to_phone": {
+      "windows": [
+        "Right-click the file in File Explorer.",
+        "Choose Send with Tailscale.",
+        "Choose your phone's name."
+      ],
+      "macos": [
+        "First time only: open System Settings > General > Login Items & Extensions > Sharing, and turn on Tailscale.",
+        "Right-click the file in Finder and choose Share.",
+        "Choose Tailscale, then your phone's name."
+      ]
+    },
+    "where_files_arrive": {
+      "windows": "Your Downloads folder (C:\\Users\\your name\\Downloads) on Tailscale 1.34 or later. Older versions use the Desktop.",
+      "macos": "Your Downloads folder.",
+      "iphone": "A notification appears. Tap it to see the file in the Files app.",
+      "android": "A notification appears. Tap it to see the file in the Downloads section of the Files app."
+    },
+    "requirements": [
+      "Taildrop is Tailscale's file sending. It must be on: in the admin console, General settings, turn on Send Files.",
+      "It only sends between your own devices, signed in to the same account.",
+      "Both devices must have Tailscale open and connected."
+    ],
+    "linux_install": "curl -fsSL https://tailscale.com/install.sh | sh",
+    "sources": [
+      {
+        "url": "https://tailscale.com/download",
+        "title": "Download Tailscale"
+      },
+      {
+        "url": "https://tailscale.com/download/linux",
+        "title": "Download Tailscale for Linux"
+      },
+      {
+        "url": "https://tailscale.com/kb/1017/install",
+        "title": "Tailscale quickstart"
+      },
+      {
+        "url": "https://tailscale.com/docs/features/taildrop",
+        "title": "Taildrop"
+      }
+    ],
+    "notes": "Read 2026-12-07. Matches the repo's file-transfer.md (checked 2026-09-10). Taildrop is still labeled alpha by Tailscale; Send Files must be turned on for the tailnet. 'where_files_arrive' adds iphone and android keys beyond the schema because beginners need them for the return trip."
+  },
+  "deploy": {
+    "cloudflare": {
+      "label": "Cloudflare",
+      "what": "Starter Pack's default place to put your app online. Your app runs on Cloudflare Workers.",
+      "url": "https://developers.cloudflare.com/workers/platform/pricing/",
+      "free": "The Workers Free plan allows 100,000 requests a day. Requests for static files (pages, images, scripts) are free and unlimited."
+    },
+    "vercel": {
+      "label": "Vercel",
+      "what": "An optional alternative place to put your app online, with automatic builds from GitHub.",
+      "url": "https://vercel.com/docs/plans/hobby",
+      "free": "The Hobby plan is free: 100 GB of data transfer, 1 million requests and 100 deployments a day. When you pass a limit, that feature pauses for up to 30 days."
+    },
+    "sources": [
+      {
+        "url": "https://developers.cloudflare.com/workers/platform/pricing/",
+        "title": "Cloudflare Workers pricing"
+      },
+      {
+        "url": "https://vercel.com/docs/plans/hobby",
+        "title": "Vercel Hobby plan"
+      },
+      {
+        "url": "https://vercel.com/pricing",
+        "title": "Vercel pricing"
+      },
+      {
+        "url": "https://tailscale.com/docs/features/tailscale-serve",
+        "title": "Tailscale Serve"
+      },
+      {
+        "url": "https://tailscale.com/pricing",
+        "title": "Tailscale pricing"
+      }
+    ],
+    "notes": "Read 2026-12-07. Vercel's Hobby docs page (updated 2026-11-12) does not state a personal or non-commercial restriction; this file makes no claim either way.",
+    "tailscale": {
+      "label": "Tailscale (Internal)",
+      "what": "Your project keeps running on your computer. Tailscale Serve gives it a private link that only your own devices signed in to Tailscale can open.",
+      "url": "https://tailscale.com/docs/features/tailscale-serve",
+      "free": "Tailscale's Personal plan is free, with no limit on your own devices.",
+      "notes": "Read 2026-12-07. Serve shares a local service only within your tailnet (example: tailscale serve 3000 prints 'Available within your tailnet: https://<device>.<tailnet>.ts.net'); Funnel is the public version and is not used here. On Windows the serve command runs from an Administrator console. Personal plan: $0, unlimited user devices, up to 6 users (tailscale.com/pricing)."
+    }
+  },
+  "planning": {
+    "grill-to-build": {
+      "label": "Grill to Build",
+      "what": "Your agent asks a few short questions at a time, ranked by importance, and keeps a project brief, glossary, decisions, spec and ordered tasks. Nothing is built until you say go."
+    },
+    "quick-build": {
+      "label": "Quick Build",
+      "what": "Your agent asks one compact round of questions and writes a smaller plan you approve before it builds. Best for a small app you can finish soon."
+    },
+    "sources": [
+      {
+        "url": "skills/grill-to-build/SKILL.md",
+        "title": "Grill to Build skill (repo)"
+      },
+      {
+        "url": "skills/quick-build/SKILL.md",
+        "title": "Quick Build skill (repo)"
+      },
+      {
+        "url": "content/phases/2.md",
+        "title": "Phase 2 page (repo)"
+      }
+    ]
+  }
+}

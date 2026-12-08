@@ -13,13 +13,18 @@ import {
   type ClaudeToolUseBlock,
   type GatewayBinding,
 } from "./lib/claude";
-import {
-  phase1Steps,
-  progressChangeLine,
-  type Step,
-  type StepKey,
-} from "./flow";
+import { phase1Steps, progressChangeLine, type PromptStep } from "./flow";
 import { phase1GuideSections } from "./phase-1-guide-sections";
+import { phaseGuideSections } from "./phase-guide-sections";
+import { phaseSteps } from "./phase-steps";
+import {
+  knownOptionIds,
+  phasePageText,
+  questionIds,
+  type PhaseContext,
+  type PhaseStep,
+  type QuestionId,
+} from "./phase-flow";
 import { buildStepPrompt, type StepPrompt } from "./step-prompt";
 import siteOrigins from "./site-origin.json";
 
@@ -53,9 +58,11 @@ const loopbackHosts: ReadonlySet<string> = new Set([
 const previewHost: RegExp =
   /^starter-pack(?:-[a-z0-9]+)*\.uppercut-labs\.workers\.dev$/;
 const siteOriginSet: ReadonlySet<string> = new Set(Object.values(siteOrigins));
-const stepKeys: ReadonlySet<string> = new Set(
-  phase1Steps.map((step): string => step.key),
-);
+const stepKeys: ReadonlySet<string> = new Set([
+  ...phase1Steps.map((step): string => step.key),
+  ...phaseSteps.map((step): string => step.key),
+]);
+const questionIdSet: ReadonlySet<string> = new Set(questionIds);
 
 type LimitResult = { readonly success: boolean };
 interface ChatLimiter {
@@ -71,9 +78,11 @@ type ChatMessage = {
   readonly content: string;
 };
 type ChatRequest = {
-  readonly step: StepKey;
+  readonly step: string;
   readonly progress: string;
   readonly messages: readonly ChatMessage[];
+  /** Phase 2 and 3 answers: question id to option id. */
+  readonly answers: Readonly<Partial<Record<QuestionId, string>>>;
 };
 
 function chatReply(status: number, error: string): Response {
@@ -108,8 +117,25 @@ function isRecord(value: unknown): value is Readonly<Record<string, unknown>> {
   return typeof value === "object" && value !== null && !Array.isArray(value);
 }
 
-function isStepKey(value: string): value is StepKey {
+function isStepKey(value: string): boolean {
   return stepKeys.has(value);
+}
+
+/** Known question ids with known option ids; anything else is invalid. */
+function parseAnswers(value: unknown): Partial<Record<QuestionId, string>> {
+  if (value === undefined) return {};
+  if (!isRecord(value)) throw new Error(invalidChat);
+  const entries = Object.entries(value);
+  if (entries.length > questionIds.length) throw new Error(invalidChat);
+  let answers: Partial<Record<QuestionId, string>> = {};
+  for (const [key, option] of entries) {
+    if (!questionIdSet.has(key) || typeof option !== "string")
+      throw new Error(invalidChat);
+    const id = key as QuestionId;
+    if (!knownOptionIds(id).has(option)) throw new Error(invalidChat);
+    answers[id] = option;
+  }
+  return answers;
 }
 
 function isRole(value: string): value is ChatMessage["role"] {
@@ -157,15 +183,26 @@ function parseChat(value: unknown): ChatRequest {
     if (!text || text.length > messageChars) throw new Error(invalidChat);
     parsed.push({ role, content: text });
   }
-  return { step, progress: progress.trim(), messages: parsed };
+  const answers = parseAnswers(value["answers"]);
+  return { step, progress: progress.trim(), messages: parsed, answers };
 }
 
-function stepRecord(key: StepKey): Step | undefined {
-  return phase1Steps.find((entry: Step): boolean => entry.key === key);
+function stepRecord(key: string): PromptStep | undefined {
+  return (
+    phase1Steps.find((entry): boolean => entry.key === key) ??
+    phaseSteps.find((entry: PhaseStep): boolean => entry.key === key)
+  );
 }
 
-function shippedGuideSection(anchor: string): string | undefined {
-  const text: string | undefined = phase1GuideSections[anchor];
+function phaseStepRecord(key: string): PhaseStep | undefined {
+  return phaseSteps.find((entry: PhaseStep): boolean => entry.key === key);
+}
+
+function shippedGuideSection(step: PromptStep): string | undefined {
+  const phase: 1 | 2 | 3 = step.phase ?? 1;
+  const table: Readonly<Record<string, string>> =
+    phase === 1 ? phase1GuideSections : phaseGuideSections[phase];
+  const text: string | undefined = table[step.guideAnchor];
   if (text === undefined || text.trim() === "") return undefined;
   return text;
 }
@@ -372,12 +409,15 @@ function unknownCheckError(check: string): string {
   return `Unknown check: ${check}.`;
 }
 
-function validateProgress(step: Step, input: unknown): ProgressValidation {
+function validateProgress(
+  step: PromptStep,
+  input: unknown,
+): ProgressValidation {
   if (!isRecord(input)) return { ok: false, error: "Unknown check." };
   const check: unknown = input["check"];
   const done: unknown = input["done"];
   if (typeof check !== "string") return { ok: false, error: "Unknown check." };
-  const match: Step["checks"][number] | undefined = step.checks.find(
+  const match: PromptStep["checks"][number] | undefined = step.checks.find(
     (item): boolean => item.id === check,
   );
   if (match === undefined)
@@ -391,7 +431,7 @@ function toolError(id: string, content: string): ClaudeToolResultBlock {
   return { type: "tool_result", tool_use_id: id, content, is_error: true };
 }
 
-function resolveProgressTool(step: Step, use: ParsedUse): ResolvedTool {
+function resolveProgressTool(step: PromptStep, use: ParsedUse): ResolvedTool {
   if (use.name !== "update_progress")
     return { progress: undefined, result: toolError(use.id, "Unknown tool.") };
   const parsed: ProgressValidation = validateProgress(step, use.input);
@@ -453,15 +493,23 @@ export async function handleChat(
   } catch {
     return chatReply(400, invalidChat);
   }
-  const step: Step | undefined = stepRecord(parsed.step);
+  const step: PromptStep | undefined = stepRecord(parsed.step);
   const guideSection: string | undefined =
-    step === undefined ? undefined : shippedGuideSection(step.guideAnchor);
+    step === undefined ? undefined : shippedGuideSection(step);
   if (step === undefined || guideSection === undefined)
     return chatReply(503, chatUnavailable);
+  const phaseStep: PhaseStep | undefined = phaseStepRecord(parsed.step);
+  const context: PhaseContext = {
+    phase1: {},
+    answers: parsed.answers,
+    texts: {},
+    checked: [],
+  };
   const prompt: StepPrompt = buildStepPrompt({
     step,
     guideSection,
     progress: parsed.progress,
+    ...(phaseStep ? { page: phasePageText(phaseStep, context) } : {}),
   });
   const messages: ClaudeMessageParam[] = parsed.messages.map(
     (message: ChatMessage): ClaudeMessageParam => ({

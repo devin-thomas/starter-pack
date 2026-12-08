@@ -413,7 +413,7 @@
   }
 
   /* Wide windows: the step and the conversation sit together as one
-     centred pair, so on a 4K screen neither runs to the far edges. The
+     centered pair, so on a 4K screen neither runs to the far edges. The
      panel keeps a readable measure instead of growing with the window. */
   @media (min-width: 1280px) {
     .step-workspace:has(> .step-ask-panel) {
@@ -491,5 +491,111 @@
   }
   .step-agent-undo:hover {
     color: var(--text);
+  }
+}
+
+/* "Stuck? Ask Starter Bot": one line when closed; ready-made questions when
+   open, each of which opens the conversation and sends. */
+/* Closed, "Stuck?" sits on the Ask Starter Bot row, so a Phase 1 step still
+   fits a phone screen (ADR 5). Opened, its questions take the next row. */
+.step-ask[data-composer="closed"] {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px 16px;
+}
+.step-ask[data-composer="closed"] > .step-stuck[open] {
+  flex-basis: 100%;
+}
+.step-stuck {
+  font-size: 15px;
+}
+@media (max-width: 560px) {
+  /* "Stuck?" alone fits beside the button; screen readers still hear the
+     whole name. */
+  .step-stuck-more {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+}
+.step-stuck summary {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  cursor: pointer;
+  color: var(--text-soft);
+  font-weight: 600;
+}
+.step-stuck summary:focus-visible {
+  outline: 2px solid var(--brand);
+  outline-offset: 2px;
+  border-radius: 6px;
+}
+.step-stuck-body {
+  display: grid;
+  gap: 12px;
+  margin-top: 4px;
+}
+.step-stuck-prompts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.step-stuck-prompt {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 44px;
+  padding: 0 14px;
+  border: 1px solid var(--line-strong);
+  border-radius: 999px;
+  background: var(--surface);
+  color: var(--text);
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+}
+.step-stuck-prompt svg {
+  width: 15px;
+  height: 15px;
+}
+.step-stuck-prompt:hover {
+  border-color: var(--brand);
+}
+.step-stuck-prompt:focus-visible {
+  outline: 2px solid var(--brand);
+  outline-offset: 2px;
+}
+.step-stuck-agent p {
+  margin: 0 0 6px;
+  font-weight: 600;
+}
+.step-stuck-copy {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+}
+.step-stuck-copy code {
+  flex: 1 1 auto;
+  min-width: 0;
+  padding: 10px 12px;
+  border: 1px solid var(--line-strong);
+  border-radius: 8px;
+  background: var(--surface-soft);
+  font: 14px/1.45 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+@media (max-width: 560px) {
+  .step-stuck-copy {
+    flex-direction: column;
   }
 }

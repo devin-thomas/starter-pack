@@ -130,7 +130,7 @@ Save only these short notes, never logs, keys or private data. This readiness mi
 
 The download site is the Level 1 pass in SPEC section 20. Its two HTML pages are the source. `scripts/build-site.py` makes the Markdown copies `index.md` and `docs.md`, plus `llms.txt` and `sitemap.xml`, from those pages. `scripts/check-site.sh` fails if any of them drift. The Agent Guide is the same text the installed command prints with `song2vid --skill`. `scripts/build-agent-md.sh` makes that copy.
 
-Release 1.1.0 added the command and published the Agent Guide. The current release is 1.2.0. The home page says Song2Vid is free, that a Mac needs macOS 14 or later and a PC needs Windows 10 or 11 (64-bit), and that the version is 1.2.0. The repository licence is MIT.
+Release 1.1.0 added the command and published the Agent Guide. The current release is 1.2.0. The home page says Song2Vid is free, that a Mac needs macOS 14 or later and a PC needs Windows 10 or 11 (64-bit), and that the version is 1.2.0. The repository license is MIT.
 
 [The site](https://song2vid.pages.dev/) and [the docs page](https://song2vid.pages.dev/docs/) are the two HTML pages. [The sitemap](https://song2vid.pages.dev/sitemap.xml) lists both. `llms.txt`, the Markdown copies `index.md` and `docs.md`, and the Agent Guide are files an agent fetches, so their addresses are here to copy:
 

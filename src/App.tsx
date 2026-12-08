@@ -22,6 +22,17 @@ import type { SkillHost, SkillInstallation } from "./skill-installation";
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import { GuidedPhase, GuidedStart } from "./Guided";
 import { StepFinishPage, StepPage } from "./StepPage";
+import { PhaseFinishPage, PhaseStepPage } from "./PhaseStepPage";
+import { usePhaseStore } from "./phase-store";
+import { phaseSteps } from "./phase-steps";
+import {
+  phaseFinishPath,
+  phasePath,
+  stepsOf,
+  type PhaseEvent,
+  type PhaseNumber,
+  type PhaseStep,
+} from "./phase-flow";
 import { applyFlowEvent, phase1Steps, placePath, stepPath } from "./flow";
 import type { FlowEvent } from "./flow";
 import type { FlowState, Step } from "./flow";
@@ -316,8 +327,7 @@ function PhaseCards(): ReactElement {
               <Icon name={summary.icon} size={24} />
             </span>
             <h2>
-              Phase {summary.number}
-              {summary.number === 3 && " (optional)"}: {summary.title}
+              Phase {summary.number}: {summary.title}
             </h2>
             <p>{curly(summary.description)}</p>
             <span className="card-link">
@@ -682,12 +692,11 @@ function ContextRail({
         </ol>
       </section>
       <section className="privacy-note">
-        <Icon name="shield-check" size={20} />
-        <h2>Privacy</h2>
+        <Icon name="folder-git-2" size={20} />
+        <h2>Your progress</h2>
         <p>
-          There is no Starter Pack account. Your agent tracks progress; this
-          site does not. Your progress stays with you and your agent, in your
-          own files and private GitHub repo.
+          Your agent keeps your progress in your own files and your private
+          GitHub repo.
         </p>
       </section>
       <div className="rail-footnote">
@@ -1447,156 +1456,260 @@ export function App({ path, data }: AppProps): ReactElement {
     : undefined;
   const nextPhase: readonly [href: string, label: string] =
     phaseNumber === 1
-      ? ["/phases/2", "Start Phase 2"]
+      ? [phasePath(2, stepsOf(2, phaseSteps)[0]?.key ?? ""), "Start Phase 2"]
       : phaseNumber === 2
-        ? ["/phases/3", "Start Phase 3 (optional)"]
+        ? [phasePath(3, stepsOf(3, phaseSteps)[0]?.key ?? ""), "Start Phase 3"]
         : ["/", "Back to the start"];
   const isStepFinish: boolean = normalized === "/start/finish";
+  const phaseStore = usePhaseStore();
+  const phaseMatch: RegExpExecArray | null =
+    /^\/phase-([23])\/([a-z0-9-]+)$/.exec(normalized);
+  const guidedPhaseNumber: PhaseNumber | undefined = phaseMatch
+    ? (Number(phaseMatch[1]) as PhaseNumber)
+    : undefined;
+  const guidedPhaseSteps: readonly PhaseStep[] = guidedPhaseNumber
+    ? stepsOf(guidedPhaseNumber, phaseSteps)
+    : [];
+  const phaseStepIndex: number = guidedPhaseSteps.findIndex(
+    (step: PhaseStep): boolean => step.key === phaseMatch?.[2],
+  );
+  const activePhaseStep: PhaseStep | undefined =
+    phaseStepIndex >= 0 ? guidedPhaseSteps[phaseStepIndex] : undefined;
+  const isPhaseFinish: boolean =
+    guidedPhaseNumber !== undefined && phaseMatch?.[2] === "finish";
+  function phaseBackPath(phase: PhaseNumber, index: number): string {
+    const steps: readonly PhaseStep[] = stepsOf(phase, phaseSteps);
+    const previous: PhaseStep | undefined = steps[index - 1];
+    if (previous) return phasePath(phase, previous.key);
+    return phase === 2 ? "/start/finish" : phaseFinishPath(2);
+  }
+  function navigatePhase(target: string, direction: 1 | -1): void {
+    const match = /^\/phase-([23])\/([a-z0-9-]+)$/.exec(target);
+    if (match)
+      phaseStore.dispatch({
+        type: "visit",
+        phase: Number(match[1]) as PhaseNumber,
+        at: match[2] ?? "",
+      });
+    setTransition({ direction, focusHeading: true });
+    if (typeof window !== "undefined")
+      window.history.pushState(null, "", target);
+    setCurrentPath(target);
+  }
   const lastStep: Step | undefined = phase1Steps.at(-1);
   const stepFinishBackHref: string = lastStep ? stepPath(lastStep.key) : "/";
-  const guidedView: ReactElement | null =
-    activeStep || isStepFinish ? (
+  const phaseView: ReactElement | null =
+    guidedPhaseNumber !== undefined && (activePhaseStep || isPhaseFinish) ? (
       <main id="main" className="step-workspace">
         <AnimatePresence
           mode="wait"
           custom={transition.direction}
           initial={false}
         >
-          {activeStep ? (
-            <StepPage
-              key={activeStep.key}
-              step={activeStep}
-              backHref={stepBackHref}
-              checked={flowStore.state.checked}
-              choices={flowStore.state.choices}
-              recommendations={data.recommendations}
+          {activePhaseStep ? (
+            <PhaseStepPage
+              key={activePhaseStep.key}
+              step={activePhaseStep}
+              state={phaseStore.state}
+              phase1={flowStore.state.choices}
+              backHref={phaseBackPath(guidedPhaseNumber, phaseStepIndex)}
               direction={transition.direction}
               focusHeading={transition.focusHeading}
-              history={flowStore.state.history}
-              onToggle={(checkId: string, done: boolean): void =>
-                flowStore.dispatch({
-                  type: done ? "check" : "uncheck",
-                  check: checkId,
-                  by: "learner",
-                })
-              }
-              onUndo={(changeId: string): void =>
-                flowStore.dispatch({ type: "undo", change: changeId })
-              }
-              onAgentProgress={(checkId: string, done: boolean): void =>
-                flowStore.dispatch({
-                  type: done ? "check" : "uncheck",
-                  check: checkId,
-                  by: "agent",
-                })
-              }
-              onChoose={(field: "aiApp" | "builder", value: string): void =>
-                flowStore.dispatch({ type: "choose", field, value })
-              }
-              onFlowEvent={(event: FlowEvent): void =>
-                flowStore.dispatch(event)
-              }
+              onEvent={(event: PhaseEvent): void => phaseStore.dispatch(event)}
               onContinue={(): void => {
-                const next = applyFlowEvent(
-                  { ...flowStore.state, at: activeStep.key },
-                  { type: "continue" },
+                const next: PhaseStep | undefined =
+                  guidedPhaseSteps[phaseStepIndex + 1];
+                navigatePhase(
+                  next
+                    ? phasePath(guidedPhaseNumber, next.key)
+                    : phaseFinishPath(guidedPhaseNumber),
+                  1,
                 );
-                navigateFlow(next.at, 1);
               }}
-              onBack={(): void => {
-                const prev = applyFlowEvent(
-                  { ...flowStore.state, at: activeStep.key },
-                  { type: "back" },
-                );
-                navigateFlow(prev.at, -1);
-              }}
+              onBack={(): void =>
+                navigatePhase(
+                  phaseBackPath(guidedPhaseNumber, phaseStepIndex),
+                  -1,
+                )
+              }
             />
           ) : (
-            <StepFinishPage
-              key="finish"
-              checked={flowStore.state.checked}
-              choices={flowStore.state.choices}
-              agentPrompt={data.phase2Prompt}
-              onFlowEvent={(event: FlowEvent): void =>
-                flowStore.dispatch(event)
-              }
-              backHref={stepFinishBackHref}
+            <PhaseFinishPage
+              key={`finish-${guidedPhaseNumber}`}
+              phase={guidedPhaseNumber}
+              state={phaseStore.state}
+              phase1={flowStore.state.choices}
+              backHref={phaseBackPath(
+                guidedPhaseNumber,
+                guidedPhaseSteps.length,
+              )}
               direction={transition.direction}
               focusHeading={transition.focusHeading}
-              onBack={(): void => {
-                const prev = applyFlowEvent(
-                  { ...flowStore.state, at: "finish" },
-                  { type: "back" },
-                );
-                navigateFlow(prev.at, -1);
-              }}
+              onBack={(): void =>
+                navigatePhase(
+                  phaseBackPath(guidedPhaseNumber, guidedPhaseSteps.length),
+                  -1,
+                )
+              }
             />
           )}
         </AnimatePresence>
       </main>
-    ) : normalized === "/" ? (
-      <GuidedStart
-        firstStepHref={stepPath(phase1Steps[0]?.key ?? "ai-app")}
-        phases={<PhaseCards />}
-        rail={<ContextRail phase={0} recommendations={data.recommendations} />}
-        saved={flowStore.state}
-        ready={flowStore.loaded}
-        onResume={resumeFlow}
-      />
-    ) : phase && guidedDefinition ? (
-      <GuidedPhase
-        phase={phase}
-        definition={guidedDefinition}
-        heading={
-          <>
-            <PageHeading
-              title={`Phase ${phaseNumber}: ${phase.title}`}
-              description={phase.summary}
-            />
-            {phaseNumber === 3 && (
-              <div className="notice">
-                <Icon name="book-open" size={18} />
-                <p>
-                  Phase 3 is optional. It works best with something you built in
-                  Phase 2; if you haven’t finished Phase 2,{" "}
-                  <a href="/phases/2">continue with Phase 2</a>.
-                </p>
-              </div>
-            )}
-          </>
-        }
-        insertBefore={
-          phaseNumber === 1
-            ? {
-                "use-the-setup-you-have": (
-                  <Prompt
-                    prompt={data.prompt}
-                    instructionPacket={data.instructionPacket}
-                  />
-                ),
-              }
-            : {}
-        }
-        after={
-          phaseNumber === 2
-            ? {
-                "bring-progress": <Prompt prompt={data.phase2Prompt} phase2 />,
-                computer: (
-                  <p className="prose">
-                    Want to see your saved progress?{" "}
-                    <a href="/artifacts#workbench-download">
-                      Download the Progress Workbench
-                    </a>
-                    .
-                  </p>
-                ),
-              }
-            : {}
-        }
-        agentFiles={<AgentFiles phase={phaseNumber} />}
-        next={{ href: nextPhase[0], label: nextPhase[1] }}
-      />
     ) : null;
+  const guidedView: ReactElement | null = phaseView ? (
+    phaseView
+  ) : activeStep || isStepFinish ? (
+    <main id="main" className="step-workspace">
+      <AnimatePresence
+        mode="wait"
+        custom={transition.direction}
+        initial={false}
+      >
+        {activeStep ? (
+          <StepPage
+            key={activeStep.key}
+            step={activeStep}
+            backHref={stepBackHref}
+            checked={flowStore.state.checked}
+            choices={flowStore.state.choices}
+            recommendations={data.recommendations}
+            direction={transition.direction}
+            focusHeading={transition.focusHeading}
+            history={flowStore.state.history}
+            onToggle={(checkId: string, done: boolean): void =>
+              flowStore.dispatch({
+                type: done ? "check" : "uncheck",
+                check: checkId,
+                by: "learner",
+              })
+            }
+            onUndo={(changeId: string): void =>
+              flowStore.dispatch({ type: "undo", change: changeId })
+            }
+            onAgentProgress={(checkId: string, done: boolean): void =>
+              flowStore.dispatch({
+                type: done ? "check" : "uncheck",
+                check: checkId,
+                by: "agent",
+              })
+            }
+            onChoose={(field: "aiApp" | "builder", value: string): void =>
+              flowStore.dispatch({ type: "choose", field, value })
+            }
+            onFlowEvent={(event: FlowEvent): void => flowStore.dispatch(event)}
+            onContinue={(): void => {
+              const next = applyFlowEvent(
+                { ...flowStore.state, at: activeStep.key },
+                { type: "continue" },
+              );
+              navigateFlow(next.at, 1);
+            }}
+            onBack={(): void => {
+              const prev = applyFlowEvent(
+                { ...flowStore.state, at: activeStep.key },
+                { type: "back" },
+              );
+              navigateFlow(prev.at, -1);
+            }}
+          />
+        ) : (
+          <StepFinishPage
+            key="finish"
+            checked={flowStore.state.checked}
+            choices={flowStore.state.choices}
+            agentPrompt={data.phase2Prompt}
+            onFlowEvent={(event: FlowEvent): void => flowStore.dispatch(event)}
+            backHref={stepFinishBackHref}
+            direction={transition.direction}
+            focusHeading={transition.focusHeading}
+            onBack={(): void => {
+              const prev = applyFlowEvent(
+                { ...flowStore.state, at: "finish" },
+                { type: "back" },
+              );
+              navigateFlow(prev.at, -1);
+            }}
+          />
+        )}
+      </AnimatePresence>
+    </main>
+  ) : normalized === "/" ? (
+    <GuidedStart
+      firstStepHref={stepPath(phase1Steps[0]?.key ?? "ai-app")}
+      phases={<PhaseCards />}
+      rail={<ContextRail phase={0} recommendations={data.recommendations} />}
+      saved={flowStore.state}
+      ready={flowStore.loaded}
+      onResume={resumeFlow}
+    />
+  ) : phase && guidedDefinition ? (
+    <GuidedPhase
+      phase={phase}
+      definition={guidedDefinition}
+      heading={
+        <>
+          <PageHeading
+            title={`Phase ${phaseNumber}: ${phase.title}`}
+            description={phase.summary}
+          />
+          {(phaseNumber === 2 || phaseNumber === 3) && (
+            <p className="phase-guided-start">
+              <a
+                className={cn(buttonVariants({ size: "lg" }), "primary-action")}
+                href={phasePath(
+                  phaseNumber,
+                  stepsOf(phaseNumber, phaseSteps)[0]?.key ?? "",
+                )}
+              >
+                Go step by step
+                <Icon name="arrow-right" size={16} />
+              </a>
+            </p>
+          )}
+          {phaseNumber === 3 && (
+            <div className="notice">
+              <Icon name="book-open" size={18} />
+              <p>
+                Phase 3 builds on the project you made in Phase 2. If you
+                haven’t finished Phase 2,{" "}
+                <a href="/phases/2">continue with Phase 2</a>.
+              </p>
+            </div>
+          )}
+        </>
+      }
+      insertBefore={
+        phaseNumber === 1
+          ? {
+              "use-the-setup-you-have": (
+                <Prompt
+                  prompt={data.prompt}
+                  instructionPacket={data.instructionPacket}
+                />
+              ),
+            }
+          : {}
+      }
+      after={
+        phaseNumber === 2
+          ? {
+              "bring-progress": <Prompt prompt={data.phase2Prompt} phase2 />,
+              computer: (
+                <p className="prose">
+                  Want to see your saved progress?{" "}
+                  <a href="/artifacts#workbench-download">
+                    Download the Progress Workbench
+                  </a>
+                  .
+                </p>
+              ),
+            }
+          : {}
+      }
+      agentFiles={<AgentFiles phase={phaseNumber} />}
+      next={{ href: nextPhase[0], label: nextPhase[1] }}
+    />
+  ) : null;
   return (
     <div className="app-shell">
       <a className="skip-link" href="#main">
@@ -1647,37 +1760,37 @@ export function App({ path, data }: AppProps): ReactElement {
         </nav>
         <ThemeToggle />
       </header>
-      {!styleRoute && !activeStep && !isStepFinish && normalized !== "/" && (
-        <nav className="progress-rail" aria-label="The three phases">
-          {phaseSummaries.map(
-            (summary: PhaseSummary): ReactElement => (
-              <a
-                href={`/phases/${summary.number}`}
-                key={summary.number}
-                className={`phase-${summary.number} ${railPhase === summary.number ? "active" : ""}`}
-                aria-current={
-                  phaseNumber === summary.number ? "page" : undefined
-                }
-              >
-                <span className="step-number">
-                  <Icon name={summary.icon} size={22} />
-                </span>
-                <span className="progress-label">
-                  <small>
-                    {summary.number === 3
-                      ? "Phase 3 (optional)"
-                      : `Phase ${summary.number}`}
-                  </small>
-                  <span className="phase-full-label">{summary.title}</span>
-                  <span className="phase-short-label">
-                    {summary.shortLabel}
+      {!styleRoute &&
+        !activeStep &&
+        !isStepFinish &&
+        !phaseView &&
+        normalized !== "/" && (
+          <nav className="progress-rail" aria-label="The three phases">
+            {phaseSummaries.map(
+              (summary: PhaseSummary): ReactElement => (
+                <a
+                  href={`/phases/${summary.number}`}
+                  key={summary.number}
+                  className={`phase-${summary.number} ${railPhase === summary.number ? "active" : ""}`}
+                  aria-current={
+                    phaseNumber === summary.number ? "page" : undefined
+                  }
+                >
+                  <span className="step-number">
+                    <Icon name={summary.icon} size={22} />
                   </span>
-                </span>
-              </a>
-            ),
-          )}
-        </nav>
-      )}
+                  <span className="progress-label">
+                    <small>{`Phase ${summary.number}`}</small>
+                    <span className="phase-full-label">{summary.title}</span>
+                    <span className="phase-short-label">
+                      {summary.shortLabel}
+                    </span>
+                  </span>
+                </a>
+              ),
+            )}
+          </nav>
+        )}
       {guidedView ?? (
         <div className={`workspace${styleRoute ? " style-workspace" : ""}`}>
           <main id="main" className="workspace-main">
@@ -1981,8 +2094,6 @@ export function App({ path, data }: AppProps): ReactElement {
                   />
                   <p className="muted">
                     Copy an address into your agent if it asks for a template.
-                    Your completed progress and private project notes stay in
-                    your own storage.
                   </p>
                   <section
                     className="field-lesson"
@@ -1994,7 +2105,6 @@ export function App({ path, data }: AppProps): ReactElement {
                     <p>
                       Download the Workbench, then open it with your saved
                       progress JSON. Your agent keeps the record up to date.
-                      This site stays a shared guide.
                     </p>
                     <a
                       className={cn(
@@ -2081,7 +2191,7 @@ export function App({ path, data }: AppProps): ReactElement {
           )}
         </div>
       )}
-      {!activeStep && !isStepFinish && (
+      {!activeStep && !isStepFinish && !phaseView && (
         <footer className="site-footer">
           <div>
             <strong>Starter Pack</strong>

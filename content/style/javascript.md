@@ -213,7 +213,7 @@ Do not treat a bare void expression, a discarded Promise, or a global unhandled-
 
 Use sequential, bounded, or concurrent execution according to ordering, external effects, limits, and ownership. Promise.all rejecting does not cancel its siblings. Racing a timeout or abandoning a reference does not stop the underlying operation.
 
-Pass cancellation through APIs that actually support it and prevent obsolete results from overwriting current state. Keep one bounded retry policy at the owner able to classify failures. Do not interpret every cancellation as a network problem or retry an intentionally cancelled action.
+Pass cancellation through APIs that actually support it and prevent obsolete results from overwriting current state. Keep one bounded retry policy at the owner able to classify failures. Do not interpret every cancellation as a network problem or retry an intentionally canceled action.
 
 **Basis:** [TS:D022](https://starter.uppercut-labs.com/style/TypeScript) · [KT:K018-K019](https://starter.uppercut-labs.com/style/Kotlin)
 

@@ -1,6 +1,6 @@
 # Your private progress repository
 
-Version: 0.2.0. Updated November 8, 2026. Your companion keeps this record for you; the website does not store it. During Phase 1 and the start of Phase 2 Computer Setup, use existing local or portable progress. A private repository is not required to graduate Phase 1 or begin installing the tools that enable GitHub access.
+Version: 0.2.0. Updated November 8, 2026. Your companion keeps this record for you. During Phase 1 and the start of Phase 2 Computer Setup, use existing local or portable progress. A private repository is not required to graduate Phase 1 or begin installing the tools that enable GitHub access.
 
 ## Read progress in the local Workbench
 
@@ -10,7 +10,7 @@ As soon as Python is verified, serve this exact absolute progress folder using t
 
 After the agent saves progress, refresh the Workbench or allow the visible HTTP view to reload data on its five-second polling cycle. In file mode, select the saved JSON again to reload it. The Workbench is the default visualization, works before GitHub is ready, and never counts as a completion milestone or blocks a phase.
 
-Hosting a protected copy is optional later work, lower priority than deploying the learner's instant app for extra credit. Follow [Workbench publishing](https://starter.uppercut-labs.com/setup/workbench-publishing.md), confirm the Access email, and publish only its allowlisted snapshot. Never upload the private progress repository root as a website.
+To show the Workbench on the learner's phone, follow the [private Workbench guide](https://starter.uppercut-labs.com/setup/private-workbench.md), which uses Tailscale Serve. Never put the Workbench, its JSON or the private progress repository on a public host.
 
 ## Remember account details once
 
@@ -100,7 +100,7 @@ Run this protocol after the last apparent required outcome, at session close, an
 4. Prepare an updated full record and a history entry in `artifacts.phase_history`, an array. Each newly confirmed completion uses `phase`, `status: "completed"`, `requirements_revision`, actual `recorded_at`, concise `evidence_summary`, and `source`. Keep `phase.current` on the completed phase until the learner chooses the next one. Use actual observed completion times; omit unknown old times instead of inventing them.
 5. Validate writer output against the schema before saving. Use a temporary sibling file and atomic replacement when the filesystem supports it, preserving the previous valid record if validation or writing fails. In phone chat without filesystem access, return the entire updated JSON as a download or copyable block; a patch fragment or hidden chat memory is not a portable save. Say that the learner must retain the file, not that an inaccessible disk or repository was updated.
 6. For Phase 2, complete the final private save protocol below before announcing durable completion. Phase 1 never requires a private repository, desktop, Workbench, email preferences, or deployment. If a private repository is already available and saving is authorized, preserve the closeout there too without turning a temporary save failure into a new Phase 1 gate.
-7. State completion plainly, identify where progress is actually saved, and offer the next phase or a stopping point without beginning it automatically. Phase 3 is optional; record its graduation only as described under Phase 3 milestones below.
+7. State completion plainly, identify where progress is actually saved, and lead the learner into the next phase. After Phase 2, that is Phase 3, which is part of the course; record its graduation only as described under Phase 3 milestones below.
 
 ### History and repeat checks
 
@@ -137,13 +137,13 @@ At the first harness build, keep a short private Markdown session report. For co
 - `deferred`: work is saved for later, with a resume point.
 - `not_applicable`: a conditional branch does not apply, with the reason recorded.
 
-Required steps marked deferred, skipped, or not applicable do not count as complete. Overall phase status is `not_started`, `in_progress`, or `completed`. Phase 3 is an optional curriculum with its own milestone rules below.
+Required steps marked deferred, skipped, or not applicable do not count as complete. Overall phase status is `not_started`, `in_progress`, or `completed`. Phase 3 has its own milestone rules below.
 
 Phase 1 deployment is extra credit. If offered, record it as `phase-1-deployment-extra-credit`: `skipped` when declined, `deferred` when accepted but postponed, or `completed` only after the live app's main action is verified. Keep the route, destination, visibility decision, and live link in nonsecret notes. Skipped or deferred extra credit does not prevent Phase 1 completion and does not satisfy the Phase 2 project milestone.
 
 ## Phase 3 milestones
 
-Phase 3 is optional. Move `phase.current` to `phase-3` only after the learner chooses it; a decline stays `skipped` and a postponement `deferred`, and neither is offered again unless the learner asks. Keep older Phase 3 preview records, including a completion claimed under an earlier requirements revision. They are history, not graduation.
+Phase 3 is part of the course: after Phase 2, lead the learner into it and move `phase.current` to `phase-3`. If the learner still declines, record `skipped`, or `deferred` for later, and don't press it again unless they ask. Keep older Phase 3 preview records, including a completion claimed under an earlier requirements revision. They are history, not graduation.
 
 Record the choice in `choices.phase_3`: `project_mode` (`extend_phase_2`, `existing_project` or `new_project`), `project_ref` (the repository or live URL, or the key of an existing `artifacts` entry), a one-sentence `goal`, the `recommended_level` and `decided_at`. Mark `phase-3-project` completed once the learner has chosen. Inspect the project's source and earlier decisions before proposing changes, and reuse its durable repository.
 

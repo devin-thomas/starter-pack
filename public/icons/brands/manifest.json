@@ -6,12 +6,32 @@
     "Original asset bytes and colors are preserved. Mono SVGs are intended for CSS masks on dark surfaces.",
     "Collection licenses do not transfer ownership of third-party trademarks. Marks identify the named products.",
     "Byte totals describe exact file contents, not allocated filesystem blocks, network transfer, or compressed web transfer.",
-    "grok-bot.svg has no open license; product artwork rights remain with owner (xAI) and it is excluded from this project's license."
+    "grok-bot.svg has no open license; product artwork rights remain with owner (xAI) and it is excluded from this project's MIT license."
   ],
-  "icon_count": 20,
-  "icon_bytes": 30358,
-  "downloaded_payload_bytes": 42595,
+  "icon_count": 30,
+  "icon_bytes": 49174,
+  "downloaded_payload_bytes": 61411,
   "downloaded_payload_files": [
+    {
+      "file": "DISCLAIMER-simple-icons.md",
+      "bytes": 4604,
+      "sha256": "5757a1f28eff735a8b5e7425478f367812d71e974530f5bedd01219480965f4a"
+    },
+    {
+      "file": "LICENSE-lobe-icons.txt",
+      "bytes": 1064,
+      "sha256": "add9d7531d1b21646317a8958e38fc727506fa39d24bdecb44154d943c82753a"
+    },
+    {
+      "file": "LICENSE-simple-icons.txt",
+      "bytes": 6569,
+      "sha256": "9046848b63a5c92bff14e4accca80bd987e0623b74adf9226ce5198d312b79d5"
+    },
+    {
+      "file": "android.svg",
+      "bytes": 1084,
+      "sha256": "ff571c5e21163f07dd7176d4670411344f55409d36eb6346b402210ad7c02c4b"
+    },
     {
       "file": "anthropic.svg",
       "bytes": 368,
@@ -21,6 +41,11 @@
       "file": "antigravity.svg",
       "bytes": 7634,
       "sha256": "652128cf55a28bb958563ee372d0bd00208d9e6fd446f523f77aafd811eef8ca"
+    },
+    {
+      "file": "apple.svg",
+      "bytes": 650,
+      "sha256": "2a1509dccd25e6d2bc7a11a8e52941077e1a48555e192ce638699b9f083c2a7c"
     },
     {
       "file": "chatgpt.svg",
@@ -48,14 +73,14 @@
       "sha256": "0cb51bddf264ae108926fd554c063ef40fc1aac3c5c921ddb39ad184e4e5d0ef"
     },
     {
-      "file": "DISCLAIMER-simple-icons.md",
-      "bytes": 4604,
-      "sha256": "5757a1f28eff735a8b5e7425478f367812d71e974530f5bedd01219480965f4a"
-    },
-    {
       "file": "gemini.svg",
       "bytes": 2836,
       "sha256": "8ab0a9bafec11f7e69bcb9fc4ffd8f1bc927d1ddcbbb6ff36dee5ae8b5a9d602"
+    },
+    {
+      "file": "git.svg",
+      "bytes": 426,
+      "sha256": "95724d436215d483de82288610c3c144854138f49945424697fcdf8be66e17d6"
     },
     {
       "file": "github.svg",
@@ -78,14 +103,9 @@
       "sha256": "b1482332fad15491153915f6f03068cbc6cc9d1c3ac6030d191c688c1c1f2655"
     },
     {
-      "file": "LICENSE-lobe-icons.txt",
-      "bytes": 1064,
-      "sha256": "add9d7531d1b21646317a8958e38fc727506fa39d24bdecb44154d943c82753a"
-    },
-    {
-      "file": "LICENSE-simple-icons.txt",
-      "bytes": 6569,
-      "sha256": "9046848b63a5c92bff14e4accca80bd987e0623b74adf9226ce5198d312b79d5"
+      "file": "linux.svg",
+      "bytes": 5463,
+      "sha256": "7e55f2779ae11a83c9dad2d0414a65d8ca7867d0716ce58bfe41ed299ae1447f"
     },
     {
       "file": "lovable.svg",
@@ -93,9 +113,29 @@
       "sha256": "ab3b36b92ef69561b00f963eb3edaef9afdd598d67424991d74157419cd1d44e"
     },
     {
+      "file": "mcp.svg",
+      "bytes": 939,
+      "sha256": "4796bc576053cf2ae4724ea1813d9f4ec05bc671154abdd80a18b790613c7d81"
+    },
+    {
       "file": "neon.svg",
       "bytes": 193,
       "sha256": "5750d31d5f07d3e5bcf7db3d7202111f863d39cb2f78aeeec0987a427819387e"
+    },
+    {
+      "file": "npm.svg",
+      "bytes": 317,
+      "sha256": "00b410dc2c839cfa62910a065eaf28a48cbdb4babe503cf34d475cc94ba03be1"
+    },
+    {
+      "file": "pypi.svg",
+      "bytes": 1952,
+      "sha256": "d4069a4a013461e1d433114d0bece715c979afe502996cc5770c9ee05c24fae6"
+    },
+    {
+      "file": "python.svg",
+      "bytes": 1518,
+      "sha256": "ad9468e1c4903f73ae7eebfbe980f0f727a10db695be3d914e7d8bd25356a862"
     },
     {
       "file": "replit.svg",
@@ -116,6 +156,16 @@
       "file": "vercel.svg",
       "bytes": 225,
       "sha256": "4874d52d8b2ce7c309cbd10c424fee123b2c9483e76d76ad0dca41794483eb24"
+    },
+    {
+      "file": "vscode.png",
+      "bytes": 6068,
+      "sha256": "85f51ce1a6af41f53e59216c2317a68dcb8a73ea80a363bd0cf7a30564c82278"
+    },
+    {
+      "file": "windows.svg",
+      "bytes": 399,
+      "sha256": "5cfb0ffa3231313c2968b5e3fedfcce8e2e96c61bde4572384c3889a77a80350"
     },
     {
       "file": "xai.svg",
@@ -269,7 +319,7 @@
     {
       "file": "grok-bot.svg",
       "collection": "xAI product artwork (via Song2Vid / asvg.app)",
-      "license": "No open license; product artwork rights remain with owner (xAI) and are excluded from this project's license.",
+      "license": "No open license; product artwork rights remain with owner (xAI) and are excluded from this project's MIT license.",
       "owner": "xAI",
       "excluded_from_project_license": true,
       "source": "https://raw.githubusercontent.com/devin-thomas/song2vid-app/d7e4e2ff643ec222e7cb4b279aac1976e6a8fe86/site/brands/grok-bot-original.svg",
@@ -362,10 +412,132 @@
       "revision": "777807a262bb7384ff406fd4b35fdcd02e9514c3",
       "rendering": "original-color-image",
       "modified": true,
-      "modification": "Filled the Simple Icons path in YouTube red (#FF0000) and drew the play triangle in white, the full-colour icon YouTube's brand resources show.",
+      "modification": "Filled the Simple Icons path in YouTube red (#FF0000) and drew the play triangle in white, the full-color icon YouTube's brand resources show.",
       "bytes": 545,
       "sha256": "be16179fdb17cd07ad5d1060872654892facd6f808dbaa131525472ff43010e7",
       "retrieved_at_utc": "2026-12-06T03:00:00Z"
+    },
+    {
+      "file": "apple.svg",
+      "collection": "Simple Icons",
+      "license": "CC0-1.0 collection; individual trademark rights retained",
+      "source": "https://raw.githubusercontent.com/simple-icons/simple-icons/777807a262bb7384ff406fd4b35fdcd02e9514c3/icons/apple.svg",
+      "brand_source": "https://www.apple.com/legal/intellectual-property/guidelinesfor3rdparties.html",
+      "revision": "777807a262bb7384ff406fd4b35fdcd02e9514c3",
+      "rendering": "monochrome-mask",
+      "modified": false,
+      "bytes": 650,
+      "sha256": "2a1509dccd25e6d2bc7a11a8e52941077e1a48555e192ce638699b9f083c2a7c"
+    },
+    {
+      "file": "android.svg",
+      "collection": "Simple Icons",
+      "license": "CC0-1.0 collection; individual trademark rights retained",
+      "source": "https://raw.githubusercontent.com/simple-icons/simple-icons/777807a262bb7384ff406fd4b35fdcd02e9514c3/icons/android.svg",
+      "brand_source": "https://developer.android.com/distribute/marketing-tools/brand-guidelines",
+      "revision": "777807a262bb7384ff406fd4b35fdcd02e9514c3",
+      "rendering": "monochrome-mask",
+      "modified": false,
+      "bytes": 1084,
+      "sha256": "ff571c5e21163f07dd7176d4670411344f55409d36eb6346b402210ad7c02c4b"
+    },
+    {
+      "file": "linux.svg",
+      "collection": "Simple Icons",
+      "license": "CC0-1.0 collection; individual trademark rights retained",
+      "source": "https://raw.githubusercontent.com/simple-icons/simple-icons/777807a262bb7384ff406fd4b35fdcd02e9514c3/icons/linux.svg",
+      "brand_source": "https://www.linuxfoundation.org/legal/trademark-usage",
+      "revision": "777807a262bb7384ff406fd4b35fdcd02e9514c3",
+      "rendering": "monochrome-mask",
+      "modified": false,
+      "bytes": 5463,
+      "sha256": "7e55f2779ae11a83c9dad2d0414a65d8ca7867d0716ce58bfe41ed299ae1447f"
+    },
+    {
+      "file": "windows.svg",
+      "collection": "Lobe Icons",
+      "license": "MIT",
+      "source": "https://raw.githubusercontent.com/lobehub/lobe-icons/a94750e3f5f8fc33757b839d85030e742284e43a/packages/static-svg/icons/microsoft-color.svg",
+      "brand_source": "https://www.microsoft.com/en-us/legal/intellectualproperty/trademarks",
+      "revision": "a94750e3f5f8fc33757b839d85030e742284e43a",
+      "rendering": "original-color-svg",
+      "modified": false,
+      "bytes": 399,
+      "sha256": "5cfb0ffa3231313c2968b5e3fedfcce8e2e96c61bde4572384c3889a77a80350"
+    },
+    {
+      "file": "git.svg",
+      "collection": "Simple Icons",
+      "license": "CC0-1.0 collection; individual trademark rights retained",
+      "source": "https://raw.githubusercontent.com/simple-icons/simple-icons/777807a262bb7384ff406fd4b35fdcd02e9514c3/icons/git.svg",
+      "brand_source": "https://git-scm.com/downloads/logos",
+      "revision": "777807a262bb7384ff406fd4b35fdcd02e9514c3",
+      "rendering": "monochrome-mask",
+      "modified": false,
+      "bytes": 426,
+      "sha256": "95724d436215d483de82288610c3c144854138f49945424697fcdf8be66e17d6"
+    },
+    {
+      "file": "python.svg",
+      "collection": "Simple Icons",
+      "license": "CC0-1.0 collection; individual trademark rights retained",
+      "source": "https://raw.githubusercontent.com/simple-icons/simple-icons/777807a262bb7384ff406fd4b35fdcd02e9514c3/icons/python.svg",
+      "brand_source": "https://www.python.org/community/logos/",
+      "revision": "777807a262bb7384ff406fd4b35fdcd02e9514c3",
+      "rendering": "monochrome-mask",
+      "modified": false,
+      "bytes": 1518,
+      "sha256": "ad9468e1c4903f73ae7eebfbe980f0f727a10db695be3d914e7d8bd25356a862"
+    },
+    {
+      "file": "mcp.svg",
+      "collection": "Simple Icons",
+      "license": "CC0-1.0 collection; individual trademark rights retained",
+      "source": "https://raw.githubusercontent.com/simple-icons/simple-icons/777807a262bb7384ff406fd4b35fdcd02e9514c3/icons/modelcontextprotocol.svg",
+      "brand_source": "https://modelcontextprotocol.io",
+      "revision": "777807a262bb7384ff406fd4b35fdcd02e9514c3",
+      "rendering": "monochrome-mask",
+      "modified": false,
+      "bytes": 939,
+      "sha256": "4796bc576053cf2ae4724ea1813d9f4ec05bc671154abdd80a18b790613c7d81"
+    },
+    {
+      "file": "pypi.svg",
+      "collection": "Simple Icons",
+      "license": "CC0-1.0 collection; individual trademark rights retained",
+      "source": "https://raw.githubusercontent.com/simple-icons/simple-icons/777807a262bb7384ff406fd4b35fdcd02e9514c3/icons/pypi.svg",
+      "brand_source": "https://pypi.org",
+      "revision": "777807a262bb7384ff406fd4b35fdcd02e9514c3",
+      "rendering": "monochrome-mask",
+      "modified": false,
+      "bytes": 1952,
+      "sha256": "d4069a4a013461e1d433114d0bece715c979afe502996cc5770c9ee05c24fae6"
+    },
+    {
+      "file": "npm.svg",
+      "collection": "Simple Icons",
+      "license": "CC0-1.0 collection; individual trademark rights retained",
+      "source": "https://raw.githubusercontent.com/simple-icons/simple-icons/777807a262bb7384ff406fd4b35fdcd02e9514c3/icons/npm.svg",
+      "brand_source": "https://www.npmjs.com",
+      "revision": "777807a262bb7384ff406fd4b35fdcd02e9514c3",
+      "rendering": "monochrome-mask",
+      "modified": false,
+      "bytes": 317,
+      "sha256": "00b410dc2c839cfa62910a065eaf28a48cbdb4babe503cf34d475cc94ba03be1"
+    },
+    {
+      "file": "vscode.png",
+      "collection": "Visual Studio Code brand assets",
+      "license": "Microsoft trademark; product identification under the Visual Studio Code brand guidelines",
+      "source": "https://code.visualstudio.com/assets/branding/code-stable.png",
+      "brand_source": "https://code.visualstudio.com/brand",
+      "revision": "code-stable",
+      "rendering": "original-color-image",
+      "modified": true,
+      "bytes": 6068,
+      "sha256": "85f51ce1a6af41f53e59216c2317a68dcb8a73ea80a363bd0cf7a30564c82278",
+      "retrieved_at_utc": "2026-12-07T22:53:36.675686Z",
+      "modification": "Resized from 1024 px to 96 px (Lanczos) for a 48 px tile; colors unchanged."
     }
   ]
 }

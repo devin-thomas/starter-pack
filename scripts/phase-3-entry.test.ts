@@ -36,7 +36,7 @@ const [phase3Page, phase2Page, companion, progressGuide, workbenchGuide] = await
 ]);
 const phase3Html = await renderProse(phase3Page.replace(/^---\n[\s\S]*?\n---\n/, ""));
 
-test("Phase 3 is open as an optional curriculum with its graduation rule", () => {
+test("Phase 3 is open with its graduation rule; each operation level is one route to it", () => {
   assert.equal(registry.requirements_revision, "2026-11-09");
   const phase = registry.phases["phase-3"];
   assert.equal(phase.preview, undefined);
@@ -256,7 +256,6 @@ test("learner-facing copy offers the choice, recommends a level, keeps every lev
   assert.match(phase3Page, /new project/i);
   assert.match(phase3Page, /recommend/i);
   assert.match(phase3Page, /readiness milestone/i);
-  assert.match(phase3Page, /optional/i);
   assert.doesNotMatch(phase3Page, /\bpreview\b/i);
   assert.match(phase2Page, /\[Make It Agent Native\]\(\/phases\/3\)/);
   assert.doesNotMatch(phase2Page, /Build something great/);

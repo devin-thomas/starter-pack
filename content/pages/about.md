@@ -10,7 +10,7 @@ Starter Pack for Agentic Development brings my current recommendations and a pra
 
 There is no Starter Pack profile or progress dashboard. Your agent keeps progress in files you control. During Phase 2 setup, it saves that progress to your own private GitHub repository as soon as GitHub access is ready, before you plan your project. Keep passwords, access tokens, and other secrets out of those files.
 
-This site uses aggregate analytics. Your setup progress stays with you and your agent.
+This site uses aggregate analytics.
 
 ## Feedback and project stories
 
@@ -18,8 +18,8 @@ You can [send feedback, request a feature, or share a project story](/contact), 
 
 The contact form sends only the fields you choose to submit. Your name and reply email are optional. Cloudflare processes the request, and Resend emails it to Devin's Starter Pack inbox and may retain delivery logs. These submissions are separate from your private progress files; do not send passwords, access tokens, private conversations, or progress files.
 
-Submissions are private by default. The optional project-story checkbox permits featuring your submitted story, project link, and name on Starter Pack; your email is never published. There is no automatic public posting. You keep ownership of your work. To ask about a submission, request deletion, or withdraw permission for future featuring, email starter@uppercut-labs.com.
+The optional project-story checkbox permits featuring your submitted story, project link, and name on Starter Pack. To ask about a submission, request deletion, or withdraw permission for future featuring, email starter@uppercut-labs.com.
 
 ## Recommendations
 
-Tools change. Each recommendation has a checked date and a reason, so you can see what it is for and ask your agent whether it still fits. This release covers all three phases; Phase 3 is optional.
+Tools change. Each recommendation has a checked date and a reason, so you can see what it is for and ask your agent whether it still fits. This release covers all three phases.

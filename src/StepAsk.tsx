@@ -17,7 +17,7 @@ import {
   readAskDraft,
   writeAskDraft,
 } from "./ask-draft";
-import type { FlowState, Step } from "./flow";
+import type { AskStep, FlowState } from "./flow";
 import {
   agentPanelMinWidth,
   createStepAsk,
@@ -25,6 +25,7 @@ import {
   stepAskProgress,
   stepAskWorkingLine,
   stepAskWorkingVisible,
+  stuckPrompts,
   waitWhatQuestion,
 } from "./step-ask";
 import type {
@@ -37,8 +38,14 @@ import { buttonVariants } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
 
 type StepAskProps = {
-  readonly step: Step;
+  readonly step: AskStep;
   readonly checked: readonly string[];
+  /** Replaces the Phase 1 progress summary on Phase 2 and 3 steps. */
+  readonly progressText?: string;
+  /** The learner's answers on a Phase 2 or 3 step. */
+  readonly answers?: Readonly<Record<string, string>>;
+  /** Words the learner can give their own agent or AI app when stuck. */
+  readonly stuckMessage?: { readonly to: string; readonly text: string };
   /** The learner's subscription answers, so the bot knows which route they are on. */
   readonly choices?: FlowState["choices"];
   readonly onProgress?: (progress: StepAskProgress) => void;
@@ -124,7 +131,7 @@ function AnswerActions({
   exchange,
   onWaitWhat,
 }: {
-  readonly step: Step;
+  readonly step: AskStep;
   readonly exchange: Exchange;
   /** Asks for the answer again in simpler words; only on the latest answer. */
   readonly onWaitWhat?: (() => void) | undefined;
@@ -255,7 +262,7 @@ function StepAskThread({
   onRetry,
   onAsk,
 }: {
-  readonly step: Step;
+  readonly step: AskStep;
   readonly snapshot: StepAskSnapshot;
   readonly onRetry: () => void;
   readonly onAsk: (text: string) => void;
@@ -310,15 +317,98 @@ function StepAskThread({
   );
 }
 
+/**
+ * "Stuck? Ask Starter Bot": ready-made questions that open the conversation
+ * and send, plus words to give the learner's own agent. Closed, it is one
+ * line, so a step still fits a phone screen.
+ */
+function StuckHelp({
+  step,
+  message,
+  onAsk,
+}: {
+  readonly step: AskStep;
+  readonly message: { readonly to: string; readonly text: string } | undefined;
+  readonly onAsk: (question: string) => void;
+}): ReactElement {
+  const [copied, setCopied] = useState<"idle" | "copied" | "failed">("idle");
+  function copy(text: string): void {
+    try {
+      if (!navigator.clipboard) throw new Error("Clipboard unavailable");
+      void navigator.clipboard.writeText(text).then(
+        (): void => setCopied("copied"),
+        (): void => setCopied("failed"),
+      );
+    } catch {
+      setCopied("failed");
+    }
+  }
+  return (
+    <details className="step-stuck">
+      <summary>
+        Stuck?<span className="step-stuck-more"> Ask Starter Bot</span>
+      </summary>
+      <div className="step-stuck-body">
+        <ul className="step-stuck-prompts">
+          {stuckPrompts(step).map(
+            (prompt): ReactElement => (
+              <li key={prompt.label}>
+                <button
+                  type="button"
+                  className="step-stuck-prompt"
+                  onClick={(): void => onAsk(prompt.question)}
+                >
+                  {prompt.label}
+                </button>
+              </li>
+            ),
+          )}
+        </ul>
+        {message ? (
+          <div className="step-stuck-agent">
+            <p>{message.to}</p>
+            <div className="step-stuck-copy">
+              <code>{message.text}</code>
+              <button
+                type="button"
+                className="step-stuck-prompt"
+                onClick={(): void => copy(message.text)}
+              >
+                {copied === "copied" ? (
+                  <CheckIcon aria-hidden="true" />
+                ) : (
+                  <CopyIcon aria-hidden="true" />
+                )}
+                {copied === "copied" ? "Copied" : "Copy"}
+              </button>
+            </div>
+            <span className="sr-only" role="status">
+              {copied === "copied" ? "Message copied." : ""}
+              {copied === "failed" ? "Copy did not work. Select the text." : ""}
+            </span>
+          </div>
+        ) : null}
+      </div>
+    </details>
+  );
+}
+
 /** Ask about the current step. The conversation docks beside the step, or fills the screen on a phone. */
 export function StepAsk({
   step,
   checked,
   choices,
+  progressText,
+  answers,
+  stuckMessage,
   onProgress,
 }: StepAskProps): ReactElement {
   const checkedRef = useRef(checked);
   checkedRef.current = checked;
+  const progressTextRef = useRef(progressText);
+  progressTextRef.current = progressText;
+  const answersRef = useRef(answers);
+  answersRef.current = answers;
   const choicesRef = useRef(choices);
   choicesRef.current = choices;
   const onProgressRef = useRef(onProgress);
@@ -349,7 +439,10 @@ export function StepAsk({
       createStepAsk({
         step: step.key,
         progress: (): string =>
+          progressTextRef.current ??
           stepAskProgress(checkedRef.current, choicesRef.current),
+        answers: (): Readonly<Record<string, string>> | undefined =>
+          answersRef.current,
         onChange: (next: StepAskSnapshot): void => {
           if (mounted.current) setSnapshot(next);
         },
@@ -514,6 +607,7 @@ export function StepAsk({
           )}
         </button>
       )}
+      {!open && <StuckHelp step={step} message={stuckMessage} onAsk={ask} />}
       {panel && mainSlot ? createPortal(panel, mainSlot) : panel}
       {!panelLayout && open && (
         <Modal
@@ -549,7 +643,7 @@ function Conversation({
   onKeyDown,
   onRetry,
 }: {
-  readonly step: Step;
+  readonly step: AskStep;
   readonly snapshot: StepAskSnapshot;
   readonly started: boolean;
   readonly suggestions: readonly string[];

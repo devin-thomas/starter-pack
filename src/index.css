@@ -1269,7 +1269,8 @@ a.skill-card {
   overflow-wrap: anywhere;
   font-size: 14px;
 }
-.skill-install .muted code {
+.skill-install .muted code,
+.workspace-main :not(pre) > code {
   overflow-wrap: anywhere;
 }
 a.skill-card:hover {
@@ -3005,7 +3006,7 @@ a.skill-card:hover {
 }
 
 @layer components {
-  /* Keeps the centred column every home block shares; a zero side margin
+  /* Keeps the centered column every home block shares; a zero side margin
      put the buttons at the page edge on windows wider than the column. */
   .workspace-main > .home-start-actions {
     margin: 24px auto 32px;
@@ -3056,7 +3057,7 @@ a.skill-card:hover {
   }
 }
 @layer components {
-  /* A link inside running text is underlined so it never relies on colour. */
+  /* A link inside running text is underlined so it never relies on color. */
   :where(p, li) > a:not([class]) {
     text-decoration-line: underline;
     text-decoration-color: var(--line-strong);
@@ -3163,7 +3164,7 @@ a.skill-card:hover {
   }
 }
 @layer components {
-  /* Company and app logos side by side, so either one is recognised. */
+  /* Company and app logos side by side, so either one is recognized. */
   .subscription-marks {
     display: inline-flex;
     align-items: center;
@@ -3449,6 +3450,48 @@ a.skill-card:hover {
     color: var(--text-soft);
     font-size: 15px;
   }
+  .finish-offer {
+    display: grid;
+    gap: 12px;
+    margin-top: 40px;
+    padding: 20px;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    background: var(--card);
+    animation: finish-offer-in 300ms ease-out both;
+  }
+  .finish-offer-head {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+  .finish-offer h2,
+  .finish-offer p {
+    margin: 0;
+  }
+  .finish-offer h2 {
+    font-size: 18px;
+    font-weight: 600;
+  }
+  .finish-offer p {
+    color: var(--text-soft);
+    font-size: 15px;
+  }
+  .finish-offer .finish-offer-action {
+    justify-self: start;
+    min-height: 44px;
+  }
+  @keyframes finish-offer-in {
+    from {
+      opacity: 0;
+      transform: translateY(6px);
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .finish-offer {
+      animation: none;
+    }
+  }
   .grad-steps {
     display: grid;
     gap: 16px;
@@ -3543,5 +3586,190 @@ a.skill-card:hover {
     width: 100%;
     height: 100%;
     pointer-events: none;
+  }
+}
+
+@layer components {
+  /* Phases 2 and 3: the Phase 1 step card with typed blocks. One question at
+     a time, numbered actions, and words or commands to copy. */
+  .phase-body {
+    gap: 20px;
+  }
+  .phase-question {
+    margin-top: 0;
+  }
+  .phase-question-text {
+    grid-column: 1 / -1;
+    margin-bottom: 4px;
+    padding: 0;
+    font-size: 17px;
+    font-weight: 600;
+  }
+  .phase-option-detail {
+    display: block;
+    margin-top: 2px;
+    color: var(--text-soft);
+    font-size: 14px;
+    font-weight: 400;
+    line-height: 1.35;
+  }
+  .phase-actions,
+  .phase-tools,
+  .phase-examples {
+    display: grid;
+    gap: 10px;
+    padding: 16px;
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    background: var(--surface);
+    min-width: 0;
+  }
+  .phase-actions h2,
+  .phase-tools h2,
+  .phase-examples h2 {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin: 0;
+    font-size: 17px;
+    font-weight: 600;
+  }
+  .phase-actions .app-how {
+    gap: 10px;
+  }
+  .phase-actions .app-how li > span:first-child {
+    margin-right: 4px;
+  }
+  .phase-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    white-space: nowrap;
+  }
+  .phase-say {
+    display: grid;
+    gap: 6px;
+    min-width: 0;
+  }
+  .phase-say-to {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    margin: 0;
+    font-size: 15px;
+    font-weight: 600;
+  }
+  .phase-copy {
+    display: flex;
+    align-items: flex-start;
+    gap: 8px;
+    margin-top: 6px;
+    min-width: 0;
+  }
+  .phase-copy code {
+    flex: 1 1 auto;
+    min-width: 0;
+    padding: 10px 12px;
+    border: 1px solid var(--line-strong);
+    border-radius: 8px;
+    background: var(--surface-soft);
+    font: 14px/1.45 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+  }
+  .phase-copy-button {
+    display: inline-flex;
+    flex: none;
+    align-items: center;
+    gap: 6px;
+    min-height: 44px;
+    padding: 0 12px;
+    border: 1px solid var(--line-strong);
+    border-radius: 8px;
+    background: var(--surface);
+    color: var(--text);
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+  }
+  .phase-copy-button:hover {
+    border-color: var(--brand);
+  }
+  .phase-copy-button:focus-visible {
+    outline: 2px solid var(--brand);
+    outline-offset: 2px;
+  }
+  .phase-tools ul,
+  .phase-examples ul {
+    display: grid;
+    gap: 10px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .phase-tools li {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    font-size: 15px;
+    line-height: 1.45;
+  }
+  .phase-tools li strong {
+    display: block;
+  }
+  .phase-tools li > span:last-child {
+    color: var(--text-soft);
+  }
+  .phase-tools li strong {
+    color: var(--text);
+  }
+  .phase-examples li {
+    display: grid;
+    gap: 2px;
+    font-size: 15px;
+    line-height: 1.45;
+  }
+  .phase-examples li > span {
+    color: var(--text-soft);
+  }
+  .phase-note {
+    display: block;
+  }
+  .phase-guided-start {
+    margin: 16px 0 0;
+  }
+  @media (max-width: 560px) {
+    .phase-copy {
+      flex-direction: column;
+    }
+    .phase-copy-button {
+      align-self: flex-start;
+    }
+  }
+}
+
+@layer components {
+  .phase-source {
+    margin: -4px 0 0;
+    font-size: 14px;
+  }
+}
+
+@layer components {
+  .phase-examples li {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+  }
+  .phase-examples li > div {
+    display: grid;
+    gap: 2px;
+  }
+  .phase-examples li > div > span {
+    color: var(--text-soft);
+  }
+  .phase-examples .phase-example-story {
+    color: var(--text);
+    font-size: 14px;
   }
 }

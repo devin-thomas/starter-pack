@@ -216,8 +216,8 @@ export const guidedPhases: readonly GuidedPhaseDefinition[] = [
       },
       {
         key: "plan",
-        label: "Plan the change",
-        startsAt: "plan-the-smallest-agent-facing-change",
+        label: "Plan it",
+        startsAt: "plan-it-with-your-agent",
         requirements: [],
       },
       {

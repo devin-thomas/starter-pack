@@ -142,6 +142,24 @@ export type Step = {
   readonly optional?: true;
 };
 
+/** What Starter Bot needs from a step of any phase. */
+export type AskStep = {
+  readonly key: string;
+  readonly title: string;
+  readonly suggestions: readonly string[];
+};
+
+/** What the chat prompt needs from a step of any phase. */
+export type PromptStep = AskStep & {
+  readonly what: string;
+  readonly why: string;
+  readonly checks: readonly Check[];
+  readonly guideAnchor: string;
+  readonly optional?: true;
+  /** The phase whose classic guide holds guideAnchor; 1 when absent. */
+  readonly phase?: 1 | 2 | 3;
+};
+
 export const whatWhyLimit = 140;
 export const suggestionLimit = 3;
 

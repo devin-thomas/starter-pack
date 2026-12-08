@@ -331,11 +331,10 @@ function ChecklistRail({
       </section>
       <section className="guided-saved">
         <p>
-          <Icon name="shield-check" size={17} />
+          <Icon name="check" size={17} />
           <span>
-            Your place and checks stay in this browser
-            {time ? `, saved ${time}` : ""}. Nothing is sent anywhere, and your
-            agent’s progress file is still your record.
+            Saved in this browser{time ? ` at ${time}` : ""}. Your agent’s
+            progress file is your record.
           </span>
         </p>
         <button type="button" className="guided-reset" onClick={onReset}>

@@ -362,3 +362,47 @@ test("update_progress stops after four tool turns", { timeout: 60_000 }, async (
   assert.equal(mine.length, chatMaxToolTurns);
   assert.equal(text.match(/"type":"progress"/g)?.length, chatMaxToolTurns);
 });
+
+test("a Phase 2 step is grounded in its guide and in the page the learner's answers show", { timeout: 60_000 }, async () => {
+  const worker = await ready;
+  const content = "How do I reach my agent from my phone?";
+  const response = await send(
+    worker,
+    {
+      step: "phone-control",
+      progress: "Phase 2. Agent: Antigravity. No checks done yet.",
+      messages: [{ role: "user", content }],
+      answers: { agent: "antigravity", computer: "windows", phone: "iphone" },
+    },
+    { "CF-Connecting-IP": "192.0.2.41" },
+  );
+  assert.equal(response.status, 200);
+  await response.text();
+  const seen = calls.find((call) => JSON.stringify(call.body).includes(content));
+  assert.ok(seen, "the stub received the Phase 2 question");
+  const grounded = systemText((seen.body as { system?: unknown }).system);
+  assert.match(grounded, /Current step: Phase 2, Talk to your agent from your phone/);
+  assert.match(grounded, /\/phases\/2#connect-and-exchange-a-file/);
+  assert.match(grounded, /What the learner's page shows/);
+  assert.match(grounded, /antigravity\.google\.com/, "the page text is the Antigravity route");
+  const blocks = (seen.body as { system?: { text?: string; cache_control?: unknown }[] }).system ?? [];
+  const cached = blocks.filter((block) => block.cache_control !== undefined);
+  assert.equal((cached[0]?.text ?? "").includes("antigravity.google.com/docs/remote-control"), false, "answers stay out of the cached block");
+});
+
+test("unknown Phase 2 answers are rejected", { timeout: 60_000 }, async () => {
+  const worker = await ready;
+  for (const answers of [{ agent: "hal-9000" }, { favorite: "yes" }, "agent=codex"]) {
+    const response = await send(
+      worker,
+      {
+        step: "computer-agent",
+        progress: "",
+        messages: [{ role: "user", content: "Which agent?" }],
+        answers,
+      },
+      { "CF-Connecting-IP": "192.0.2.42" },
+    );
+    assert.equal(response.status, 400, JSON.stringify(answers));
+  }
+});
