@@ -3773,3 +3773,70 @@ a.skill-card:hover {
     font-size: 14px;
   }
 }
+/* Analytics consent bar, matching uppercut-labs.com's. A fixed overlay, so it never moves the page. */
+.analytics-choice {
+  position: fixed;
+  inset: auto 20px 20px;
+  z-index: 100;
+  max-width: 660px;
+  margin-inline: auto;
+  padding: 20px;
+  border: 1px solid #4b5563;
+  border-radius: 12px;
+  background: #161b22;
+  color: #f3f4f6;
+  box-shadow: 0 12px 40px #0008;
+  font: 15px/1.5 "Geist Variable", sans-serif;
+}
+.analytics-choice p {
+  margin: 0 0 16px;
+}
+.analytics-choice a {
+  color: inherit;
+  text-decoration: underline;
+}
+.analytics-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+.analytics-actions button {
+  padding: 10px 16px;
+  border: 1px solid #667080;
+  border-radius: 6px;
+  background: #242c38;
+  color: #f3f4f6;
+  font: inherit;
+  cursor: pointer;
+}
+.analytics-actions button:hover {
+  background: #364153;
+}
+.site-footer .analytics-settings {
+  display: inline-flex;
+  align-items: center;
+  min-height: 24px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+}
+.site-footer .analytics-settings:hover {
+  color: var(--text);
+  text-decoration-line: underline;
+  text-decoration-color: var(--line-strong);
+  text-underline-offset: 3px;
+}
+.analytics-choice button:focus-visible,
+.analytics-settings:focus-visible {
+  outline: 2px solid #93c5fd;
+  outline-offset: 4px;
+}
+@media (max-width: 600px) {
+  .analytics-choice {
+    inset: auto 12px 12px;
+    padding: 16px;
+  }
+}

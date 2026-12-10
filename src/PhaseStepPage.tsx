@@ -10,6 +10,7 @@ import { harnesses, starterPackMark, type BrandId, type Check } from "./flow";
 import type { FlowState, HarnessId } from "./flow";
 import { BrandIcon, Icon, isBrandName } from "./Icons";
 import { FinishOffer } from "./FinishOffer";
+import { trackPhaseFinish } from "./analytics-progress";
 import { StepAsk } from "./StepAsk";
 import { StepMotionCard, isPlainClick } from "./StepPage";
 import { GraduationConfetti } from "./AppSteps";
@@ -801,6 +802,9 @@ export function PhaseFinishPage({
   useEffect((): void => {
     if (focusHeading) headingRef.current?.focus({ preventScroll: true });
   }, [focusHeading, gate.complete]);
+  useEffect((): void => {
+    if (gate.complete) trackPhaseFinish(phase);
+  }, [gate.complete, phase]);
   const agent: HarnessId | undefined = phaseAgent(context);
   const link = state.links[phase === 2 ? "project-url" : "p3-url"];
   const idea: string | undefined =

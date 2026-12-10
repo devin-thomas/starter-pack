@@ -8,6 +8,7 @@ import {
 } from "./phase-flow";
 import type { PhaseEvent, PhasesState } from "./phase-flow";
 import { phaseSteps } from "./phase-steps";
+import { trackPhaseEvent } from "./analytics-progress";
 
 function defaultStorage(): StorageLike | null {
   try {
@@ -66,6 +67,7 @@ export function usePhaseStore(): PhaseStore {
       writePhasesState(next);
       return next;
     });
+    trackPhaseEvent(event);
   }, []);
   return { loaded, state, dispatch };
 }

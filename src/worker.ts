@@ -8,6 +8,8 @@ import {
 import { chatPath, handleChat, type ChatEnv } from "./chat";
 import { handleMcp, mcpPath } from "./mcp";
 import { handleOAuth } from "./oauth";
+import { analyticsHost } from "./analytics-config";
+import { posthogUpstream, routePosthog } from "./posthog-proxy";
 
 type LimitRequest = { readonly key: string };
 type LimitResult = { readonly success: boolean };
@@ -484,6 +486,11 @@ export default {
 
 function handleRequest(request: Request, env: FeedbackEnv): Promise<Response> {
   let url: URL = new URL(request.url);
+  if (analyticsHost(url.hostname) && posthogUpstream(url) !== null)
+    return routePosthog(request).then(
+      (response: Response | null): Response =>
+        response ?? reply(404, "Not found."),
+    );
   if (url.pathname === "/api/feedback") return handleFeedback(request, env);
   if (url.pathname === chatPath) return handleChat(request, env);
   if (url.pathname === mcpPath) return handleMcp(request, env);

@@ -1,3 +1,4 @@
+import { trackOption } from "./analytics-progress";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import type {
   ChangeEvent,
@@ -885,11 +886,16 @@ function ResumeProgress({
         <a
           className={cn(buttonVariants({ size: "lg" }), "primary-action")}
           href={firstStepHref}
+          onClick={(): void => trackOption("start_path", "get_started")}
         >
           Get Started
           <Icon name="arrow-right" size={16} />
         </a>
-        <a className="text-link guided-browse" href="/guide">
+        <a
+          className="text-link guided-browse"
+          href="/guide"
+          onClick={(): void => trackOption("start_path", "browse_guide")}
+        >
           <Icon name="book-open" size={16} />
           Browse the guide
         </a>
@@ -897,7 +903,10 @@ function ResumeProgress({
           className="text-link guided-browse"
           href="#already-started"
           aria-expanded={open}
-          onClick={(): void => setOpen(true)}
+          onClick={(): void => {
+            setOpen(true);
+            trackOption("start_path", "already_started");
+          }}
         >
           <Icon name="file-json" size={16} />
           Already started?

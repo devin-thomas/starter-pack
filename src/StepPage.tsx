@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import type { ChangeEvent, MouseEvent, ReactElement, ReactNode } from "react";
 import { motion, useReducedMotion } from "motion/react";
+import { trackPhaseFinish } from "./analytics-progress";
 import {
   aiAppLabels,
   harnesses,
@@ -539,6 +540,9 @@ export function StepFinishPage({
   useEffect((): void => {
     if (focusHeading) headingRef.current?.focus({ preventScroll: true });
   }, [focusHeading, gate.complete]);
+  useEffect((): void => {
+    if (gate.complete) trackPhaseFinish(1);
+  }, [gate.complete]);
 
   const fileText =
     gate.complete && stamp

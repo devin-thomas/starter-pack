@@ -1,3 +1,4 @@
+import { trackOption } from "./analytics-progress";
 import { useCallback, useEffect, useId, useRef, useState } from "react";
 import type { FormEvent, KeyboardEvent, ReactElement, RefObject } from "react";
 import { createPortal } from "react-dom";
@@ -152,6 +153,7 @@ function AnswerActions({
 
   async function rate(next: Rating): Promise<void> {
     if (rating.kind === "sending" || rating.kind === "sent") return;
+    trackOption("starter_bot_rating", next, { step: step.key });
     if (!key.current) key.current = crypto.randomUUID();
     setRating({ kind: "sending", rating: next });
     const verdict: string = next === "helpful" ? "helpful" : "not helpful";
