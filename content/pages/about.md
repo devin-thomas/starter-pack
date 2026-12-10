@@ -10,7 +10,9 @@ Starter Pack for Agentic Development brings my current recommendations and a pra
 
 There is no Starter Pack profile or progress dashboard. Your agent keeps progress in files you control. During Phase 2 setup, it saves that progress to your own private GitHub repository as soon as GitHub access is ready, before you plan your project. Keep passwords, access tokens, and other secrets out of those files.
 
-This site uses aggregate analytics.
+Analytics on this site is optional and off until you choose. If you click "Accept" on the cookie bar at the bottom of the page, the site loads PostHog to see how far learners get through Starter Pack and which options they pick: the pages and steps you open, the phases you start and finish, the furthest step you reach, the choices you select (such as which AI app, builder or path), and clicks on the Uppercut Labs session link. It also records session replays of how the pages are used with every form input masked. PostHog keeps an anonymous visitor ID in a first-party cookie and local storage (names starting with ph_). Events carry only the ids of steps and options, not your own words, project links or progress files, and page addresses are sent without query strings.
+
+Until you allow analytics, the site does not load PostHog or make analytics requests. "Decline" keeps it off. Your choice is saved in this browser. Use "Analytics preferences" in the footer to change it; declining after allowing stops PostHog, removes its cookies and stored data from this browser, and reloads the page. Analytics requests go through this site's own address to PostHog's United States cloud. Read [PostHog's privacy policy](https://posthog.com/privacy).
 
 ## Feedback and project stories
 

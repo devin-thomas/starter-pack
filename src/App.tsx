@@ -37,6 +37,8 @@ import { applyFlowEvent, phase1Steps, placePath, stepPath } from "./flow";
 import type { FlowEvent } from "./flow";
 import type { FlowState, Step } from "./flow";
 import { useFlowStore } from "./flow-store";
+import { trackAdvance, trackOption, trackPlace } from "./analytics-progress";
+import { AnalyticsSettings, ConsentBar } from "./ConsentBar";
 import { guidedPhase } from "./guided-steps";
 import type { GuidedPhaseDefinition } from "./guided-steps";
 import {
@@ -808,7 +810,12 @@ function SkillInstall({ entry }: SkillInstallProps): ReactElement {
                 (candidate: SkillHost): boolean =>
                   candidate === event.currentTarget.value,
               );
-              if (selected) setHost(selected);
+              if (selected) {
+                setHost(selected);
+                trackOption("skill_host", selected, {
+                  skill: entry.id,
+                });
+              }
             }}
           >
             {skillHosts.map(
@@ -1399,12 +1406,16 @@ export function App({ path, data }: AppProps): ReactElement {
     return (): void => window.removeEventListener("popstate", onPopState);
   }, []);
   const normalized: string = currentPath;
+  useEffect((): void => {
+    trackPlace(normalized, data.lessons);
+  }, [normalized, data.lessons]);
   const flowStore = useFlowStore();
   function navigateFlow(
     at: "start" | "finish" | Step["key"],
     direction: 1 | -1,
   ): void {
     const target: string = placePath(at);
+    if (direction === 1) trackAdvance(currentPath, target);
     flowStore.dispatch({ type: "visit", at });
     setTransition({ direction, focusHeading: true });
     if (typeof window !== "undefined")
@@ -1413,6 +1424,7 @@ export function App({ path, data }: AppProps): ReactElement {
   }
   function resumeFlow(state: FlowState): void {
     flowStore.replace(state);
+    trackOption("start_path", "resumed_progress");
     const target: string = placePath(state.at);
     setTransition({ direction: 1, focusHeading: true });
     if (typeof window !== "undefined")
@@ -1484,6 +1496,7 @@ export function App({ path, data }: AppProps): ReactElement {
     return phase === 2 ? "/start/finish" : phaseFinishPath(2);
   }
   function navigatePhase(target: string, direction: 1 | -1): void {
+    if (direction === 1) trackAdvance(currentPath, target);
     const match = /^\/phase-([23])\/([a-z0-9-]+)$/.exec(target);
     if (match)
       phaseStore.dispatch({
@@ -2208,9 +2221,11 @@ export function App({ path, data }: AppProps): ReactElement {
               <Icon name="download" size={13} />
               Download prompt (.txt)
             </a>
+            <AnalyticsSettings />
           </nav>
         </footer>
       )}
+      <ConsentBar />
     </div>
   );
 }

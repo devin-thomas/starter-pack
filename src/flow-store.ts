@@ -8,6 +8,7 @@ import {
   v1GuideStorageKey,
 } from "./flow";
 import type { FlowEvent, FlowState, Step } from "./flow";
+import { trackFlowEvent } from "./analytics-progress";
 
 export type StorageLike = {
   getItem(key: string): string | null;
@@ -77,6 +78,7 @@ export function useFlowStore(): FlowStore {
       writeFlowState(next);
       return next;
     });
+    trackFlowEvent(event);
   }, []);
 
   const replace = useCallback((next: FlowState): void => {

@@ -2,6 +2,7 @@ import type { ReactElement } from "react";
 import { buttonVariants } from "@/components/ui/button";
 import { Icon } from "./Icons";
 import { cn } from "@/lib/utils";
+import { track } from "./analytics";
 
 /**
  * The one Uppercut Labs card, shown only when all of Starter Pack is done (the
@@ -38,6 +39,11 @@ export function FinishOffer(): ReactElement {
         href={finishOffer.href}
         target="_blank"
         rel="noopener"
+        onClick={(): void =>
+          // No sendBeacon: WebKit reports a queued beacon that it then never sends (iPhone runs
+          // showed no starter_upsell_clicked). A new tab keeps this page open, so fetch is fine.
+          track("starter_upsell_clicked", { phase: 3, ref: "starter-finish" })
+        }
       >
         {finishOffer.action}
         <Icon name="arrow-right" size={16} />
