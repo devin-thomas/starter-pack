@@ -136,7 +136,7 @@ test("host allowlist: the Starter Pack host and the named preview Worker only", 
     assert.equal(analyticsHost(host), false, host);
 });
 
-test("nothing loads or is captured before a choice, after No thanks, or off the allowed hosts", async (): Promise<void> => {
+test("nothing loads or is captured before a choice, after Decline, or off the allowed hosts", async (): Promise<void> => {
   for (const [host, saved] of [["starter.uppercut-labs.com", undefined], ["starter.uppercut-labs.com", "denied"], ["127.0.0.1", "granted"]] as const) {
     const visit = page(host, saved);
     startAnalytics();
@@ -320,7 +320,7 @@ test("the Worker only proxies /ingest on the analytics hosts", async (): Promise
 
 test("the about page describes PostHog, replay, opt-in and how to change it", async (): Promise<void> => {
   const about = await readFile("content/pages/about.md", "utf8");
-  for (const phrase of ["PostHog", "Allow analytics", "session replays", "masked", "Analytics preferences", "furthest step", "No thanks"])
+  for (const phrase of ["PostHog", "Accept", "session replays", "masked", "Analytics preferences", "furthest step", "Decline"])
     assert.ok(about.includes(phrase), phrase);
   assert.ok(!about.includes("aggregate analytics"));
 });

@@ -12,8 +12,9 @@ import {
 const openEvent: string = "starter:analytics-preferences";
 
 /**
- * The analytics choice, styled like uppercut-labs.com's. It is a fixed overlay at the bottom
- * of the window, so showing or hiding it never moves the page.
+ * The analytics choice: one short line, a Privacy link and two equal-size buttons in a slim bar
+ * docked to the bottom of the window. It is a fixed overlay, so showing or hiding it never moves the page.
+ * What is collected is written on the Privacy page the link opens, not on the bar.
  */
 export function ConsentBar(): ReactElement | null {
   const [open, setOpen] = useState<boolean>(false);
@@ -36,28 +37,26 @@ export function ConsentBar(): ReactElement | null {
   }, []);
   if (!open) return null;
   return (
-    <section className="analytics-choice" aria-label="Analytics preferences">
+    <section className="analytics-choice" aria-label="Cookie preferences">
       <p>
-        Allow analytics cookies? We use PostHog to see how far people get
-        through Starter Pack and which options they pick, including session
-        replays with form inputs masked.{" "}
+        We use cookies to improve this site.{" "}
         <a href="/about#privacy-and-your-progress">Privacy</a>
       </p>
       <div className="analytics-actions">
+        <button
+          type="button"
+          data-analytics-decline
+          onClick={(): void => chooseAnalytics("denied")}
+        >
+          Decline
+        </button>
         <button
           ref={allowRef}
           type="button"
           data-analytics-allow
           onClick={(): void => chooseAnalytics("granted")}
         >
-          Allow analytics
-        </button>
-        <button
-          type="button"
-          data-analytics-decline
-          onClick={(): void => chooseAnalytics("denied")}
-        >
-          No thanks
+          Accept
         </button>
       </div>
     </section>

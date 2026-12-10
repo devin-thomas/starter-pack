@@ -3,7 +3,7 @@ import { analyticsConfig, analyticsHost } from "./analytics-config";
 import { cleanUrlProperties } from "./analytics-url";
 
 // Optional PostHog analytics. Nothing loads or reaches /ingest until the visitor clicks
-// "Allow analytics" on the consent bar; "No thanks" or no choice means nothing is captured.
+// "Accept" on the consent bar; "Decline" or no choice means nothing is captured.
 
 export type ConsentChoice = "granted" | "denied";
 export type EventProperties = Readonly<
