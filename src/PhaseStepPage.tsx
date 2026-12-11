@@ -63,7 +63,7 @@ export function Mark({
     return (
       <img
         className="brand-icon"
-        src="/uppercut-labs-logo.png"
+        src="/starter-logo.png"
         alt=""
         width={size}
         height={size}

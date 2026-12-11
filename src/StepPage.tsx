@@ -244,12 +244,7 @@ export function StepPage({
           (mark: BrandId): ReactElement => (
             <span className="step-mark-tile" key={mark}>
               {mark === starterPackMark ? (
-                <img
-                  src="/uppercut-labs-logo.png"
-                  alt=""
-                  width="48"
-                  height="48"
-                />
+                <img src="/starter-logo.png" alt="" width="48" height="48" />
               ) : isBrandName(mark) ? (
                 <BrandIcon name={mark} size={48} />
               ) : (

@@ -1731,7 +1731,7 @@ export function App({ path, data }: AppProps): ReactElement {
       <header className="brand-header">
         <div className="brand">
           <a className="brand-mark" href="/" aria-label="Starter Pack home">
-            <img src="/uppercut-labs-logo.png" alt="" width="32" height="32" />
+            <img src="/starter-logo.png" alt="" width="32" height="32" />
           </a>
           <div className="brand-wordmark">
             <a className="brand-name" href="/">
