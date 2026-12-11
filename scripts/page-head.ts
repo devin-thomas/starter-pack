@@ -72,7 +72,7 @@ export function addPageHead(template: string, route: string, data: SiteData) {
     `<meta property="og:description" content="${content}" />`,
     `<meta property="og:type" content="${article ? "article" : "website"}" />`,
     `<meta property="og:url" content="${url}" />`,
-    `<meta property="og:image" content="${origin}/uppercut-labs-logo.png" />`,
+    `<meta property="og:image" content="${origin}/starter-logo.png" />`,
     `<script type="application/ld+json">${JSON.stringify(entity).replace(/</g, "\\u003c")}</script>`,
   ].join("\n");
   return template
