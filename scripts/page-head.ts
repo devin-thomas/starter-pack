@@ -1,5 +1,9 @@
 import { spawnSync } from "node:child_process";
 import type { SiteData } from "../src/site-data";
+import {
+  claudeApiUsagePageDescription,
+  claudeApiUsagePageTitle,
+} from "../src/claude-api-usage-seo";
 import { pageEntry } from "../src/skill-catalog";
 import { phase1Steps, stepPath } from "../src/flow";
 import { phasePath } from "../src/phase-flow";
@@ -37,6 +41,46 @@ function escapeHtml(value: string) {
   return value.replace(/&/g, "&amp;").replace(/"/g, "&quot;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
 }
 
+function decodeVisible(html: string) {
+  return html
+    .replace(/<[^>]+>/g, "")
+    .replace(/&nbsp;/g, " ")
+    .replace(/&amp;/g, "&")
+    .replace(/&quot;/g, '"')
+    .replace(/&#(?:39|x27);|&apos;/gi, "'")
+    .replace(/&lt;/g, "<")
+    .replace(/&gt;/g, ">")
+    .replace(/&#(\d+);/g, (_match, digits: string) => String.fromCodePoint(Number(digits)))
+    .replace(/&#x([0-9a-f]+);/gi, (_match, hex: string) => String.fromCodePoint(Number.parseInt(hex, 16)))
+    .replace(/\s+/g, " ")
+    .trim();
+}
+
+// The visible FAQ and this JSON-LD both come from content/pages/guide.md, after
+// the same prose render, so the curly apostrophes cannot drift apart.
+function faqPageJsonLd(guideHtml: string) {
+  const heading = /<h2\b[^>]*>[\s\S]*?Frequently asked questions[\s\S]*?<\/h2>/.exec(guideHtml);
+  if (!heading) throw new Error("Guide page is missing Frequently asked questions");
+  const after = guideHtml.slice(heading.index + heading[0].length);
+  const nextHeading = /<h2\b/.exec(after);
+  const section = nextHeading ? after.slice(0, nextHeading.index) : after;
+  const pairs = [...section.matchAll(/<h3\b[^>]*>([\s\S]*?)<\/h3>\s*<p>([\s\S]*?)<\/p>/g)];
+  if (pairs.length !== 4) throw new Error(`Guide FAQ should have 4 questions, found ${pairs.length}`);
+  const entity = {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    mainEntity: pairs.map((match) => ({
+      "@type": "Question",
+      name: decodeVisible(match[1] ?? ""),
+      acceptedAnswer: {
+        "@type": "Answer",
+        text: decodeVisible(match[2] ?? ""),
+      },
+    })),
+  };
+  return JSON.stringify(entity).replace(/</g, "\\u003c");
+}
+
 export function addPageHead(template: string, route: string, data: SiteData) {
   const phase = data.phases.find(item => route === `/phases/${item.order}`);
   const step = phase1Steps.find(item => route === stepPath(item.key)) ?? phaseSteps.find(item => route === phasePath(item.phase, item.key));
@@ -44,8 +88,12 @@ export function addPageHead(template: string, route: string, data: SiteData) {
   const skill = route.startsWith("/skills/") ? pageEntry(data.skills.manifest, route.slice("/skills/".length)) : undefined;
   const lesson = data.lessons.find(item => route === item.route);
   const page = pages[route];
-  const title = guide ? `${guide.title} Style Guide` : step?.title ?? phase?.title ?? lesson?.title ?? skill?.title ?? page?.[0];
-  const description = guide?.humanSummary ?? (step ? `${step.what} ${step.why}` : undefined) ?? phase?.summary ?? lesson?.summary ?? skill?.summary ?? page?.[1];
+  const searchOverride =
+    route === "/skills/claude-api-usage"
+      ? { title: claudeApiUsagePageTitle, description: claudeApiUsagePageDescription }
+      : undefined;
+  const title = searchOverride?.title ?? (guide ? `${guide.title} Style Guide` : step?.title ?? phase?.title ?? lesson?.title ?? skill?.title ?? page?.[0]);
+  const description = searchOverride?.description ?? guide?.humanSummary ?? (step ? `${step.what} ${step.why}` : undefined) ?? phase?.summary ?? lesson?.summary ?? skill?.summary ?? page?.[1];
   if (!title || !description) throw new Error(`Missing page metadata for ${route}`);
   const updated = guide?.updated ?? phase?.updated ?? lesson?.updated ?? (skill && data.skills.lessons[skill.id]?.updated);
   const dateModified = updated ? new Date(updated).toISOString().slice(0, 10) : step ? sourceDate(["src/flow.ts", "src/phase-steps.ts"]) : page ? sourceDate(page.slice(2)) : skill ? sourceDate(["content/skills/catalog.generated.json"]) : undefined;
@@ -61,7 +109,9 @@ export function addPageHead(template: string, route: string, data: SiteData) {
     url,
     dateModified,
   };
-  const fullTitle = escapeHtml(`${title}${skill ? " skill" : ""} | Uppercut Labs`);
+  // This one page keeps the search wording in the title. Every other skill page
+  // still uses the " skill | Uppercut Labs" suffix.
+  const fullTitle = escapeHtml(searchOverride ? searchOverride.title : `${title}${skill ? " skill" : ""} | Uppercut Labs`);
   const content = escapeHtml(description);
   const head = [
     `<link rel="canonical" href="${url}" />`,
@@ -74,6 +124,7 @@ export function addPageHead(template: string, route: string, data: SiteData) {
     `<meta property="og:url" content="${url}" />`,
     `<meta property="og:image" content="${origin}/starter-logo.png" />`,
     `<script type="application/ld+json">${JSON.stringify(entity).replace(/</g, "\\u003c")}</script>`,
+    ...(route === "/guide" ? [`<script type="application/ld+json">${faqPageJsonLd(data.pages.guide)}</script>`] : []),
   ].join("\n");
   return template
     .replace("<title>Starter Pack | Uppercut Labs</title>", () => `<title>${fullTitle}</title>`)
