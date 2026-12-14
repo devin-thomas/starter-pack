@@ -76,6 +76,7 @@ export type {
 } from "./site-data";
 import { buttonVariants } from "@/components/ui/button";
 import { SiteMenu, ThemeToggle } from "./SiteMenu";
+import { claudeApiUsagePageTitle } from "./claude-api-usage-seo";
 import { curly } from "./typography";
 import { cn } from "@/lib/utils";
 
@@ -968,7 +969,14 @@ function SkillPage({
 
   return (
     <>
-      <PageHeading title={entry.title} description={curly(entry.summary)} />
+      <PageHeading
+        title={
+          entry.id === "claude-api-usage"
+            ? claudeApiUsagePageTitle
+            : entry.title
+        }
+        description={curly(entry.summary)}
+      />
       {entry.kind === "retired" && entry.product && (
         <p className="muted" role="note">
           {`${entry.id} left the Uppercut Labs skills catalog in ${entry.retiredIn}. It ships with ${entry.product.title}, which is where to get it now.`}
@@ -1143,6 +1151,16 @@ function SkillsHub({ skills, packages }: SkillsHubProps): ReactElement {
         (cat: string): ReactElement => (
           <section key={cat} className="content-section">
             <h2>{categoryLabels[cat] || cat}</h2>
+            {cat === "specialized" && (
+              <p>
+                Checking your Claude API bill? Read{" "}
+                <a href="/skills/claude-api-usage">
+                  how to check and reduce Claude API usage with prompt caching,
+                  the Batch API and model choice
+                </a>
+                .
+              </p>
+            )}
             <div className="recommendation-list">
               {listed
                 .filter((s: SkillEntry): boolean => s.category === cat)
@@ -2056,6 +2074,13 @@ export function App({ path, data }: AppProps): ReactElement {
                       go to the starting prompt
                     </a>
                     .
+                  </p>
+                  <p>
+                    Building on the Claude API? See{" "}
+                    <a href="/skills/claude-api-usage">
+                      how to check and reduce Claude API usage
+                    </a>
+                    : prompt caching, the Batch API, model choice and effort.
                   </p>
                   <p className="muted">
                     Addresses are selectable text. On iPhone, touch and hold an

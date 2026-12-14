@@ -72,3 +72,21 @@ Phase 1 deployment is [extra credit](/phases/1#extra-credit-put-your-app-online)
 ## What is available now
 
 Phases 1 and 2 set you up and put a real project online. Phase 3, Make It Agent Native, completes the course: give software you made an interface an agent can use, and prove it with a real client. Ask your agent for more depth whenever you want it.
+
+## Frequently asked questions
+
+### Do I need to know how to code?
+
+The guide does not ask you to write code yourself. You do not need to learn every tool before making something, and you do not need to copy every command from this guide or maintain the plan by hand. Your part is to choose what you want, review consequential changes, sign in to your accounts, and try the app's main action.
+
+### Which AI agent should I use?
+
+The starting prompt lists Claude, Grok Bot, Antigravity and ChatGPT as supported chat agents. On a computer, the guide describes building with Codex. You can keep another supported agent if that already works for you.
+
+### Do I need a computer to start?
+
+No. Phase 1 says a phone is enough to begin. In Phase 2 you set up your computer, shape a real idea, build it, and put it online.
+
+### How do I pick up where I left off?
+
+Attach your saved progress file, or paste your saved progress text, into your agent when you return. Tell it what you have done and ask for clarification whenever you need it.
