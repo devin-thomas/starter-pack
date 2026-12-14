@@ -12,6 +12,9 @@ test("every indexable reading route has one new canonical, sitemap entry and exa
   const locations = [...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map(match => match[1]);
   assert.equal(new Set(locations).size, locations.length, "no duplicate sitemap entries");
   assert.deepEqual(new Set(locations), new Set(routes.map(route => origins.canonicalOrigin + route)));
+  for (const path of ["/skills/task-execution-prompt/current/SKILL.md", "/prompts/get-started.txt", "/agent/start.md", "/setup/codex-readiness.md", "/skills/task-execution-prompt.md"])
+    assert.equal(locations.includes(origins.canonicalOrigin + path), false, path);
+  for (const location of locations) assert.doesNotMatch(new URL(location).pathname, /\.(md|txt|json|html)$/i, location);
   for (const route of routes) {
     const html = await readFile(route === "/" ? "dist/index.html" : `dist${route}.html`, "utf8");
     const canonicals = [...html.matchAll(/<link rel="canonical" href="([^"]+)"/g)].map(match => match[1]);

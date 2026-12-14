@@ -7,6 +7,7 @@ import { readFile } from "node:fs/promises";
 import { validCatalog } from "../src/workbench/model";
 import { parseRegistry } from "../src/workbench/registry";
 import { assertSameAgentCatalog } from "./deployment-catalog";
+import { rawCanonicalRoute } from "../src/page-routes";
 import siteOrigins from "../src/site-origin.json";
 import { assertPinnedBytes } from "./migration-contract";
 import baseline from "./fixtures/pre-domain-migration-releases.json";
@@ -111,6 +112,16 @@ const packet = await read("/agent/phase-1-packet.txt", /text\/plain/);
 if (packet !== await readFile("dist/agent/phase-1-packet.txt", "utf8")) throw new Error("Instruction packet differs from the built curriculum.");
 for (const route of ["/prompts/get-started.txt", "/agent/start.md", "/agent/resource-links.md", "/skills/starter-pack/current/SKILL.md", "/style/TypeScript.md", "/style/Godot.md", "/style/Kotlin.md", "/style/React-TypeScript.md", "/style/Python.md", "/style/Swift-SwiftUI.md", "/style/JavaScript.md", "/style/Dart-Flutter.md", "/style/Rust.md"])
   if (await read(route, /text\/plain/) !== await readFile(`dist${route}`, "utf8")) throw new Error(`Live startup instructions differ: ${route}`);
+for (const route of ["/skills/task-execution-prompt/current/SKILL.md", "/prompts/get-started.txt", "/agent/start.md", "/setup/codex-readiness.md"]) {
+  const page = rawCanonicalRoute(route);
+  if (page === undefined) throw new Error(`${route}: missing canonical page`);
+  const head = await fetch(new URL(route, base), { method: "HEAD", redirect: "manual", signal: AbortSignal.timeout(15_000) });
+  if (head.status !== 200 || head.headers.has("Location")) throw new Error(`${route}: expected direct 200, received HTTP ${head.status}`);
+  const link = head.headers.get("link");
+  const expected = `<${siteOrigins.canonicalOrigin}${page}>; rel="canonical"`;
+  if (link !== expected) throw new Error(`${route}: Link header ${link ?? "missing"} is not ${expected}`);
+  if (/noindex/i.test(head.headers.get("x-robots-tag") ?? "")) throw new Error(`${route}: raw file must not send noindex`);
+}
 for (const route of ["/phases/1.md", "/phases/2.md", "/artifacts/progress/README.md", "/artifacts/progress-workbench/README.md", "/skills/computer-setup/current/SKILL.md", "/skills/grill-to-build/current/SKILL.md", "/skills/quick-build/current/SKILL.md", "/artifacts/grill-to-build/README.md", "/setup/file-transfer.md", "/setup/authentication.md", "/setup/private-workbench.md", "/setup/tool-troubleshooting.md", "/setup/codex-readiness.md"])
   if (await read(route, /text\/plain/) !== await readFile(`dist${route}`, "utf8")) throw new Error(`Live instructions differ: ${route}`);
 const requirementsBody = await read("/agent/requirements.json", /application\/json/);
