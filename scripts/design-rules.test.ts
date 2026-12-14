@@ -42,6 +42,7 @@ const subscriptionSets: readonly FlowState["choices"][] = [
   { subscriptions: ["xai"] },
   { subscriptions: ["google"] },
   { subscriptions: ["openai"] },
+  { subscriptions: ["other"] },
   { subscriptions: ["anthropic", "xai", "google", "openai"] },
 ];
 
@@ -263,7 +264,7 @@ test("rule 6: agents are always listed in Devin's order", () => {
   ]);
   assert.deepEqual(
     [...harnessIds],
-    ["claude-code", "grok-bot", "grok-build", "antigravity", "codex"],
+    ["claude-code", "grok-bot", "grok-build", "antigravity", "codex", "other"],
   );
   for (const phase1 of subscriptionSets) {
     const offered = harnessOptions(phase1);
@@ -293,7 +294,20 @@ test("rule 7: the agents offered in Phase 2 are the ones the learner's subscript
     texts: {},
     checked: [],
   });
-  assert.equal(all.length, harnessIds.length);
+  assert.deepEqual(
+    all.map((option) => option.id),
+    harnessIds.filter((id) => id !== "other"),
+  );
+  const otherOnly = questions.agent.options({
+    phase1: { subscriptions: ["other"] },
+    answers: {},
+    texts: {},
+    checked: [],
+  });
+  assert.deepEqual(
+    otherOnly.map((option) => option.id),
+    ["other"],
+  );
 });
 
 test("rule 8: Grok Build is never called Cursor on screen", () => {
@@ -440,6 +454,7 @@ test("rule 20: every vendor fact comes from a vendor page read within 60 days", 
     (Date.parse("2026-12-07") - Date.parse(agentRoutes.checked_at)) / 86_400_000;
   assert.ok(age >= 0 && age <= 60, `agent-routes.json checked ${agentRoutes.checked_at}`);
   for (const id of harnessIds) {
+    if (id === "other") continue;
     const route = agentRoutes.harnesses[id];
     assert.ok(route.sources.length > 0, `${id}: no sources`);
     for (const source of route.sources) assert.match(source.url, /^https:\/\//);

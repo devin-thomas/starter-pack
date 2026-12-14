@@ -24,6 +24,7 @@ export const iconNames = [
   "settings-2",
   "route",
   "info",
+  "circle-question-mark",
   "lightbulb",
   "music",
 ] as const;
@@ -91,6 +92,9 @@ const brands = {
   pypi: { name: "PyPI", color: false },
   npm: { name: "npm", color: false },
   vscode: { name: "VS Code", color: true },
+  "muse-color": { name: "Muse", color: true },
+  muse: { name: "Muse", color: false },
+  opencode: { name: "OpenCode", color: false },
 } as const satisfies Readonly<Record<string, BrandDefinition>>;
 export type BrandName = keyof typeof brands;
 

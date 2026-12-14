@@ -2,9 +2,14 @@
 // will use, what to do next. Every fact here comes from the provider's own
 // pages, read 2026-12-05, and each follow-up links them.
 import type { ReactElement, ReactNode } from "react";
-import { BrandIcon } from "./Icons";
+import { BrandIcon, Icon } from "./Icons";
 import type { BrandName } from "./Icons";
-import { primaryProvider, providerIds, setupQuestions } from "./flow";
+import {
+  otherAppNote,
+  primaryProvider,
+  providerIds,
+  setupQuestions,
+} from "./flow";
 import type {
   FlowEvent,
   FlowState,
@@ -386,7 +391,30 @@ export function SubscriptionStep({
           );
         })}
         <div
-          className={`step-choice-tile subscription-none${owned.includes("none") ? " is-selected" : ""}`}
+          className={`step-choice-tile${owned.includes("other") ? " is-selected" : ""}`}
+        >
+          <label className="step-choice-control">
+            <input
+              type="checkbox"
+              name="subscriptions"
+              value="other"
+              checked={owned.includes("other")}
+              onChange={(event): void => toggle("other", event.target.checked)}
+            />
+            <span className="subscription-marks" aria-hidden="true">
+              <BrandIcon name="muse-color" size={24} />
+              <BrandIcon name="opencode" size={24} />
+            </span>
+            <span className="step-choice-name">
+              Other
+              <span className="subscription-products">
+                Muse, OpenCode, and more
+              </span>
+            </span>
+          </label>
+        </div>
+        <div
+          className={`step-choice-tile${owned.includes("none") ? " is-selected" : ""}`}
         >
           <label className="step-choice-control">
             <input
@@ -396,10 +424,19 @@ export function SubscriptionStep({
               checked={owned.includes("none")}
               onChange={(event): void => toggle("none", event.target.checked)}
             />
+            <span className="subscription-marks" aria-hidden="true">
+              <Icon name="circle-question-mark" size={24} />
+            </span>
             <span className="step-choice-name">None yet</span>
           </label>
         </div>
       </fieldset>
+
+      {owned.includes("other") && (
+        <p className="subscription-answer" role="status">
+          {otherAppNote}
+        </p>
+      )}
 
       {owned.includes("none") && (
         <section

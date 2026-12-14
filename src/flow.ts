@@ -33,15 +33,17 @@ export const aiAppIds = [
   "antigravity",
   "gemini",
   "chatgpt",
+  "other",
 ] as const;
 export type AiAppId = (typeof aiAppIds)[number];
 
 /** The companies whose subscription a learner can have, in Devin's order. */
 export const providerIds = ["anthropic", "xai", "google", "openai"] as const;
 export type ProviderId = (typeof providerIds)[number];
-export type SubscriptionId = ProviderId | "none";
+export type SubscriptionId = ProviderId | "other" | "none";
 export const subscriptionIds: readonly SubscriptionId[] = [
   ...providerIds,
+  "other",
   "none",
 ];
 
@@ -70,7 +72,7 @@ export function primaryProvider(
   choices: FlowState["choices"],
 ): ProviderId | undefined {
   const owned: readonly ProviderId[] = (choices.subscriptions ?? []).filter(
-    (id): id is ProviderId => id !== "none",
+    (id): id is ProviderId => (providerIds as readonly string[]).includes(id),
   );
   if (choices.primary !== undefined && owned.includes(choices.primary))
     return choices.primary;
@@ -106,6 +108,7 @@ export function companionApp(
 
 function withCompanion(choices: FlowState["choices"]): FlowState["choices"] {
   const { aiApp: _previous, ...rest } = choices;
+  if (rest.subscriptions?.includes("other")) return { ...rest, aiApp: "other" };
   const aiApp: AiAppId | undefined = companionApp(rest);
   return aiApp === undefined ? rest : { ...rest, aiApp };
 }
@@ -185,7 +188,12 @@ export const aiAppLabels: Readonly<Record<AiAppId, string>> = {
   antigravity: "Antigravity",
   gemini: "Gemini",
   chatgpt: "ChatGPT",
+  other: "Other",
 };
+
+/** Shown when a learner picks Other: their own app, not one of the listed ones. */
+export const otherAppNote =
+  "You can use your own app. Some Starter Pack features may not be supported in your app, so ask your agent directly as you go.";
 
 export const builderMarkSteps: readonly StepKey[] = ["make", "extra-credit"];
 
@@ -216,19 +224,11 @@ export const harnessIds = [
   "grok-build",
   "antigravity",
   "codex",
+  "other",
 ] as const;
 export type HarnessId = (typeof harnessIds)[number];
-export const harnesses: Readonly<
-  Record<
-    HarnessId,
-    {
-      readonly label: string;
-      readonly provider: ProviderId;
-      readonly mark: BrandId;
-      readonly kind: string;
-    }
-  >
-> = {
+export type NamedHarnessId = Exclude<HarnessId, "other">;
+export const harnesses = {
   "claude-code": {
     label: "Claude Code",
     provider: "anthropic",
@@ -254,17 +254,40 @@ export const harnesses: Readonly<
     kind: "Harness",
   },
   codex: { label: "Codex", provider: "openai", mark: "codex", kind: "Harness" },
-};
+  other: { label: "Other", kind: "Your app" },
+} as const satisfies Record<
+  HarnessId,
+  {
+    readonly label: string;
+    readonly kind: string;
+    readonly provider?: ProviderId;
+    readonly mark?: BrandId;
+  }
+>;
 
-/** The agents the learner's subscriptions include; every agent when none were picked. */
+/** A listed agent, with its company and logo. Other has neither. */
+export function namedHarness(
+  id: HarnessId,
+): (typeof harnesses)[NamedHarnessId] | undefined {
+  if (id === "other") return undefined;
+  return harnesses[id];
+}
+
+/** The agents the learner's subscriptions include; every listed agent when none were picked. */
 export function harnessOptions(
   choices: FlowState["choices"],
 ): readonly HarnessId[] {
   const owned: readonly SubscriptionId[] = choices.subscriptions ?? [];
-  const picked: readonly HarnessId[] = harnessIds.filter((id) =>
-    owned.includes(harnesses[id].provider),
+  const companies: readonly ProviderId[] = owned.filter(
+    (id): id is ProviderId => (providerIds as readonly string[]).includes(id),
   );
-  return picked.length > 0 ? picked : harnessIds;
+  if (owned.includes("other") && companies.length === 0) return ["other"];
+  const picked: readonly NamedHarnessId[] = harnessIds.filter(
+    (id): id is NamedHarnessId =>
+      id !== "other" && companies.includes(harnesses[id].provider),
+  );
+  if (picked.length > 0) return picked;
+  return harnessIds.filter((id) => id !== "other");
 }
 
 /** The agent for Phase 2: the learner's pick, else the one their AI app leads to. */
@@ -281,6 +304,7 @@ export function phase2Harness(
     antigravity: "antigravity",
     gemini: "antigravity",
     chatgpt: "codex",
+    other: "other",
   };
   const suggested: HarnessId | undefined = choices.aiApp
     ? fromApp[choices.aiApp]
@@ -756,18 +780,30 @@ export function applyFlowEvent(
       for (const id of event.value)
         if (!(subscriptionIds as readonly string[]).includes(id))
           throw new RangeError(`Unknown subscription: ${id}`);
-      // "None yet" stands alone: picking it clears the companies, and picking
-      // a company clears it.
+      // "Other" and "None yet" each stand alone. Picking one clears the
+      // companies and the other bar. Picking a company clears both.
       const picked: readonly string[] = event.value;
-      const hadNone: boolean = (state.choices.subscriptions ?? []).includes(
-        "none",
+      const previous: readonly SubscriptionId[] =
+        state.choices.subscriptions ?? [];
+      const addedStandalone: "other" | "none" | undefined = picked.find(
+        (id): id is "other" | "none" =>
+          (id === "other" || id === "none") && !previous.includes(id),
       );
-      const none: boolean =
-        picked.includes("none") &&
-        (!hadNone || picked.every((id) => id === "none"));
-      const subscriptions: SubscriptionId[] = none
-        ? ["none"]
-        : providerIds.filter((id) => picked.includes(id));
+      if (addedStandalone) {
+        const {
+          subscriptions: _subscriptions,
+          primary: _primary,
+          setup: _setup,
+          ...kept
+        } = state.choices;
+        return {
+          ...state,
+          choices: withCompanion({ ...kept, subscriptions: [addedStandalone] }),
+        };
+      }
+      const subscriptions: SubscriptionId[] = providerIds.filter((id) =>
+        picked.includes(id),
+      );
       const { subscriptions: _old, primary, ...rest } = state.choices;
       const keepPrimary: boolean =
         primary !== undefined && subscriptions.includes(primary);
@@ -1263,25 +1299,29 @@ export function buildProgressDocument(
   if (state.choices.appUrl)
     summary.push(`It is online at ${state.choices.appUrl}.`);
   const harness: HarnessId | undefined = phase2Harness(state.choices);
-  const harnessName: string | undefined = harness
-    ? harnesses[harness].label
-    : undefined;
-  if (harnessName) summary.push(`Agent for Phase 2: ${harnessName}.`);
+  const named = harness ? namedHarness(harness) : undefined;
+  const harnessName: string | undefined = named?.label;
+  if (harness === "other") summary.push("Agent for Phase 2: Other.");
+  else if (harnessName) summary.push(`Agent for Phase 2: ${harnessName}.`);
   const next: string = gate.complete
     ? "Next is Phase 2, on a computer: set up the computer, then plan and build a bigger project with an AI agent there."
     : "Finish Phase 1 first at https://starter.uppercut-labs.com/start.";
   const agentInstructions: string = (options.agentInstructions ?? "").trim();
   return {
     about: gate.complete
-      ? `This is your Starter Pack progress file. It remembers what you did in Phase 1. Keep it. To continue, open ${harnessName ?? "your AI agent"} on your computer, give it this file, and say: Help me start Phase 2.`
+      ? `This is your Starter Pack progress file. It remembers what you did in Phase 1. Keep it. To continue, open ${harness === "other" ? "your own app" : (harnessName ?? "your AI agent")} on your computer, give it this file, and say: Help me start Phase 2.`
       : "This is your Starter Pack progress file. It remembers what you did so far. Keep it, and give it to your AI agent when you continue.",
     summary: [...summary, next],
     for_agents: [
       "This file is a learner's progress in Starter Pack by Devin Thomas (https://starter.uppercut-labs.com). The learner may never have written code: give context first, use plain words, and explain each technical word the first time.",
       "Keep this file as their progress record. Never ask for passwords, codes or keys.",
-      ...(harnessName
-        ? [`The learner chose ${harnessName} as their agent for Phase 2.`]
-        : []),
+      ...(harness === "other" || state.choices.aiApp === "other"
+        ? [
+            "The learner chose Other as their app for Phase 2. Some Starter Pack features may not be supported in their app. Answer their questions directly as they go.",
+          ]
+        : harnessName
+          ? [`The learner chose ${harnessName} as their agent for Phase 2.`]
+          : []),
       ...(agentInstructions
         ? [agentInstructions]
         : gate.complete

@@ -1041,6 +1041,39 @@ test("the AI app step asks which subscriptions, then follows the one in use", ()
   const back = applyFlowEvent(none, { type: "subscriptions", value: ["none", "openai"] });
   assert.deepEqual(back.choices.subscriptions, ["openai"], "picking a company clears None yet");
 
+  const other = applyFlowEvent(back, { type: "subscriptions", value: ["openai", "other"] });
+  assert.deepEqual(other.choices.subscriptions, ["other"], "Other stands alone");
+  assert.equal(other.choices.aiApp, "other");
+  assert.equal(phase2Harness(other.choices), "other");
+  const otherDoc = buildProgressDocument(other, "2026-12-14T00:00:00.000Z");
+  assert.equal(otherDoc.choices["ai_app"], "other");
+  assert.deepEqual(otherDoc.choices["subscriptions"], ["other"]);
+  assert.equal(otherDoc.choices["phase_2_agent"], "other");
+  assert.match(otherDoc.summary.join("\n"), /AI app: Other/);
+  assert.match(otherDoc.summary.join("\n"), /Agent for Phase 2: Other/);
+  assert.match(otherDoc.for_agents, /chose Other as their app/);
+  assert.match(otherDoc.for_agents, /Answer their questions directly as they go/);
+  const otherDone = buildProgressDocument(
+    {
+      ...other,
+      checked: [
+        "ai-app-ready",
+        "github-account",
+        "github-mobile-ready",
+        "cloudflare-account",
+        "neon-account",
+        "builder-ready",
+        "instant-build-ready",
+      ],
+    },
+    "2026-12-14T00:00:00.000Z",
+  );
+  assert.match(otherDone.about, /open your own app on your computer/);
+  assert.doesNotMatch(otherDone.about, /open Other /);
+  const cleared = applyFlowEvent(other, { type: "subscriptions", value: ["other", "anthropic"] });
+  assert.deepEqual(cleared.choices.subscriptions, ["anthropic"], "picking a company clears Other");
+  assert.equal(cleared.choices.aiApp, "claude");
+
   assert.throws(() => applyFlowEvent(start, { type: "subscriptions", value: ["meta"] }), RangeError);
   assert.throws(() => applyFlowEvent(start, { type: "answer", key: "google.start", value: "maybe" }), RangeError);
 

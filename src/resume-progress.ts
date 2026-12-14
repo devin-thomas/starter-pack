@@ -9,6 +9,7 @@ import progressSchema from "../public/schemas/starter-progress.schema.json";
 import {
   aiAppIds,
   builderIds,
+  harnessIds,
   phase1Steps,
   providerIds,
   setupQuestions,
@@ -238,6 +239,10 @@ function restoredState(
   const onlyBuilder =
     completedBuilders.length === 1 ? completedBuilders[0] : undefined;
   const builder = recordedBuilder ?? onlyBuilder;
+  const harness = listed(
+    choiceValue(choices, ["phase_2_agent", "harness"]),
+    harnessIds,
+  );
   return {
     version: 2,
     at: firstOpenPlace(steps, records),
@@ -248,6 +253,7 @@ function restoredState(
       ...(subscriptions.length > 0 ? { subscriptions } : {}),
       ...(primary ? { primary } : {}),
       ...(Object.keys(setup).length > 0 ? { setup } : {}),
+      ...(harness ? { harness } : {}),
     },
     history,
   };
