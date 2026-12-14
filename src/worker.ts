@@ -3,6 +3,7 @@ import {
   canonicalRoute,
   guidedRoutes,
   pageFileForRoute,
+  rawCanonicalRoute,
   workbenchIndexFile,
 } from "./page-routes";
 import { chatPath, handleChat, type ChatEnv } from "./chat";
@@ -455,12 +456,38 @@ export function readingRoute(pathname: string): string | undefined {
   return canonicalRoute(pathname, pageRoutes);
 }
 
+function withRawCanonical(response: Response, pathname: string): Response {
+  if (response.status !== 200 && response.status !== 304) return response;
+  const route: string | undefined = rawCanonicalRoute(pathname);
+  if (route === undefined) return response;
+  const headers: Headers = new Headers(response.headers);
+  headers.append(
+    "Link",
+    `<${siteOrigins.canonicalOrigin}${route}>; rel="canonical"`,
+  );
+  const robots: string = headers.get("X-Robots-Tag") ?? "";
+  if (/noindex/i.test(robots)) headers.delete("X-Robots-Tag");
+  return new Response(response.body, {
+    status: response.status,
+    statusText: response.statusText,
+    headers,
+  });
+}
+
 async function withPreviewHeaders(
   response: Promise<Response>,
   env: FeedbackEnv,
+  pathname: string,
 ): Promise<Response> {
   const result: Response = await response;
   if (env.PREVIEW_NOINDEX !== "enabled") return result;
+  // Raw agent files stay available to readers. Their Link canonical points at
+  // the human page, so a preview must not mark the file noindex.
+  if (
+    (result.status === 200 || result.status === 304) &&
+    rawCanonicalRoute(pathname) !== undefined
+  )
+    return result;
   const headers: Headers = new Headers(result.headers);
   headers.set("X-Robots-Tag", "noindex, nofollow");
   return new Response(result.body, {
@@ -480,7 +507,11 @@ const movedRoutes: Readonly<Record<string, string>> = {
 
 export default {
   fetch(request: Request, env: FeedbackEnv): Promise<Response> {
-    return withPreviewHeaders(handleRequest(request, env), env);
+    return withPreviewHeaders(
+      handleRequest(request, env),
+      env,
+      new URL(request.url).pathname,
+    );
   },
 };
 
@@ -526,5 +557,7 @@ function handleRequest(request: Request, env: FeedbackEnv): Promise<Response> {
     url.pathname = pageFileForRoute(route);
     return env.ASSETS.fetch(new Request(url, request));
   }
-  return env.ASSETS.fetch(request);
+  return env.ASSETS.fetch(request).then(
+    (response: Response): Response => withRawCanonical(response, url.pathname),
+  );
 }

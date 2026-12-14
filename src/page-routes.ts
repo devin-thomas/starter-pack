@@ -44,6 +44,54 @@ export function canonicalRoute(
   return routeMap(routes).get(pathname);
 }
 
+/** Markdown, plain text and JSON copies agents fetch beside the HTML pages. */
+const rawAgentExtensions: readonly string[] = [".md", ".txt", ".json"];
+
+/**
+ * Crawler control files are not curriculum. A canonical link on robots.txt
+ * would point search engines at a page that file does not represent.
+ */
+const crawlerFiles: ReadonlySet<string> = new Set(["/robots.txt"]);
+
+/**
+ * The human page for a raw agent file that is not itself a copy of a page.
+ * `/skills/<slug>/current/SKILL.md` uses that skill's page. Other raw files,
+ * such as `/prompts/get-started.txt`, `/agent/start.md` and `/setup/*.md`,
+ * use the closest parent page. Markdown copies of human pages
+ * (`/skills/<slug>.md`, `/style/<name>.md`, `/phases/<n>.md`, `/guide.md`,
+ * `/index.md` and the same kind of copy) return undefined.
+ */
+export function rawCanonicalRoute(
+  pathname: string,
+  routes: readonly string[] = guidedRoutes(),
+): string | undefined {
+  const extension: string | undefined = rawAgentExtensions.find(
+    (item: string): boolean => pathname.toLowerCase().endsWith(item),
+  );
+  if (extension === undefined || crawlerFiles.has(pathname)) return undefined;
+  if (canonicalRoute(pathname, routes) !== undefined) return undefined;
+  const stem: string = pathname.slice(0, -extension.length);
+  const known: ReadonlySet<string> = new Set(routes);
+  // These files are the Markdown or text copy of a human page. They keep
+  // their own response and do not send a canonical Link header.
+  if (
+    (extension === ".md" || extension === ".txt") &&
+    (stem === "/index" || known.has(stem))
+  )
+    return undefined;
+  if (known.has(stem)) return stem;
+  const segments: string[] = pathname
+    .split("/")
+    .filter((segment: string): boolean => segment.length > 0);
+  segments.pop();
+  while (segments.length > 0) {
+    const parent: string = `/${segments.join("/")}`;
+    if (known.has(parent)) return parent;
+    segments.pop();
+  }
+  return known.has("/") ? "/" : undefined;
+}
+
 /**
  * The workbench is a directory of files. Its own address, with or without a
  * trailing slash, is the index. The index file itself is a static file.

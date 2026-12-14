@@ -5,6 +5,7 @@ import test from "node:test";
 import { createLocalWorker } from "./local-worker";
 import { files, loadContent, routes } from "./content";
 import worker, { readingRoute } from "../src/worker";
+import { rawCanonicalRoute } from "../src/page-routes";
 import origins from "../src/site-origin.json";
 
 const digest = (bytes: Uint8Array) => createHash("sha256").update(bytes).digest("hex");
@@ -52,6 +53,12 @@ test("Worker and real static-assets pipeline preserve the legacy routing contrac
     const head = await fetch(origins.legacyOrigin, path, "HEAD");
     assert.equal(head.status, 200, path);
     assert.equal((await head.arrayBuffer()).byteLength, 0);
+    const canonical = rawCanonicalRoute(path);
+    const link = canonical === undefined ? null : `<${origins.canonicalOrigin}${canonical}>; rel="canonical"`;
+    assert.equal(response.headers.get("link"), link, path);
+    assert.equal(head.headers.get("link"), link, path);
+    assert.equal(response.headers.get("x-robots-tag"), null, path);
+    assert.equal(head.headers.get("x-robots-tag"), null, path);
   }
   for (const path of ["/artifacts/progress-workbench/index.html", "/artifacts/progress-workbench", "/artifacts/progress-workbench/"]) {
     const download = await fetch(origins.legacyOrigin, path);
@@ -114,6 +121,53 @@ test("Worker and real static-assets pipeline preserve the legacy routing contrac
     FEEDBACK_TOTAL_LIMITER: { async limit() { return { success: true }; } },
   });
   assert.equal(disabled.status, 200, "missing switch keeps legacy human pages usable");
+});
+
+test("raw agent files send the canonical Link and stay free of noindex, including on a preview", async () => {
+  const limiters = {
+    FEEDBACK_RATE_LIMITER: { async limit() { return { success: true }; } },
+    FEEDBACK_TOTAL_LIMITER: { async limit() { return { success: true }; } },
+  };
+  const assets = {
+    async fetch(request: Request) {
+      const path = new URL(request.url).pathname;
+      const headers = new Headers({ "X-Robots-Tag": "noindex, nofollow" });
+      if (path.endsWith(".html")) headers.set("content-type", "text/html; charset=utf-8");
+      else headers.set("content-type", "text/plain; charset=utf-8");
+      return new Response(request.method === "HEAD" ? null : "body", { status: 200, headers });
+    },
+  };
+  for (const method of ["GET", "HEAD"]) {
+    const response = await worker.fetch(new Request(origins.canonicalOrigin + "/skills/task-execution-prompt/current/SKILL.md", { method }), {
+      PREVIEW_NOINDEX: "enabled",
+      ASSETS: assets,
+      ...limiters,
+    });
+    assert.equal(response.status, 200, method);
+    assert.equal(response.headers.get("link"), `<${origins.canonicalOrigin}/skills/task-execution-prompt>; rel="canonical"`, method);
+    assert.equal(response.headers.get("x-robots-tag"), null, method);
+    if (method === "HEAD") assert.equal((await response.arrayBuffer()).byteLength, 0);
+  }
+  const page = await worker.fetch(new Request(origins.canonicalOrigin + "/skills/task-execution-prompt"), {
+    PREVIEW_NOINDEX: "enabled",
+    ASSETS: assets,
+    ...limiters,
+  });
+  assert.equal(page.status, 200);
+  assert.equal(page.headers.get("link"), null);
+  assert.match(page.headers.get("x-robots-tag") ?? "", /noindex/);
+  const prompt = await worker.fetch(new Request(origins.canonicalOrigin + "/prompts/get-started.txt"), {
+    ASSETS: assets,
+    ...limiters,
+  });
+  assert.equal(prompt.status, 200);
+  assert.equal(prompt.headers.get("link"), `<${origins.canonicalOrigin}/>; rel="canonical"`);
+  assert.equal(prompt.headers.get("x-robots-tag"), null);
+  for (const path of ["/guide.md", "/skills/claude-api-usage.md", "/style/TypeScript.md", "/phases/1.md", "/index.md"]) {
+    const copy = await worker.fetch(new Request(origins.canonicalOrigin + path), { ASSETS: assets, ...limiters });
+    assert.equal(copy.status, 200, path);
+    assert.equal(copy.headers.get("link"), null, path);
+  }
 });
 
 test("moved and retired pages answer with one permanent redirect", { timeout: 30_000 }, async (t) => {
