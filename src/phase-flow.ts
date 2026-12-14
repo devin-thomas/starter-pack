@@ -8,6 +8,7 @@ import {
   harnessIds,
   harnesses,
   harnessOptions,
+  namedHarness,
   phase2Harness,
   progressChangeLine,
   type BrandId,
@@ -209,15 +210,23 @@ export const questions: Readonly<Record<QuestionId, Question>> = {
     text: "Which agent will you use on your computer?",
     options: (context: PhaseContext): readonly Option[] => {
       const suggested: HarnessId | undefined = phase2Harness(context.phase1);
-      return harnessOptions(context.phase1).map(
-        (id: HarnessId): Option => ({
+      return harnessOptions(context.phase1).map((id: HarnessId): Option => {
+        const named = namedHarness(id);
+        if (!named)
+          return {
+            id,
+            label: harnesses.other.label,
+            detail: harnessDetail.other,
+            icon: "blocks",
+          };
+        return {
           id,
-          label: harnesses[id].label,
+          label: named.label,
           detail: harnessDetail[id],
-          mark: harnesses[id].mark,
+          mark: named.mark,
           ...(id === suggested ? { recommended: true as const } : {}),
-        }),
-      );
+        };
+      });
     },
   },
   computer: {
@@ -423,6 +432,7 @@ const harnessDetail: Readonly<Record<HarnessId, string>> = {
   "grok-build": "X Premium · formerly Cursor",
   antigravity: "Google AI Pro · app, editor and command line",
   codex: "ChatGPT Plus · in the ChatGPT desktop app",
+  other: "Your own app",
 };
 
 /** Every option id a question can ever offer, for parsing saved answers. */

@@ -298,6 +298,7 @@ test("ai-app step asks which subscriptions, one company logo each, then the foll
     ["xai", "xAI", "xai"],
     ["google", "Google", "google"],
     ["openai", "OpenAI", "chatgpt"],
+    ["other", "Other", "muse-color"],
     ["none", "None yet", null],
   ] as const;
   let previous = -1;
@@ -310,12 +311,20 @@ test("ai-app step asks which subscriptions, one company logo each, then the foll
     if (mark) assert.ok(tile.includes(`/icons/brands/${mark}.svg`), `${value} shows one logo`);
     previous = at;
   }
-  assert.equal((fieldset.match(/type="checkbox"/g) ?? []).length, 5, "every subscription is a checkbox");
+  assert.match(fieldset, /opencode\.svg/, "Other shows the OpenCode mark");
+  assert.match(fieldset, /circle-question-mark\.svg/, "None yet shows a question mark");
+  assert.equal((fieldset.match(/type="checkbox"/g) ?? []).length, 6, "every subscription is a checkbox");
+  const { SubscriptionStep } = await import("../src/SubscriptionStep");
+  const otherHtml = renderToString(
+    createElement(SubscriptionStep, { choices: { subscriptions: ["other"] } }),
+  );
+  assert.match(otherHtml, /You can use your own app/);
+  assert.match(otherHtml, /ask your agent directly as you go/);
+  assert.doesNotMatch(otherHtml, /subscription-setup-title/);
   assert.doesNotMatch(html, /\bCursor\b/, "the step says Grok Build, never Cursor");
   assert.doesNotMatch(html, /subscription-setup-title/, "no follow-ups before a pick");
 
   // A saved Google pick shows the Google follow-ups and its sources.
-  const { SubscriptionStep } = await import("../src/SubscriptionStep");
   const google = renderToString(
     createElement(SubscriptionStep, {
       choices: { subscriptions: ["google"], setup: { "google.start": "antigravity", "google.remote": "none" } },

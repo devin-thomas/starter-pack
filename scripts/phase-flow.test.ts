@@ -197,6 +197,29 @@ test("a Grok Bot learner does Phase 2 in Grok Build on their own computer", () =
   );
 });
 
+test("Other gets a note and generic steps, not a made-up install", () => {
+  const agentStep = phase2Steps.find((step) => step.key === "computer-agent");
+  const remoteStep = phase2Steps.find((step) => step.key === "phone-control");
+  const setupStep = phase2Steps.find((step) => step.key === "computer-setup");
+  assert.ok(agentStep && remoteStep && setupStep);
+  const state = run([
+    { type: "answer", question: "agent", value: "other" },
+    { type: "answer", question: "computer", value: "windows" },
+  ]);
+  const picked = phasePageText(agentStep, context(state));
+  assert.match(picked, /You can use your own app/);
+  assert.match(picked, /ask your agent directly as you go/);
+  assert.match(picked, /Set up your app on Windows/);
+  assert.match(picked, /Help me set you up on this computer/);
+  assert.doesNotMatch(picked, /Install Claude Code|Install Codex|Install Grok|Install Antigravity/);
+  const remote = phasePageText(remoteStep, context(state));
+  assert.match(remote, /Ask your agent how to send it a message from your phone/);
+  assert.doesNotMatch(remote, /claude remote-control|antigravity\.google/);
+  const setup = phasePageText(setupStep, context(state));
+  assert.match(setup, /Tell your agent/);
+  assert.match(setup, /Run Starter Pack Computer Setup/);
+});
+
 test("each agent gets its own install steps and its own phone control steps", () => {
   const agentStep = phase2Steps.find((step) => step.key === "computer-agent");
   const remoteStep = phase2Steps.find((step) => step.key === "phone-control");

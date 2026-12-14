@@ -7,6 +7,8 @@ import {
   builderUrls,
   harnesses,
   harnessOptions,
+  namedHarness,
+  otherAppNote,
   phase2Harness,
   stepPath,
 } from "./flow";
@@ -444,6 +446,7 @@ export function HarnessPicker({
       >
         {options.map((id: HarnessId): ReactElement => {
           const harness = harnesses[id];
+          const named = namedHarness(id);
           return (
             <label className="grad-agent" key={id}>
               <input
@@ -453,8 +456,13 @@ export function HarnessPicker({
                 checked={selected === id}
                 onChange={(): void => onEvent?.({ type: "harness", value: id })}
               />
-              {isBrandName(harness.mark) && (
-                <BrandIcon name={harness.mark} size={28} />
+              {named && isBrandName(named.mark) ? (
+                <BrandIcon name={named.mark} size={28} />
+              ) : (
+                <span className="subscription-marks">
+                  <BrandIcon name="muse-color" size={28} />
+                  <BrandIcon name="opencode" size={28} />
+                </span>
               )}
               <span>
                 <strong>{harness.label}</strong>
@@ -464,6 +472,11 @@ export function HarnessPicker({
           );
         })}
       </div>
+      {selected === "other" ? (
+        <p className="subscription-answer" role="status">
+          {otherAppNote}
+        </p>
+      ) : null}
     </div>
   );
 }

@@ -8,9 +8,9 @@
     "Byte totals describe exact file contents, not allocated filesystem blocks, network transfer, or compressed web transfer.",
     "grok-bot.svg has no open license; product artwork rights remain with owner (xAI) and it is excluded from this project's MIT license."
   ],
-  "icon_count": 30,
-  "icon_bytes": 49174,
-  "downloaded_payload_bytes": 61411,
+  "icon_count": 33,
+  "icon_bytes": 53206,
+  "downloaded_payload_bytes": 65443,
   "downloaded_payload_files": [
     {
       "file": "DISCLAIMER-simple-icons.md",
@@ -118,6 +118,16 @@
       "sha256": "4796bc576053cf2ae4724ea1813d9f4ec05bc671154abdd80a18b790613c7d81"
     },
     {
+      "file": "muse-color.svg",
+      "bytes": 2058,
+      "sha256": "c39c74b14ec4c5be771f75a45bf9d34c2e5fd99fe7aefedcb0fd409c3e6ac621"
+    },
+    {
+      "file": "muse.svg",
+      "bytes": 1739,
+      "sha256": "313cdfd22d49e43572a35a39faef92b5ee656dafbc9f753438b05350d6140a20"
+    },
+    {
       "file": "neon.svg",
       "bytes": 193,
       "sha256": "5750d31d5f07d3e5bcf7db3d7202111f863d39cb2f78aeeec0987a427819387e"
@@ -126,6 +136,11 @@
       "file": "npm.svg",
       "bytes": 317,
       "sha256": "00b410dc2c839cfa62910a065eaf28a48cbdb4babe503cf34d475cc94ba03be1"
+    },
+    {
+      "file": "opencode.svg",
+      "bytes": 235,
+      "sha256": "7cfa6e9d6726f7c9fa26c7d9aef0dfec52d20a137380454340f30f12ccbfd302"
     },
     {
       "file": "pypi.svg",
@@ -538,6 +553,59 @@
       "sha256": "85f51ce1a6af41f53e59216c2317a68dcb8a73ea80a363bd0cf7a30564c82278",
       "retrieved_at_utc": "2026-12-07T22:53:36.675686Z",
       "modification": "Resized from 1024 px to 96 px (Lanczos) for a 48 px tile; colors unchanged."
+    },
+    {
+      "file": "muse-color.svg",
+      "collection": "Lobe Icons",
+      "license": "MIT",
+      "package": "@lobehub/icons-static-svg@1.104.0",
+      "package_file": "icons/muse-color.svg",
+      "source": "https://unpkg.com/@lobehub/icons-static-svg@1.104.0/icons/muse-color.svg",
+      "origin": "https://github.com/lobehub/lobe-icons",
+      "brand_source": "https://github.com/lobehub/lobe-icons",
+      "revision": "1.104.0",
+      "rendering": "original-color-image",
+      "modified": false,
+      "bytes": 2058,
+      "sha256": "c39c74b14ec4c5be771f75a45bf9d34c2e5fd99fe7aefedcb0fd409c3e6ac621",
+      "retrieved_at_utc": "2026-12-14T20:05:00.000Z",
+      "owner": "Meta",
+      "credit": "Muse (Meta) - muse-color.svg (full colour, used on the page) and muse.svg (monochrome)\n  Source: npm package @lobehub/icons-static-svg version 1.104.0, files icons/muse-color.svg and icons/muse.svg, from https://unpkg.com/@lobehub/icons-static-svg\n  Origin: https://github.com/lobehub/lobe-icons (LobeHub labels the mark \"Muse (Meta)\").\n  Licence: MIT (copyright LobeHub). Muse is a trademark of Meta.\n  Retrieved: 2026-12-14"
+    },
+    {
+      "file": "muse.svg",
+      "collection": "Lobe Icons",
+      "license": "MIT",
+      "package": "@lobehub/icons-static-svg@1.104.0",
+      "package_file": "icons/muse.svg",
+      "source": "https://unpkg.com/@lobehub/icons-static-svg@1.104.0/icons/muse.svg",
+      "origin": "https://github.com/lobehub/lobe-icons",
+      "brand_source": "https://github.com/lobehub/lobe-icons",
+      "revision": "1.104.0",
+      "rendering": "monochrome-mask",
+      "modified": false,
+      "bytes": 1739,
+      "sha256": "313cdfd22d49e43572a35a39faef92b5ee656dafbc9f753438b05350d6140a20",
+      "retrieved_at_utc": "2026-12-14T20:05:00.000Z",
+      "owner": "Meta",
+      "credit": "Muse (Meta) - muse.svg (monochrome). Same source, origin, and licence as muse-color.svg. Muse is a trademark of Meta."
+    },
+    {
+      "file": "opencode.svg",
+      "collection": "Lobe Icons",
+      "license": "MIT",
+      "package": "@lobehub/icons-static-svg@1.104.0",
+      "package_file": "icons/opencode.svg",
+      "source": "https://unpkg.com/@lobehub/icons-static-svg@1.104.0/icons/opencode.svg",
+      "origin": "https://github.com/lobehub/lobe-icons",
+      "brand_source": "https://opencode.ai",
+      "revision": "1.104.0",
+      "rendering": "monochrome-mask",
+      "modified": false,
+      "bytes": 235,
+      "sha256": "7cfa6e9d6726f7c9fa26c7d9aef0dfec52d20a137380454340f30f12ccbfd302",
+      "retrieved_at_utc": "2026-12-14T20:05:00.000Z",
+      "credit": "OpenCode - opencode.svg\n  Source: npm package @lobehub/icons-static-svg version 1.104.0, file icons/opencode.svg, from https://unpkg.com/@lobehub/icons-static-svg\n  Origin: https://github.com/lobehub/lobe-icons (same package version as Muse).\n  Product: https://opencode.ai\n  Licence: MIT (copyright LobeHub).\n  Retrieved: 2026-12-14"
     }
   ]
 }

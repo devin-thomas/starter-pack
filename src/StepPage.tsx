@@ -4,7 +4,7 @@ import { motion, useReducedMotion } from "motion/react";
 import { trackPhaseFinish } from "./analytics-progress";
 import {
   aiAppLabels,
-  harnesses,
+  namedHarness,
   phase2Harness,
   builderIds,
   builderLabels,
@@ -552,9 +552,12 @@ export function StepFinishPage({
     : remaining[0]?.href;
   const about: string | undefined = choices.appAbout?.trim();
   const harness: HarnessId | undefined = phase2Harness(choices);
-  const agentName: string = harness
-    ? harnesses[harness].label
-    : "your AI agent";
+  const named = harness ? namedHarness(harness) : undefined;
+  const agentName: string = named
+    ? named.label
+    : harness === "other"
+      ? "your own app"
+      : "your AI agent";
   const appUrl: string | undefined = choices.appUrl;
 
   return (
@@ -643,7 +646,7 @@ export function StepFinishPage({
                   <strong>
                     {`On your computer, open ${agentName} and give it the file.`}
                   </strong>{" "}
-                  {`Then say: “Help me start Phase 2.” The file tells ${harness ? agentName : "your agent"} the rest.`}
+                  {`Then say: “Help me start Phase 2.” The file tells ${named ? named.label : "your agent"} the rest.`}
                 </p>
               </li>
             </ol>

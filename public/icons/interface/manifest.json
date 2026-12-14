@@ -8,8 +8,8 @@
   "notes": [
     "file-json.svg uses the upstream file-braces.svg icon without changes to the SVG content."
   ],
-  "icon_count": 25,
-  "icon_bytes": 9172.0,
+  "icon_count": 26,
+  "icon_bytes": 9494,
   "icons": [
     {
       "file": "arrow-right.svg",
@@ -185,6 +185,13 @@
       "svg_content_modified": false,
       "bytes": 308,
       "sha256": "8721b8a3594219c1313c4083049e5a5c049f49c47b1cd93fdb61d52a0803e42b"
+    },
+    {
+      "file": "circle-question-mark.svg",
+      "source": "https://github.com/lucide-icons/lucide/blob/b442632ee6fe6250bf24fef026e44244a33812c9/icons/circle-question-mark.svg",
+      "svg_content_modified": false,
+      "bytes": 322,
+      "sha256": "975db087da041530dbf59ba1e61a7b99c3519fad43dae6375e42ccc74ba63924"
     }
   ]
 }

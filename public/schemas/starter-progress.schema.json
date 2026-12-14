@@ -204,6 +204,27 @@
             "additionalProperties": true
           }
         },
+        "ai_app": {
+          "type": "string",
+          "description": "The companion app. Known values include claude, grok-bot, grok-build, antigravity, gemini, chatgpt, and other."
+        },
+        "subscriptions": {
+          "type": "array",
+          "items": {
+            "enum": [
+              "anthropic",
+              "xai",
+              "google",
+              "openai",
+              "other",
+              "none"
+            ]
+          }
+        },
+        "phase_2_agent": {
+          "type": "string",
+          "description": "The agent for Phase 2. Known values include claude-code, grok-bot, grok-build, antigravity, codex, and other."
+        },
         "workbench": {
           "type": "object",
           "properties": {

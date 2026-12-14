@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased
+
+- **Other apps.** On the subscription step, Other sits beside None yet. It is for Muse, OpenCode, and apps the list does not name. A short note says some Starter Pack features may not be supported, and to ask your agent as you go. Later steps follow that choice with plain instructions for your own app.
+
 ## 2.1.0 (2026-12-08)
 
 Phase 2 and Phase 3 are now guided, one step per page, like Phase 1. Phase 3 is part of the course, and your agent leads you into it when Phase 2 is done.

@@ -3080,9 +3080,6 @@ a.skill-card:hover {
     gap: 8px;
     margin: 0;
   }
-  .subscription-choices .subscription-none {
-    grid-column: 1 / -1;
-  }
   .subscription-choices .step-choice-name {
     display: grid;
     gap: 0;
@@ -3216,7 +3213,7 @@ a.skill-card:hover {
       flex-wrap: wrap;
       row-gap: 4px;
     }
-    .subscription-choices .step-choice-tile:not(.subscription-none) .step-choice-name {
+    .subscription-choices .step-choice-name {
       flex-basis: 100%;
     }
   }

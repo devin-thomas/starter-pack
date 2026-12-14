@@ -4,7 +4,16 @@
 // each fact was read from and when. Update the facts there, not here.
 
 import routesFile from "../content/agent-routes.json" with { type: "json" };
-import { harnesses, type BrandId, type Check, type HarnessId } from "./flow";
+import {
+  harnesses,
+  namedHarness,
+  otherAppNote,
+  starterPackMark,
+  type BrandId,
+  type Check,
+  type HarnessId,
+  type NamedHarnessId,
+} from "./flow";
 import {
   phaseAgent,
   type Action,
@@ -47,7 +56,7 @@ type HarnessRoute = {
 
 export type AgentRoutes = {
   readonly checked_at: string;
-  readonly harnesses: Readonly<Record<HarnessId, HarnessRoute>>;
+  readonly harnesses: Readonly<Record<NamedHarnessId, HarnessRoute>>;
   readonly tailscale: {
     readonly download: Readonly<Record<OsId | PhoneId, string>>;
     readonly steps: readonly string[];
@@ -98,8 +107,8 @@ export function workAgent(context: PhaseContext): HarnessId | undefined {
 }
 
 function agentName(context: PhaseContext): string {
-  const agent: HarnessId | undefined = workAgent(context);
-  return agent ? harnesses[agent].label : "your agent";
+  const named = namedHarness(workAgent(context) ?? "other");
+  return named ? named.label : "your agent";
 }
 
 const commandPattern: RegExp =
@@ -137,7 +146,7 @@ const osLabels: Readonly<Record<OsId, string>> = {
 };
 
 /** The editor a learner's agent pairs with, as a brand mark. */
-const editorMarks: Readonly<Record<HarnessId, BrandId>> = {
+const editorMarks: Readonly<Record<NamedHarnessId, BrandId>> = {
   "claude-code": "vscode",
   "grok-bot": "cursor",
   "grok-build": "cursor",
@@ -146,8 +155,8 @@ const editorMarks: Readonly<Record<HarnessId, BrandId>> = {
 };
 
 function agentMark(context: PhaseContext): readonly BrandId[] {
-  const agent: HarnessId | undefined = workAgent(context);
-  return agent ? [harnesses[agent].mark] : [];
+  const named = namedHarness(workAgent(context) ?? "other");
+  return named ? [named.mark] : [];
 }
 
 function steps(texts: readonly string[]): Action[] {
@@ -156,8 +165,8 @@ function steps(texts: readonly string[]): Action[] {
 
 /** The learner's agent logo for a "Tell your agent" block. */
 function sayMark(context: PhaseContext): { readonly mark?: BrandId } {
-  const agent: HarnessId | undefined = workAgent(context);
-  return agent ? { mark: harnesses[agent].mark } : {};
+  const named = namedHarness(workAgent(context) ?? "other");
+  return named ? { mark: named.mark } : {};
 }
 
 /** The first sentence of a fact, for a one-line note. */
@@ -181,6 +190,7 @@ const agentStep: PhaseStep = {
   why: "Phase 2 happens on a computer. Your agent sets it up and builds your project there.",
   marks: ["claude", "grok-bot", "cursor", "antigravity", "codex"],
   marksFor: (context) => {
+    if (phaseAgent(context) === "other") return [starterPackMark];
     const mark = agentMark(context);
     return mark.length > 0 ? mark : ["claude", "grok-bot", "antigravity"];
   },
@@ -202,6 +212,27 @@ const agentStep: PhaseStep = {
     const picked: HarnessId | undefined = phaseAgent(context);
     const agent: HarnessId | undefined = workAgent(context);
     if (picked === undefined || agent === undefined) return blocks;
+    if (agent === "other") {
+      blocks.push({ kind: "note", tone: "info", text: otherAppNote });
+      blocks.push({ kind: "question", id: "computer" });
+      const computer: OsId | undefined = os(context);
+      if (computer === undefined) return blocks;
+      blocks.push({
+        kind: "actions",
+        title: `Set up your app ${osPhrases[computer]}`,
+        marks: [osMarks[computer]],
+        items: [
+          { text: "Open your app on this computer." },
+          { text: "Send it the message below." },
+        ],
+      });
+      blocks.push({
+        kind: "say",
+        to: "Tell your agent",
+        text: "Help me set you up on this computer and open a project folder. Tell me which folder you are working in. Do not change any files.",
+      });
+      return blocks;
+    }
     const route: HarnessRoute = agentRoutes.harnesses[agent];
     blocks.push({
       kind: "note",
@@ -321,7 +352,7 @@ const setupStep: PhaseStep = {
     const computer: OsId | undefined = os(context);
     return [
       ...(computer ? [osMarks[computer]] : []),
-      ...(agent ? [editorMarks[agent]] : ["vscode"]),
+      ...(agent && agent !== "other" ? [editorMarks[agent]] : ["vscode"]),
       "git",
       "python",
     ];
@@ -347,7 +378,9 @@ const setupStep: PhaseStep = {
   body: (context) => {
     const name: string = agentName(context);
     const agent: HarnessId | undefined = workAgent(context);
-    const editor = agent ? agentRoutes.harnesses[agent].editor : undefined;
+    const routed: NamedHarnessId | undefined =
+      agent && agent !== "other" ? agent : undefined;
+    const editor = routed ? agentRoutes.harnesses[routed].editor : undefined;
     return [
       {
         kind: "say",
@@ -360,7 +393,7 @@ const setupStep: PhaseStep = {
         title: "What it sets up",
         items: [
           {
-            mark: agent ? editorMarks[agent] : "vscode",
+            mark: routed ? editorMarks[routed] : "vscode",
             label: editor?.label ?? "An editor",
             what:
               editor?.why ?? "A program for looking at your project’s files.",
@@ -613,6 +646,8 @@ const remoteStep: PhaseStep = {
   marks: ["claude", "antigravity", "codex"],
   marksFor: (context) => {
     const device: PhoneId | undefined = phone(context);
+    if (phaseAgent(context) === "other")
+      return [starterPackMark, ...(device ? [phoneMarks[device]] : [])];
     return [...agentMark(context), ...(device ? [phoneMarks[device]] : [])];
   },
   checks: [
@@ -636,6 +671,28 @@ const remoteStep: PhaseStep = {
           kind: "note",
           text: "Pick your agent on the first Phase 2 step to see how its phone control works.",
           link: { label: "Pick your agent", url: "/phase-2/computer-agent" },
+        },
+      ];
+    if (agent === "other")
+      return [
+        {
+          kind: "actions",
+          title: "Reach your agent from your phone",
+          items: [
+            {
+              text: "Ask your agent how to send it a message from your phone.",
+            },
+            { text: "Send the message below from your phone." },
+          ],
+        },
+        {
+          kind: "say",
+          to: "From your phone, send",
+          text: "Hi from my phone. What folder are you working in?",
+        },
+        {
+          kind: "note",
+          text: "A chat in the phone app is not the same thing. The answer has to come from the agent on your computer.",
         },
       ];
     const route: HarnessRoute = agentRoutes.harnesses[agent];
