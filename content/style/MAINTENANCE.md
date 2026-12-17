@@ -6,7 +6,7 @@ Run `npm run format:style` when changing TypeScript code fences, then `npm run c
 
 Kotlin has 38 accepted rules, with K002 using native `val`/`var` binding semantics. Its companion pure Kotlin examples were compiled with `-Werror` and executed with Kotlin/JVM 1.9.0 on OpenJDK 21.0.11; an incomplete sealed-state consumer was rejected for the intended exhaustiveness diagnostic. This is not an Android build or a claim about a project's newer compiler. The guide's StateFlow fragment and Android/Compose guidance remain explicitly outside that executed core validation. Starter Pack CI checks publication structure and parity, not Kotlin compilation, emulator operation, or physical-device behavior. Project-specific versions and private deliberation are not public guide content.
 
-`npm run verify:style` checks the built stable guide resources, including Rust. `Style guide audit` checks browser reading, clipboard success and denial, mobile overflow, fragment navigation, and hidden internal decision IDs for all published guides. The Kotlin browser case expects 38 rules plus purpose, validation, and reference sections; TypeScript has 26 rules; Godot retains its 25-rule expectation. Rust has 36 rules plus four supporting sections. Pushes and pull requests run local checks; the workflow's optional `verify_live` dispatch verifies an already owner-approved deployment. The workflow runs with read-only repository permissions and does not deploy or mutate source.
+`npm run verify:style` checks the built stable guide resources, including Rust. `Style guide audit` checks browser reading, clipboard success and denial, mobile overflow, fragment navigation, and hidden internal decision IDs for all published guides. The Kotlin browser case expects 38 rules plus purpose, validation, and reference sections; TypeScript has 26 rules; Godot retains its 25-rule expectation. Rust has 36 rules plus four supporting sections. The workflow runs only when dispatched by hand; its optional `verify_live` input verifies an already owner-approved deployment. The workflow runs with read-only repository permissions and does not deploy or mutate source.
 
 The checker uses the repository's native TypeScript 7 executable for independent type checks. Its syntax-inspection pass uses the pinned `@typescript/typescript6` compatibility API because TypeScript 7.0 does not expose the classic compiler API. This split is deliberate; do not replace the actual compiler check with a parser-only check. The installed lockfile records the precise dependencies.
 
@@ -24,7 +24,7 @@ Track merge, deployment, live verification, and implementation-specific validati
 
 ## Finalized companion guides
 
-The owner accepted PY-Q01–Q03, SW-Q01–SW-Q02, JS-Q01–JS-Q02, and DF-Q01–DF-Q02 on 2026-10-23. Each accepts the displayed candidate A. All nine published guides are complete; no guide-level approval remains. Metadata, introductions, raw resources, catalogs, and publication checks must agree. Browser and surface checks verify publication mechanics; implementation-specific validation remains separate.
+The owner accepted PY-Q01–Q03, SW-Q01–SW-Q02, JS-Q01–JS-Q02, and DF-Q01–DF-Q02 on 2026-10-23. Each accepts the displayed candidate A. All eleven published guides are complete; no guide-level approval remains. Metadata, introductions, raw resources, catalogs, and publication checks must agree. Browser and surface checks verify publication mechanics; implementation-specific validation remains separate.
 
 ## React + TypeScript 1.1.0
 
@@ -45,3 +45,11 @@ On 2026-10-22, the nine Rust code fences were checked separately with Rust 1.90.
 The owner's October 31 instruction adds D026, JS029, and RX034: website and application UI uses text and proper icons by default; emoji require an explicit user request. The rules include encoded/generated content and image assets, preserve user-authored/imported content, and require source and rendered review before handoff. TypeScript, JavaScript, and React + TypeScript are stable 1.1.0, accepted through D026, JS029, and RX034. Existing code examples are unchanged.
 
 Keep guide metadata, introductions, README, skill description, generated human/Markdown/JSON resources, catalogs, surface checks, browser heading counts, and the style skill's exact Git blob pins aligned. The public source is authoritative; historical internal reports remain immutable. Publication tests verify the policy reaches reading and agent surfaces, not automatic enforcement in every consuming website.
+
+## C and C++ 1.0.0
+
+C and C++ are finished and owner-approved: `status: stable`, `version: 1.0.0`, accepted through `C039` and `CPP052`. The owner approved C001–C038 on 2026-12-02, added C039 on 2026-12-05, and decided the C++ rules on 2026-12-16 against his own C++ code.
+
+`c.md` publishes Uppercut Engine's C guide. Its text from "Scope and levels" onward is generated from `upstream/c-style.md`, a copy of the engine's `docs/c-style.md`, with rule headings raised from level three to level two. `node scripts/c-style-upstream.mjs` fails when the two differ; to take a newer engine copy, replace `upstream/c-style.md` and run it with `--write`. Edit the rule text in the engine, never here.
+
+`cpp.md` has 52 numbered rules and 11 supporting sections, and `c.md` has 39 rules and 5 supporting sections. Every C++ example was compiled with GCC 13.3 and Clang 18.1 at `-std=c++20 -Wall -Wextra -Werror -pedantic` on 2026-12-17, with behavior checks for the palette, tile count, effect pool, level parse, plugin header and byte reader. Starter Pack CI checks publication structure and parity, not C or C++ compilation.
