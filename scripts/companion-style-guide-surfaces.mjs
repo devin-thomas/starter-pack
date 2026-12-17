@@ -65,6 +65,26 @@ const specs = [
         "accepted": "RS036",
     "version": "1.0.0",
     "status": "stable"
+  },
+  {
+    "id": "c",
+    "route": "/style/C",
+    "prefix": "C",
+    "rules": 39,
+    "headings": 44,
+    "accepted": "C039",
+    "version": "1.0.0",
+    "status": "stable"
+  },
+  {
+    "id": "cpp",
+    "route": "/style/Cpp",
+    "prefix": "CPP",
+    "rules": 52,
+    "headings": 63,
+    "accepted": "CPP052",
+    "version": "1.0.0",
+    "status": "stable"
   }
 ];
 const liveAt = process.argv.indexOf("--live");

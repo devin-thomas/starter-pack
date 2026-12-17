@@ -20,6 +20,8 @@ export const staticRoutes: readonly string[] = [
   "/style/JavaScript",
   "/style/Dart-Flutter",
   "/style/Rust",
+  "/style/C",
+  "/style/Cpp",
   "/phases/1",
   "/phases/2",
   "/phases/2/planning",

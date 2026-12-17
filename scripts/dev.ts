@@ -37,7 +37,7 @@ server.middlewares.use(async (request, response, next) => {
     /^\/help\/cloudflare-iphone\.(md|json)$/.test(pathname) ||
     /^\/phases\/3\/[a-z0-9-]+\.(md|json)$/.test(pathname) ||
     /^\/phases\/[123]\.(md|json)$/.test(pathname) ||
-    /^\/style\/(?:(?:TypeScript|Godot|Kotlin|React-TypeScript|Python|Swift-SwiftUI|JavaScript|Dart-Flutter|Rust)\.(?:md|json)|catalog\.json)$/.test(pathname) ||
+    /^\/style\/(?:(?:TypeScript|Godot|Kotlin|React-TypeScript|Python|Swift-SwiftUI|JavaScript|Dart-Flutter|Rust|C|Cpp)\.(?:md|json)|catalog\.json)$/.test(pathname) ||
     /^\/skills\/[a-z-]+\/SKILL\.md$/.test(pathname) ||
     /^\/skills(?:\/[a-z-]+)?\.(md|json)$/.test(pathname) ||
     [

@@ -19,6 +19,8 @@ const guides = [
   { slug: "JavaScript", internalId: /^JS\d{3}/, headingCount: 31, data: JSON.parse(await readFile(path.join(root,"style/JavaScript.json"),"utf8")) },
   { slug: "Dart-Flutter", internalId: /^DF\d{3}/, headingCount: 37, data: JSON.parse(await readFile(path.join(root,"style/Dart-Flutter.json"),"utf8")) },
   { slug: "Rust", internalId: /^RS\d{3}/, headingCount: 40, data: JSON.parse(await readFile(path.join(root,"style/Rust.json"),"utf8")) },
+  { slug: "C", internalId: /^C\d{3}/, headingCount: 44, data: JSON.parse(await readFile(path.join(root,"style/C.json"),"utf8")) },
+  { slug: "Cpp", internalId: /^CPP\d{3}/, headingCount: 63, data: JSON.parse(await readFile(path.join(root,"style/Cpp.json"),"utf8")) },
 ];
 
 const server = await startStaticServer({ root, cleanUrls: true, mime: { ".md": "text/plain", ".txt": "text/plain" } });

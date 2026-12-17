@@ -87,5 +87,7 @@ jobs:
             content/style/javascript.md
             content/style/dart-flutter.md
             content/style/rust.md
+            content/style/c.md
+            content/style/cpp.md
           retention-days: 14
           if-no-files-found: error
