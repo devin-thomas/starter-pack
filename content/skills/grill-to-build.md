@@ -19,7 +19,7 @@ Grill to Build maintains a small set of living artifacts and runs a structured p
 
 1. **Extract the raw idea** — Inspects your repository and request to pull out everything already known: problem, user, platform, constraints, technology preferences, and existing decisions. Initializes only missing discovery artifacts.
 
-2. **Grill high-impact uncertainty** — Asks approximately 3-4 short questions per round, prioritized by downstream impact. Covers product boundaries, domain semantics, data integrity, user workflow, persistence, external dependencies, and destructive behavior. Stops once remaining decisions are inexpensive and reversible. Default budget: no more than 5 rounds or 20 total questions.
+2. **Grill high-impact uncertainty** — Asks approximately 3-4 short questions per round, prioritized by downstream impact. Covers product boundaries, domain semantics, data integrity, user workflow, persistence, external dependencies, and destructive behavior. Stops once remaining decisions are inexpensive and reversible. Default budget: no more than 5 rounds or 20 total questions. Every question has a permanent number written into its text, such as "Question 6", that runs across all rounds and is never renumbered. Every question also lets you answer in your own words and add a comment, and a comment can override the option you selected.
 
 3. **Close discovery** — Confirms that the important entities, lifecycle behavior, required data, platform boundaries, and edge cases are understood. Restates the agreed project.
 

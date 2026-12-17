@@ -90,7 +90,8 @@ test("a returning learner keeps full Grill to Build without a Quick Build reques
   assert.ok(!notes.some(note => recordedQuickBuild.test(note)));
   assert.equal(data.phase.requirements_revision, "2026-10-09", "An in-progress record keeps its revision");
   assert.match(planning, /On resume, reuse the recorded workflow/);
-  assert.match(grill, /Track discovery rounds and question count in `PROJECT\.md` so resuming does not reset the budget/);
+  assert.match(grill, /Track discovery rounds, the question numbers asked in each round and the running total in `PROJECT\.md` so resuming does not reset the budget/);
+  assert.match(grill, /Number every question by hand\./);
   assert.match(companion, /On resume, honor a recorded workflow/);
 });
 
