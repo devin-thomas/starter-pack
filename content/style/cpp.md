@@ -6,13 +6,13 @@ human_summary: C++ for games, mods, tools and desktop apps from sixth-generation
 status: stable
 updated: "2026-12-17"
 accepted_through: CPP052
-version: 1.0.0
+version: 2.0.0
 route: /style/Cpp
 ---
 
 # C++ Style Guide
 
-> **Stable 1.0.0 — finished and approved.** All 52 rules, CPP001–CPP052, are authoritative house conventions. No owner decisions or additional guide-level approval remain.
+> **Stable 2.0.0 — finished and approved.** All 52 rules, CPP001–CPP052, are authoritative house conventions. No owner decisions or additional guide-level approval remain.
 
 For agents: read and apply this guide when writing, reviewing or refactoring C++. When the user calls the Style skill on a codebase, refactor to it unless they asked for an audit instead. A project's own documented style rules win where they differ, and this guide does not authorize a toolchain upgrade.
 
@@ -59,8 +59,7 @@ struct Menu {
     u8 cursor;
 };
 
-static void menu_reset(Menu* menu)
-{
+static void menu_reset(Menu* menu) {
     menu->page = MenuPage::CLOSED;
     menu->cursor = 0;
 }
@@ -81,8 +80,7 @@ struct MenuLegacy {
     u8 cursor;
 };
 
-static bool menu_legacy_read_page(MenuLegacy* menu, u8 saved_page)
-{
+static bool menu_legacy_read_page(MenuLegacy* menu, u8 saved_page) {
     if (saved_page >= MENU_PAGE_COUNT) {
         return false;
     }
@@ -94,8 +92,7 @@ static bool menu_legacy_read_page(MenuLegacy* menu, u8 saved_page)
 A C++20 target can reset every field by name in declaration order. Assigning a fresh aggregate works here because the menu owns only values.
 
 ```cpp
-static void menu_reset_all(Menu* menu)
-{
+static void menu_reset_all(Menu* menu) {
     *menu = Menu {
         .page = MenuPage::CLOSED,
         .cursor = 0,
@@ -110,6 +107,8 @@ Use `u8`, `i8`, `u16`, `i16`, `u32`, `i32`, `u64` and `i64` throughout owned cod
 ## CPP002 — A question returns bool
 
 Store `bool is_paused` and return `bool player_can_jump(const Player* player)`. A two-state concept still has two states when a file reserves four bytes for it, so validate the encoded value before decoding. If the file allows a third state such as "inherit", use an enum.
+
+Use `!` only on a `bool`: `if (!is_ready)`. Compare a pointer with `nullptr` and a number with `0`, as in `if (player == nullptr)` and `if (lives == 0)`.
 
 ## CPP003 — Put the symbol on the type
 
@@ -130,8 +129,7 @@ Use `size_t` for `sizeof`, file buffers and library sizes. A four-player match h
 A four-slot loop uses `u8 slot`. A palette with 256 entries has a `u16` count and a `u8` index. A test such as `index < 256` never ends that byte loop.
 
 ```cpp
-static void palette_invert(u8* palette)
-{
+static void palette_invert(u8* palette) {
     for (u8 index {0};; ++index) {
         palette[index] = static_cast<u8>(UINT8_MAX - palette[index]);
         if (index == UINT8_MAX) {
@@ -148,8 +146,7 @@ Pick the narrowest type that covers the whole range, including the full count an
 Convert with `static_cast`, and with `reinterpret_cast` only inside a native adapter. C++ source has no C-style or functional casts, because a C cast can silently become a `reinterpret_cast` or drop `const`. A generator that emits C keeps C casts inside the text it emits.
 
 ```cpp
-static bool tile_count(u16* count_ptr, u16 columns, u16 rows)
-{
+static bool tile_count(u16* count_ptr, u16 columns, u16 rows) {
     const u32 count {static_cast<u32>(columns) * rows};
     if (count > UINT16_MAX) {
         return false;
@@ -161,7 +158,7 @@ static bool tile_count(u16* count_ptr, u16 columns, u16 rows)
 
 ## CPP008 — Name the thing
 
-Use `animation_frame`, `save_slot` and `player_count`. A module prefix names the module. Drop a prefix that only announces a type, scope or pointer. Terms such as `Vec3` belong where the project already uses them.
+Use `animation_frame`, `save_slot` and `player_count`. A module prefix names the module, and public code uses the prefix rather than a namespace: `menu_reset(&menu)`. Drop a prefix that only announces a type, scope or pointer. Terms such as `Vec3` belong where the project already uses them.
 
 ## CPP009 — Use the word on screen
 
@@ -169,24 +166,27 @@ If the game calls a stage a Level, write `level_start`. Keep an original symbol 
 
 ## CPP010 — Give each name one form
 
-Types are `PascalCase`, including classes, enum types and template type parameters. Functions, methods, fields, locals, parameters and namespaces are `snake_case`. Constants, macros and enum values are `UPPER_SNAKE`, because `PascalCase` means a type. Booleans read as questions: `is_ready`, `has_save`. No `_t` suffix, `m_` prefix or trailing underscore.
+Types are `PascalCase`, including classes, enum types and template type parameters. Namespaces are `PascalCase` too, because `SaveWriter::PendingWrite` reads like a type. Functions, methods, fields, locals and parameters are `snake_case`. Constants, macros and enum values are `UPPER_SNAKE`, because `PascalCase` means a type. Booleans read as questions: `is_ready`, `has_save`. No `_t` suffix, `m_` prefix or trailing underscore.
 
-A private field keeps a plain name. When it would share its name with a parameter, a method or another name in the class, it starts with `private_`, so the line that reads it says it is the object's hidden state.
+A private field keeps a plain name until any name in its class repeats, such as a field and a method both called `index`. Then every private field of that class starts with `private_`, so each line that reads one says it is the object's hidden state, and the class reads one way. A member function never writes `this->`, except where the language needs it, such as a name from a dependent base in a template. A template parameter that takes a callable is named for its job with `Function` at the end: `template <typename VisitFunction>` and `VisitFunction visit`.
 
 ```cpp
 class SaveSlot {
 public:
-    explicit SaveSlot(u8 index) : private_index(index)
-    {
+    SaveSlot(u8 index, u8 level) : private_index(index), private_level(level) {
     }
 
-    u8 index() const
-    {
+    u8 index() const {
         return private_index;
+    }
+
+    u8 level() const {
+        return private_level;
     }
 
 private:
     u8 private_index;
+    u8 private_level;
 };
 ```
 
@@ -198,27 +198,39 @@ Write `u16* count_ptr` for one output number, `Menu* menu` for a structure and `
 
 ## CPP012 — Keep writes visible at the call
 
-Pass scalars that fit in a pointer by value and every structure by pointer, even a two-float vector. Put an output structure first and say whether it may alias an input. For a scalar wider than the target pointer, use a read-only pointer in a shared interface and measure before deviating.
+Pass a scalar by value. A structure the function writes goes by pointer, so the write shows at the call. A read-only structure goes by value when it passes the size rule, and by const pointer when it doesn't. Put an output structure first and say whether it may alias an input. For a scalar wider than the target pointer, use a read-only pointer in a shared interface and measure before deviating.
+
+The size rule decides everything that crosses a call by value: a read-only structure, a `std::optional`, a small result struct, and an overloaded operator's operands and result. Measure what actually crosses, `std::optional<T>` and its flag included, against the smallest pointer of every target that builds the file, and prove it with a `static_assert` beside the type. On a console with 4-byte pointers, `std::optional<Spawn>` (3 bytes) fits, while `std::optional<u32>` and a two-float `Vec2` (8 bytes each) don't, so console code takes them by pointer. A file that only builds for 8-byte targets can pass a `Vec2` by value. Overloading is no reason to copy anything bigger.
 
 ```cpp
+struct Spawn {
+    u8 level;
+    u8 lane;
+};
+static_assert(sizeof(Spawn) <= sizeof(void*), "Spawns pass by value.");
+
+static bool spawn_is_valid(Spawn spawn) {
+    return spawn.level <= 7 && spawn.lane <= 3;
+}
+
 struct Vec2 {
     float x;
     float y;
 };
 
+/* Console code passes Vec2 by pointer: 8 bytes exceed a 4-byte pointer. */
 /* The output may overwrite the input because the axes are independent. */
-static void vec2_scale(Vec2* out, const Vec2* vector, float factor)
-{
+static void vec2_scale(Vec2* out, const Vec2* vector, float factor) {
     out->x = vector->x * factor;
     out->y = vector->y * factor;
 }
 ```
 
-Avoid `Vec2 scale(Vec2 vector, float factor)` and `void scale(Vec2& vector, float factor)`. The first can add copies or a hidden return pointer, and the second hides the write at `scale(position, factor)`. The C guide's PS2 measurement sets this default. Check code bytes, stack use and the call site before claiming a C++ saving.
+Avoid `void scale(Vec2& vector, float factor)`, which hides the write at `scale(position, factor)`, and `Vec2 scale(Vec2 vector, float factor)` in any file a console builds, where the copy and the hidden return pointer cost more than the pointer. The C guide's PS2 measurement sets this default. Check code bytes, stack use and the call site before claiming a C++ saving.
 
 ## CPP013 — An alias needs a job
 
-Skip `using Score = u32` and write `u32 score`. A distinct handle earns a structure when it carries a slot and a generation. A stored callback gets a named function-pointer type so its signature lives in one place.
+Skip `using Score = u32` and write `u32 score`. A struct or class that holds one value is a variable name: no single-field types, and no typedef of a width type. A distinct handle earns a structure because it carries a slot and a generation. A stored callback gets a named function-pointer type so its signature lives in one place: `using` in a `.hpp`, `typedef` in a `.h` that C reads.
 
 ## Enums and constants
 
@@ -237,8 +249,7 @@ Write `MenuPage::PAUSE`, with `COUNT` last for a counted set, not `MenuPage::MEN
 Handle each expected value and always include a `default` that reports the function, field and raw value. A sentinel is never a playable state, so give it a reporting case too when the compiler checks enum coverage. Keep the previous valid state on failure.
 
 ```cpp
-static bool menu_can_move(MenuPage page)
-{
+static bool menu_can_move(MenuPage page) {
     switch (page) {
     case MenuPage::CLOSED:
         return false;
@@ -281,8 +292,7 @@ struct EffectPool {
     u8 count;
 };
 
-static bool effect_add(EffectPool* pool, u8 duration_ticks)
-{
+static bool effect_add(EffectPool* pool, u8 duration_ticks) {
     if (duration_ticks == 0 || pool->count >= EFFECT_CAPACITY) {
         return false;
     }
@@ -296,21 +306,21 @@ Here a full pool drops a cosmetic effect and the caller records the drop. A game
 
 ## CPP021 — The return type names failure
 
-A function that produces a scalar, an enum value or a handle, where absence is the only failure, returns `std::optional`. Read it with `has_value()` and `*`, never `.value()`, which throws. A structure still comes back through an output pointer under CPP012. An operation that produces nothing returns `bool`. A caller that must tell failures apart gets a width-checked result enum, such as retrying a missing device or freeing space. Mark these returns `[[nodiscard]]` where supported, and stop the game only for an unrecoverable boot failure.
+A function whose only failure is absence returns `std::optional`, structures included, when the value fits under CPP012's size rule. A little memory spent on the flag buys a result that can't be read by accident. Read it with `has_value()` and `*`, never `.value()`: with exceptions off, an empty `.value()` ends the program. A value too big for the rule comes back through an output pointer named `_ptr`, untouched on failure. An operation that produces nothing returns `bool`. A caller that must tell failures apart, such as retrying a missing device or freeing space, gets a width-checked result enum. The enum travels by size too: when the value and the enum together pass the size rule, return them as a small result struct; otherwise return the enum and write the value through the `_ptr` output only on success. Mark these returns `[[nodiscard]]` where supported, and stop the game only for an unrecoverable boot failure.
 
 Before C++17, keep C021's `bool` with an output pointer named `_ptr`, left untouched on failure.
 
 ```cpp
-static std::optional<u8> level_parse(const char* text)
-{
+static_assert(sizeof(std::optional<u8>) <= sizeof(void*), "Levels return by value.");
+
+static std::optional<u8> level_parse(const char* text) {
     if (text == nullptr || text[0] < '0' || text[0] > '7' || text[1] != '\0') {
         return std::nullopt;
     }
     return static_cast<u8>(text[0] - '0');
 }
 
-static void level_apply(Game* game, const char* text)
-{
+static void level_apply(Game* game, const char* text) {
     const std::optional<u8> level {level_parse(text)};
     if (!level.has_value()) {
         return;
@@ -325,18 +335,23 @@ Use the engine's clamp, byte readers and address helpers. Check for an existing 
 
 ## CPP023 — Make linkage deliberate
 
-A function or variable used in one file is `static`, as in C023, so the reader sees it on the declaration. An unnamed namespace holds only a file-private type whose name could collide. Declare each public operation in one header. Define a template where its consumers can instantiate it, or provide explicit instantiations. Write `pause_open()` for no arguments, and keep `(void)` in declarations shared with C.
+A function or variable used in one file is `static`, as in C023, so the reader sees it on the declaration. Never use an unnamed namespace: a namespace has a name. A type used by only one file goes in a namespace named for the file, in `PascalCase`: `save_writer.cpp` keeps `PendingWrite` in `namespace SaveWriter`, so every use reads `SaveWriter::PendingWrite`. When the file also defines a class named `SaveWriter`, the class is the namespace: declare `struct PendingWrite;` inside it and define the type in the `.cpp`. A nested type adds no size to the class; only a field does. Declare each public operation in one header. Define a template where its consumers can instantiate it, or provide explicit instantiations. Write `pause_open()` for no arguments, and keep `(void)` in declarations shared with C.
 
 ```cpp
-namespace {
-struct PendingWrite {
-    u16 offset;
-    u8 value;
-};
+namespace SaveWriter {
+    struct PendingWrite {
+        u16 offset;
+        u8 value;
+    };
 }
 
-static u8 volume_clamp(u8 volume)
-{
+static_assert(sizeof(SaveWriter::PendingWrite) <= sizeof(void*), "Pending writes pass by value.");
+
+static u16 save_writer_write_end(SaveWriter::PendingWrite write) {
+    return static_cast<u16>(write.offset + 1);
+}
+
+static u8 volume_clamp(u8 volume) {
     if (volume > 100) {
         return 100;
     }
@@ -346,7 +361,7 @@ static u8 volume_clamp(u8 volume)
 
 ## CPP024 — Name headers for their reader
 
-A header that C can include is `.h` and wraps its declarations in `extern "C"` behind `__cplusplus`. A header that needs C++ is `.hpp`, so the file name says whether C can include it. Both use `#ifndef` guards named for the project and path, such as `SKYRACE_MENU_PAGE_HPP`, never `#pragma once`. Include the implementation's own header first, then quoted project headers, then system and SDK headers in angle brackets. Compile each public header on its own.
+A C++ project's header is `.hpp`. A header is `.h` only with both proofs that C needs it: its first comment names the `.c` file that includes it, and the build compiles that file as C. Without both, it is `.hpp`. A `.h` header wraps its declarations in `extern "C"` behind `__cplusplus`. Both use `#ifndef` guards named for the project and path, such as `SKYRACE_MENU_PAGE_HPP`, never `#pragma once`. Include the implementation's own header first, then quoted project headers, then system and SDK headers in angle brackets. Compile each public header on its own.
 
 ```cpp
 #ifndef SKYRACE_MENU_PAGE_HPP
@@ -369,8 +384,7 @@ Expose `render_prepare()` to the game and let the implementation own the graphic
 For a supported 32-bit float, use `std::bit_cast<u32>(depth)` in C++20, or copy the bytes between equal-sized trivially copyable objects. Do not dereference a retyped pointer or read an inactive union member, which C026's union allows in C and C++ does not. A bit copy keeps native order, so a file reader still decodes the file's order.
 
 ```cpp
-static u32 depth_bits(float depth)
-{
+static u32 depth_bits(float depth) {
     static_assert(sizeof(float) == sizeof(u32), "Depth needs a 32-bit float.");
     u32 bits {0};
     std::memcpy(&bits, &depth, sizeof(bits));
@@ -383,8 +397,7 @@ static u32 depth_bits(float depth)
 Initialize a variable with braces after its type: `u8 lives {3}`. The compiler then rejects a value that does not fit, such as `u8 lives {300}`, which C cannot do. Use declaration-order designated initializers for C++20 aggregates and assign named fields in a reset function on earlier builds. A class that owns a resource defines what reset does to it. Never clear an object with `memset`, and test a reset from a dirty state, last slot included.
 
 ```cpp
-static u8 lives_start(const Game* game)
-{
+static u8 lives_start(const Game* game) {
     u8 lives {3};
     if (game->level > 4) {
         lives = 2;
@@ -414,13 +427,13 @@ Write full sentences inside `/* */`. Document every public function in its heade
 bool palette_queue(const u8* palette, u16 color_count);
 ```
 
-## CPP031 — Put function braces on their own line
+## CPP031 — Open every brace on the same line
 
-A function, method or constructor opens its brace on the next line. A class, struct, namespace, enum or control statement opens on the same line. Keep `} else {` together.
+A function, method, constructor, class, struct, namespace, enum or control statement opens its brace at the end of the line that introduces it, so a function opens the same way as a struct, a class or an `if`. Keep `} else {` together.
 
 ## CPP032 — Use four spaces
 
-Indent with four spaces and no tabs. Put a space after control keywords, around binary operators and assignment, and between a type and its brace initializer. Keep calls tight, as in `level_start(game, level)`, and align case labels with the switch.
+Indent with four spaces and no tabs, a namespace body included, so nesting shows. Put a space after control keywords, around binary operators and assignment, and between a type and its brace initializer. Keep calls tight, as in `level_start(game, level)`, and align case labels with the switch.
 
 ## CPP033 — Brace every body
 
@@ -456,7 +469,7 @@ These rules cover what C has no word for: classes, ownership, the standard libra
 
 ## CPP040 — Start with a struct and a function
 
-Use plain data and a prefixed free function for a match, a controller sample or a replay: `menu_reset(&menu)`. Use a class with member functions when private state enforces a rule that callers could otherwise break, such as returning a borrowed buffer exactly once. Keep a constructor cheap and valid, give an operation that can fail a named result, and keep logic out of global constructors and destructors.
+Use plain data and a prefixed free function for a match, a controller sample or a replay: `menu_reset(&menu)`. Use a class with member functions only where private fields protect a rule that callers could otherwise break, such as returning a borrowed buffer exactly once. A class reads as what it does before what it holds: the public section comes first, with constructors and destructor, then methods, then any public fields; the private section follows in the same order. Keep a constructor cheap and valid, give an operation that can fail a named result, and keep logic out of global constructors and destructors.
 
 ## CPP041 — Make ownership survive an early return
 
@@ -466,12 +479,10 @@ Put a release in a destructor when it is safe at that scope exit. Delete copying
 class SlotLease {
 public:
     /* The pool outlives the lease and the slot is already reserved. */
-    SlotLease(SlotPool* pool, u8 slot) : private_pool(pool), private_slot(slot)
-    {
+    SlotLease(SlotPool* pool, u8 slot) : private_pool(pool), private_slot(slot) {
     }
 
-    ~SlotLease()
-    {
+    ~SlotLease() {
         slot_release(private_pool, private_slot);
     }
 
@@ -488,44 +499,78 @@ In a tool, use an existing owning type such as `std::unique_ptr`. In gameplay, a
 
 ## CPP042 — Keep types visible
 
-Write the type on the left of every declaration: `u32 damage {0}`, `const Vec2* target {&enemy->position}`. `auto` is for a type that has no name, such as a lambda. Prefer a named operation to an overloaded operator that hides work, and allow no implicit converting constructors: mark a single-argument constructor `explicit`.
+Write the type on the left of every declaration: `u32 damage {0}`, `const Vec2* target {&enemy->position}`. Mark every local that is never reassigned `const`, so a plain local says it changes. Leave a by-value parameter plain. `auto` is for a type that has no name, such as a lambda. Prefer a named operation to an overloaded operator that hides work, and allow no implicit converting constructors: mark a single-argument constructor `explicit`.
 
 ## CPP043 — Bound the standard library work
 
-A fixed `std::array` is fine on a supported target. A `std::span` can describe a borrowed buffer inside a modern module, while shared game interfaces keep the pointer and count under CPP012. A view never extends the lifetime of its storage. Offline tools and desktop apps use vectors and strings freely with checked input limits. In play, prove that the operations you use neither allocate nor invalidate a live borrow.
+Engine, game and mod code walks a pool with an index loop over its live count and a const pointer to each element. A tool or desktop app walks a vector or a full array with a range-for and a const reference. A fixed `std::array` is fine on a supported target. A `std::span` can describe a borrowed buffer inside a modern module, while shared game interfaces keep the pointer and count under CPP012. A view never extends the lifetime of its storage. Offline tools and desktop apps use vectors and strings freely with checked input limits. In play, prove that the operations you use neither allocate nor invalidate a live borrow.
 
 ## CPP044 — Pay for abstractions where they run
 
 Use a small template when one algorithm truly serves several types, and check the link map for duplicate instantiations. Prefer composition and a named operation to a virtual call per object per tick. Keep virtual dispatch where the host requires it or measurement supports it, mark real overrides `override`, and never delete an owner through a base without a virtual destructor.
 
-A callback that engine, game or mod code stores is a function pointer with a `void*` context, named as a type in one place. It never allocates and it crosses a C boundary. Tools and desktop apps may store `std::function`. A short lambda used on the spot names each capture. A queued callback holds stable owned input or a checked handle, never a stack reference or `this` past its lifetime. Keep `using namespace` out of headers and shared sources.
+A callback called before the function returns is a template parameter named for its job, such as `VisitFunction visit`, with a lambda at the call site: no pointer and no allocation. A function pointer, like every C-compatibility form, needs proof that it is required. A callback that engine, game or mod code stores and calls later is a function pointer with a `void*` context, named as a type in one place, with its proof in a comment there: it crosses a C header, or it is stored during play, where `std::function` may allocate. Tools and desktop apps may store `std::function`. A short lambda used on the spot names each capture. A queued callback holds stable owned input or a checked handle, never a stack reference or `this` past its lifetime. Keep `using namespace` out of headers and shared sources.
 
 ```cpp
-typedef void (*FrameCallback)(void* context, u32 tick);
+static constexpr u8 ENEMY_CAPACITY {32};
+
+struct Enemy {
+    i16 x;
+    u8 health;
+};
+
+struct EnemyPool {
+    Enemy enemies[ENEMY_CAPACITY];
+    u8 count;
+};
+
+template <typename VisitFunction>
+static void enemy_pool_each(const EnemyPool* pool, VisitFunction visit) {
+    for (u8 index {0}; index < pool->count; ++index) {
+        visit(&pool->enemies[index]);
+    }
+}
+
+static u16 enemy_pool_health(const EnemyPool* pool) {
+    u16 total {0};
+    enemy_pool_each(pool, [&total](const Enemy* enemy) {
+        total = static_cast<u16>(total + enemy->health);
+    });
+    return total;
+}
+
+/* Proof: stored during play, where std::function may allocate (CPP020). */
+using FrameCallback = void (*)(void* context, u32 tick);
 
 struct FrameHook {
     FrameCallback callback;
     void* context;
 };
 
-static void frame_hook_run(const FrameHook* hook, u32 tick)
-{
+static void frame_hook_run(const FrameHook* hook, u32 tick) {
     hook->callback(hook->context, tick);
 }
 ```
 
 ## CPP045 — Contain exceptions and type information
 
-Engine, game and mod code builds with exceptions and RTTI off, and so do the dependencies it links. A plugin keeps its host's requirements. A tool or desktop app may throw inside a loader or adapter, and catches before any C function, public API or callback returns. Nothing throws across a C boundary. Use `noexcept` only where the operation keeps that promise, because a throw inside `noexcept` ends the process.
+All first-party C++ builds with exceptions and RTTI off: engine, game, mod, tool and desktop app alike, and the dependencies they link. A library that throws gets one adapter file, the only file built with exceptions on, which catches the library's documented exceptions and returns a result. Nothing throws out of that adapter or across a C boundary. A plugin keeps its host's requirements. Use `noexcept` only where the operation keeps that promise, because a throw inside `noexcept` ends the process.
 
 ```cpp
-static std::optional<u32> config_rate(const std::string& text)
-{
-    try {
-        return static_cast<u32>(std::stoul(text));
-    } catch (const std::exception&) {
-        return std::nullopt;
+/* std::optional<u32> is 8 bytes, so the rate comes back through rate_ptr. */
+[[nodiscard]] static bool config_rate(u32* rate_ptr, const char* text) {
+    if (text == nullptr || text[0] == '\0') {
+        return false;
     }
+    u32 rate {0};
+    for (const char* digit {text}; *digit != '\0'; ++digit) {
+        if (*digit < '0' || *digit > '9' || rate > 400000000u) {
+            return false;
+        }
+        rate = rate * 10 + static_cast<u32>(*digit - '0');
+    }
+    *rate_ptr = rate;
+    return true;
 }
 ```
 
@@ -553,8 +598,7 @@ struct PluginHeader {
 
 static constexpr u32 PLUGIN_VERSION {3};
 
-static bool plugin_accepts(const PluginHeader* header, size_t available_bytes)
-{
+static bool plugin_accepts(const PluginHeader* header, size_t available_bytes) {
     if (header == nullptr || available_bytes < sizeof(PluginHeader)) {
         return false;
     }
@@ -593,8 +637,7 @@ These offsets describe one invented host. If the target differs, fix the declara
 Check that the offset is inside the buffer before subtracting it from the length. Reject a zero stride, then check a table count against `remaining_bytes / stride`. Assemble a word in its documented order. An unaligned field must work on a host that requires aligned loads.
 
 ```cpp
-static bool read_u16_be(u16* value_ptr, const u8* bytes, size_t size, size_t offset)
-{
+static bool read_u16_be(u16* value_ptr, const u8* bytes, size_t size, size_t offset) {
     if (offset > size || size - offset < sizeof(u16)) {
         return false;
     }
@@ -626,13 +669,13 @@ For a port, record the compiler and flags, code size, worst stack use, peak pool
 
 ## Authority and application
 
-Uppercut C++ 1.0.0 is the house guide for C++. It applies with the C guide, which stays authoritative for C and for every header C can include. A project's documented rules win where they differ, so a codebase that already standardizes on another form keeps it until that project changes its own rules.
+Uppercut C++ 2.0.0 is the house guide for C++. It applies with the C guide, which stays authoritative for C and for every header C can include. A project's documented rules win where they differ, so a codebase that already standardizes on another form keeps it until that project changes its own rules.
 
 Review each change with four questions. Can the last index, the full count and the widest intermediate all be represented? Which owner holds the memory, and what happens at capacity, on the first tick and at teardown? Which compiler and game revision define the contract, and does a mismatch fail before any change? Which checks ran on the host, an emulator and hardware?
 
 ## Validation scope
 
-Every C++ block in this guide was compiled with GCC 13.3 and Clang 18.1 at `-std=c++20 -Wall -Wextra -Werror -pedantic`, with exceptions and RTTI off except for the CPP045 example. The legacy menu also compiled as C++11. A small prelude supplied the width aliases, `report_unexpected_value`, `SlotPool`, `slot_release` and `Game`. Behavior checks covered the 256-entry palette, an overflowing tile count, a full effect pool, level parsing, the plugin header and the byte reader. Console compilers, hardware timings and save-edit workflows are checks for each target.
+Every C++ block in this guide was compiled with GCC 14.4, Clang 21 and the PS2 EE compiler (GCC 15.2) at `-std=c++20 -Wall -Wextra -Werror -pedantic`, with exceptions and RTTI off. The legacy menu also compiled as C++11. A small prelude supplied the width aliases, `report_unexpected_value`, `SlotPool`, `slot_release` and `Game`. Behavior checks covered the 256-entry palette, an overflowing tile count, a full effect pool, level parsing, the configuration rate, the plugin header and the byte reader. Console compilers, hardware timings and save-edit workflows are checks for each target.
 
 ## Sources and reference map
 
