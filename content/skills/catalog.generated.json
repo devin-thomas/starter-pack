@@ -414,18 +414,19 @@
       "summary": "Put finished work on a phone-friendly review page, send the link, and read the reviewer's verdicts and answers back.",
       "category": "build",
       "order": 12,
-      "version": "1.0.1",
+      "version": "1.1.0",
       "relatedSkills": [
         "kits"
       ],
       "prerequisites": [],
       "hosted": {
         "current": "/skills/review-page/current/SKILL.md",
-        "versioned": "/skills/review-page/1.0.1/SKILL.md"
+        "versioned": "/skills/review-page/1.1.0/SKILL.md"
       },
       "hostedVersions": [
         "1.0.0",
-        "1.0.1"
+        "1.0.1",
+        "1.1.0"
       ],
       "source": "devin-thomas/skills"
     },

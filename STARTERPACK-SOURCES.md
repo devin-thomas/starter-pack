@@ -11,7 +11,7 @@ The plugin bundles the 35 skills of the `@uppercut-labs/skills` 2.3.0 catalog, t
 | --- | --- |
 | `devin-thomas/skills` | 35 |
 
-Release 2.3.0: [skills-distribution-2.3.0.tgz](https://github.com/devin-thomas/skills/releases/download/v2.3.0/skills-distribution-2.3.0.tgz), SHA-256 `b00fa04f13aa9d0abcbf32f1725ba3abc4f1e4d44ebd6618d1867ed29c5b5893`.
+Release 2.3.0: [skills-distribution-2.3.0.tgz](https://github.com/devin-thomas/skills/releases/download/v2.3.0/skills-distribution-2.3.0.tgz), SHA-256 `20fa0d969bf40940e79d50a3e7ba56052b6da07c1947f5ec218d2e73afc9e4f4`.
 <!-- sync-skills:end -->
 
 ## Take a skills release

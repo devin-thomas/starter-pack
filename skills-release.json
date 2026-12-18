@@ -6,7 +6,7 @@
   "artifact": {
     "name": "skills-distribution-2.3.0.tgz",
     "url": "https://github.com/devin-thomas/skills/releases/download/v2.3.0/skills-distribution-2.3.0.tgz",
-    "sha256": "b00fa04f13aa9d0abcbf32f1725ba3abc4f1e4d44ebd6618d1867ed29c5b5893"
+    "sha256": "20fa0d969bf40940e79d50a3e7ba56052b6da07c1947f5ec218d2e73afc9e4f4"
   },
-  "filesDigest": "1192161db32d87c9c4638868fa927787da0d1579adb20de343fb747768e6a40b"
+  "filesDigest": "d95fddd9bd8e9bc9f6fe0bdf8409b00ae7e0a3146490d2716d3591f4182b2edf"
 }

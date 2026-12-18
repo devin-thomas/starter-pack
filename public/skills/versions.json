@@ -111,9 +111,9 @@
     },
     {
       "id": "review-page",
-      "version": "1.0.1",
+      "version": "1.1.0",
       "current": "/skills/review-page/current/SKILL.md",
-      "versioned": "/skills/review-page/1.0.1/SKILL.md"
+      "versioned": "/skills/review-page/1.1.0/SKILL.md"
     },
     {
       "id": "claude-artifact-workflows",
