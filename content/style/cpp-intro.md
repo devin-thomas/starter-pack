@@ -4,7 +4,7 @@ Uppercut C++ starts from the 39 C rules and keeps them wherever C++ offers no re
 
 ## Finished and approved
 
-C++ 1.0.0 is the stable house guide. All 52 rules are accepted and ready for agents to read and apply; no further owner decisions or guide-level approval remain. Each decision that differs from C was made against the owner's own C++ in games, mods, tools and desktop apps.
+C++ 2.0.0 is the stable house guide. All 52 rules are accepted and ready for agents to read and apply; no further owner decisions or guide-level approval remain. The owner made each decision that differs from C against compiled examples and measured costs. 2.0.0 replaces the 1.0.0 that was published before his review: functions open their brace on the same line, exceptions are off in all first-party C++, and a value crosses a call by value only when it fits in the smallest target pointer.
 
 ## How to apply it
 

@@ -46,10 +46,10 @@ The owner's October 31 instruction adds D026, JS029, and RX034: website and appl
 
 Keep guide metadata, introductions, README, skill description, generated human/Markdown/JSON resources, catalogs, surface checks, browser heading counts, and the style skill's exact Git blob pins aligned. The public source is authoritative; historical internal reports remain immutable. Publication tests verify the policy reaches reading and agent surfaces, not automatic enforcement in every consuming website.
 
-## C and C++ 1.0.0
+## C 1.0.0 and C++ 2.0.0
 
-C and C++ are finished and owner-approved: `status: stable`, `version: 1.0.0`, accepted through `C039` and `CPP052`. The owner approved C001–C038 on 2026-12-02, added C039 on 2026-12-05, and decided the C++ rules on 2026-12-16 against his own C++ code.
+C and C++ are finished and owner-approved: `status: stable`, C `version: 1.0.0` accepted through `C039`, and C++ `version: 2.0.0` accepted through `CPP052`. The owner approved C001–C038 on 2026-12-02 and added C039 on 2026-12-05. C++ 1.0.0 was published on 2026-12-16 before the owner had answered every question; he decided the C++ rules in review rounds on 2026-12-16 and 2026-12-17, and 2.0.0 carries those decisions.
 
 `c.md` publishes Uppercut Engine's C guide. Its text from "Scope and levels" onward is generated from `upstream/c-style.md`, a copy of the engine's `docs/c-style.md`, with rule headings raised from level three to level two. `node scripts/c-style-upstream.mjs` fails when the two differ; to take a newer engine copy, replace `upstream/c-style.md` and run it with `--write`. Edit the rule text in the engine, never here.
 
-`cpp.md` has 52 numbered rules and 11 supporting sections, and `c.md` has 39 rules and 5 supporting sections. Every C++ example was compiled with GCC 13.3 and Clang 18.1 at `-std=c++20 -Wall -Wextra -Werror -pedantic` on 2026-12-17, with behavior checks for the palette, tile count, effect pool, level parse, plugin header and byte reader. Starter Pack CI checks publication structure and parity, not C or C++ compilation.
+`cpp.md` has 52 numbered rules and 11 supporting sections, and `c.md` has 39 rules and 5 supporting sections. Every C++ example was compiled with GCC 14.4, Clang 21 and the PS2 EE compiler (GCC 15.2) at `-std=c++20 -Wall -Wextra -Werror -pedantic` with exceptions and RTTI off on 2026-12-17, and the legacy menu also as C++11. Behavior checks ran the palette, tile count, effect pool, level parse, configuration rate, plugin header, byte reader, spawn check and enemy pool examples. Starter Pack CI checks publication structure and parity, not C or C++ compilation.
