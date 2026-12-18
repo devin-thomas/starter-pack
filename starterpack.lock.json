@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "plugin": "starterpack",
-  "version": "2.3.0",
+  "version": "2.3.1",
   "skills": [
     {
       "id": "starter-pack",
@@ -405,7 +405,7 @@
     {
       "id": "style",
       "source": "devin-thomas/skills",
-      "revision": "40c737f8ccb424664c37178e77173dc7292d4ada",
+      "revision": "a5f149187aa2bd60df622bfcc74757fc9aad70d9",
       "files": [
         {
           "path": "SKILL.md",
@@ -417,7 +417,7 @@
         },
         {
           "path": "dvn.json",
-          "gitBlobSha": "26f114ab522282243b1615494185ae00b2d569ea"
+          "gitBlobSha": "04e9fa5a3e90866a2627b1c25652ca2862c2c4b1"
         }
       ]
     },
