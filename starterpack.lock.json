@@ -1,50 +1,50 @@
 {
   "schemaVersion": 1,
   "plugin": "starterpack",
-  "version": "2.1.0",
+  "version": "2.3.0",
   "skills": [
     {
       "id": "starter-pack",
       "source": "devin-thomas/skills",
-      "revision": "91dbd6e9f00002d019689474e268493bfff91b05",
+      "revision": "58bae16e0abc6f6f7d5124c12b213aa88994ba94",
       "files": [
         {
           "path": "SKILL.md",
-          "gitBlobSha": "14fe27784b072eae1e554ffaf38f7865d7feb605"
+          "gitBlobSha": "e76b8ac0cedfa26c05c26a42cfb74cdd14e1558b"
         },
         {
           "path": "dvn.json",
-          "gitBlobSha": "a5a4eefc307b664ad9b63776ebf9e2eee40e2e11"
+          "gitBlobSha": "40861ea3b1cac4e226ae8cf64283c57839af49a1"
         }
       ]
     },
     {
       "id": "computer-setup",
       "source": "devin-thomas/skills",
-      "revision": "9baab21c37155ac53ad65496f7693e16e0591c7c",
+      "revision": "3edecd8fac0f26d50a810019307bbd675d8f57cd",
       "files": [
         {
           "path": "SKILL.md",
-          "gitBlobSha": "20bde0995cb31e263e78c062a490889fe32ee3cc"
+          "gitBlobSha": "77877232f4b000ed6d154572fb2a01983944ae49"
         },
         {
           "path": "dvn.json",
-          "gitBlobSha": "fcb5259b91c054028c34bf029f674b778997dfad"
+          "gitBlobSha": "919b368f11f00bb1cf130279dfe28f3a2797bf1b"
         }
       ]
     },
     {
       "id": "grill-to-build",
       "source": "devin-thomas/skills",
-      "revision": "1501662c78c1fa954930fc2399815ec0ff90e530",
+      "revision": "c8f5fc8d43ba992b40ecc2a0356ad60aa2e0fdf9",
       "files": [
         {
           "path": "README.md",
-          "gitBlobSha": "c2f7426d3f775d9f8464660faf1287c8e8e1b146"
+          "gitBlobSha": "86dd668ff349218a03b78365953c13ddd53119b4"
         },
         {
           "path": "SKILL.md",
-          "gitBlobSha": "40fd69d7eabf22cca3ab9374c92401df1690be11"
+          "gitBlobSha": "a613ed7a3cd27668bc1ef7a098485d52f0c332fd"
         },
         {
           "path": "agents/openai.yaml",
@@ -52,7 +52,7 @@
         },
         {
           "path": "dvn.json",
-          "gitBlobSha": "228d3f5c3c609347599af9f6bdd63844458db5bb"
+          "gitBlobSha": "224ada986f9ba92d2ec3615d303e0020350a303f"
         },
         {
           "path": "profiles/figma.md",
@@ -60,15 +60,15 @@
         },
         {
           "path": "references/artifact-contracts.md",
-          "gitBlobSha": "32f4bb41381afef50b8c1035865cb0520a5fba75"
+          "gitBlobSha": "96de19c46a6f5dd4df69e0e5138c5d46054d95f0"
         },
         {
           "path": "references/grilling-and-modeling.md",
-          "gitBlobSha": "3119e538233af0a83e008b9defb4c23d614ed524"
+          "gitBlobSha": "143f4025d4b4e22168d84f98956802fd79dde392"
         },
         {
           "path": "references/migration-from-context.md",
-          "gitBlobSha": "0f4da34e4bb13554af299a329eeffc345b395f7c"
+          "gitBlobSha": "3e39192e6d9263c4838d38ded2f01b2fcc8b34c8"
         },
         {
           "path": "references/preferences-and-diagrams.md",
@@ -80,7 +80,7 @@
         },
         {
           "path": "references/presentation-and-interaction.md",
-          "gitBlobSha": "02af43261d0a9452b5e739098a6621273f016475"
+          "gitBlobSha": "4b8a2cd8a629f3721a375a6c31be5fe847c339b6"
         },
         {
           "path": "references/specification-tickets-and-build.md",
@@ -405,19 +405,19 @@
     {
       "id": "style",
       "source": "devin-thomas/skills",
-      "revision": "43fa2527e25b969ae71359f97d082acf4145ab3d",
+      "revision": "40c737f8ccb424664c37178e77173dc7292d4ada",
       "files": [
         {
           "path": "SKILL.md",
-          "gitBlobSha": "6d52812e9b753e06b1efbf6023bb9a7c0d81a75b"
+          "gitBlobSha": "a2e42132f74bea8948360dbe936891b813944b9c"
         },
         {
           "path": "agents/openai.yaml",
-          "gitBlobSha": "76a0c5b468c9af21f8605bbdb49f74f043b26c0e"
+          "gitBlobSha": "35334752745efb4e88c4c1d5064c90acf3349c55"
         },
         {
           "path": "dvn.json",
-          "gitBlobSha": "7c5587ea9a39edd21680498441a0b4b7fe34f608"
+          "gitBlobSha": "26f114ab522282243b1615494185ae00b2d569ea"
         }
       ]
     },
@@ -568,7 +568,7 @@
     {
       "id": "review-page",
       "source": "devin-thomas/skills",
-      "revision": "045fd3dc58df99fa5d163b1e64580765ee8c4125",
+      "revision": "bdb7baaa38cc1d688d070aff4fb4db3772acaf5c",
       "files": [
         {
           "path": "LICENSE",
@@ -576,7 +576,7 @@
         },
         {
           "path": "SKILL.md",
-          "gitBlobSha": "c47f9a295856767a5f3a9f8cefa595ee071dcfc3"
+          "gitBlobSha": "b8f17fab5d5dacd699b375b774b61c6bb76305a7"
         },
         {
           "path": "agents/openai.yaml",
@@ -584,7 +584,7 @@
         },
         {
           "path": "dvn.json",
-          "gitBlobSha": "96a05ab61be01a30f72525aec5ebc2432dc58270"
+          "gitBlobSha": "7759e7862cec559171fdf3fc358181d2129be7ae"
         }
       ]
     },
