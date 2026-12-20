@@ -46,9 +46,9 @@ The owner's October 31 instruction adds D026, JS029, and RX034: website and appl
 
 Keep guide metadata, introductions, README, skill description, generated human/Markdown/JSON resources, catalogs, surface checks, browser heading counts, and the style skill's exact Git blob pins aligned. The public source is authoritative; historical internal reports remain immutable. Publication tests verify the policy reaches reading and agent surfaces, not automatic enforcement in every consuming website.
 
-## C 1.0.0 and C++ 2.0.0
+## C 2.0.0 and C++ 2.0.0
 
-C and C++ are finished and owner-approved: `status: stable`, C `version: 1.0.0` accepted through `C039`, and C++ `version: 2.0.0` accepted through `CPP052`. The owner approved C001–C038 on 2026-12-02 and added C039 on 2026-12-05. C++ 1.0.0 was published on 2026-12-16 before the owner had answered every question; he decided the C++ rules in review rounds on 2026-12-16 and 2026-12-17, and 2.0.0 carries those decisions.
+C and C++ are finished and owner-approved: `status: stable`, C `version: 2.0.0` accepted through `C039`, and C++ `version: 2.0.0` accepted through `CPP052`. The owner approved C001–C038 on 2026-12-02 and added C039 on 2026-12-05. C++ 1.0.0 was published on 2026-12-16 before the owner had answered every question; he decided the C++ rules in review rounds on 2026-12-16 and 2026-12-17, and 2.0.0 carries those decisions. C 2.0.0 (2026-12-20) carries his 2026-12-16 decision that a function's brace opens on the same line, and drops the approval line and ticket references that the engine's own guide no longer has.
 
 `c.md` publishes Uppercut Engine's C guide. Its text from "Scope and levels" onward is generated from `upstream/c-style.md`, a copy of the engine's `docs/c-style.md`, with rule headings raised from level three to level two. `node scripts/c-style-upstream.mjs` fails when the two differ; to take a newer engine copy, replace `upstream/c-style.md` and run it with `--write`. Edit the rule text in the engine, never here.
 
