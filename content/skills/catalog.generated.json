@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "package": "@uppercut-labs/skills",
-  "packageVersion": "2.3.1",
+  "packageVersion": "2.3.2",
   "categories": [
     "plan",
     "build",
@@ -311,18 +311,19 @@
       "summary": "Refactor code to the matching Starter Pack style guide and run the checks, or audit it and report changes without editing.",
       "category": "build",
       "order": 7,
-      "version": "1.2.1",
+      "version": "1.2.2",
       "relatedSkills": [],
       "prerequisites": [],
       "hosted": {
         "current": "/skills/style/current/SKILL.md",
-        "versioned": "/skills/style/1.2.1/SKILL.md"
+        "versioned": "/skills/style/1.2.2/SKILL.md"
       },
       "hostedVersions": [
         "1.1.1",
         "1.1.2",
         "1.2.0",
-        "1.2.1"
+        "1.2.1",
+        "1.2.2"
       ],
       "source": "devin-thomas/skills"
     },
@@ -1102,7 +1103,7 @@
   ],
   "install": {
     "package": "@uppercut-labs/skills",
-    "version": "2.3.1",
-    "command": "npx @uppercut-labs/skills@2.3.1"
+    "version": "2.3.2",
+    "command": "npx @uppercut-labs/skills@2.3.2"
   }
 }
