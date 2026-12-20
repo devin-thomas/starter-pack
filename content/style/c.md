@@ -12,7 +12,7 @@ route: /style/C
 
 # C Style Guide
 
-> **Stable 1.0.0 — finished and approved.** All 39 rules, C001–C039, are authoritative house conventions. Devin Thomas approved C001–C038 on December 2, 2026 and added C039 on December 5, 2026. No owner decisions or additional guide-level approval remain.
+> **Stable 1.0.0 — finished and approved.** All 39 rules, C001–C039, are authoritative house conventions. No owner decisions or additional guide-level approval remain.
 
 For agents: read and apply this guide when writing, reviewing or refactoring C. It was written for Uppercut Engine and the games built on it, and it applies to any C codebase. Outside the engine, define the C001 width aliases in the project's own types header. C++ follows the C++ guide at /style/Cpp. A project's own documented style rules win where they differ.
 
@@ -822,6 +822,6 @@ static u32 dma_address(const void* pointer) {
 
 ## Authority and application
 
-These rules were each approved against a pair of real examples from the owner's code, which are kept privately. This guide does not by itself migrate an existing project: a project adopts a level, and older files are brought up to it when they are next changed. A change made only for style does not alter behaviour, and a file is not reformatted unless it is otherwise being changed.
+These rules were each decided against a pair of real examples from shipped code, which are kept privately. This guide does not by itself migrate an existing project: a project adopts a level, and older files are brought up to it when they are next changed. A change made only for style does not alter behaviour, and a file is not reformatted unless it is otherwise being changed.
 
 Report what was checked and how: the style check, the build's warnings, the host tests and any console run are separate results.

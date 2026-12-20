@@ -1,9 +1,9 @@
-<!-- Copied from uppercut-labs/uppercut-engine-internal docs/c-style.md at 1d5d402. Replace this file with a newer engine copy, then run: node scripts/c-style-upstream.mjs --write -->
+<!-- Copied from docs/c-style.md in uppercut-labs/uppercut-engine. Replace this file with a newer engine copy, then run: node scripts/c-style-upstream.mjs --write -->
 # C Style Guide
 
-> **Approved by Devin Thomas on December 2, 2026.** All 38 rules, C001–C038, are the house conventions for C. No further approval is needed before applying them. C039 was added on December 5, 2026 at his request (UCE-089).
+All 39 rules, C001–C039, are the house conventions for C. C039 was added on December 5, 2026.
 
-For agents: read and apply this guide when writing C for Uppercut Engine or a project built on it. Every rule was decided against real code from the owner's games. The examples here are generic; they show the same contrasts.
+For agents: read and apply this guide when writing C for Uppercut Engine or a project built on it. Every rule was decided against real code from shipped games. The examples here are generic; they show the same contrasts.
 
 ## Scope and levels
 
@@ -811,6 +811,6 @@ static u32 dma_address(const void* pointer) {
 
 ## Authority and application
 
-These rules were each approved against a pair of real examples from the owner's code, which are kept privately. This guide does not by itself migrate an existing project: a project adopts a level, and older files are brought up to it when they are next changed. A change made only for style does not alter behaviour, and a file is not reformatted unless it is otherwise being changed.
+These rules were each decided against a pair of real examples from shipped code, which are kept privately. This guide does not by itself migrate an existing project: a project adopts a level, and older files are brought up to it when they are next changed. A change made only for style does not alter behaviour, and a file is not reformatted unless it is otherwise being changed.
 
 Report what was checked and how: the style check, the build's warnings, the host tests and any console run are separate results.
