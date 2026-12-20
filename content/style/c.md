@@ -4,15 +4,15 @@ title: C
 summary: Uppercut C is a 39-rule C23 house style for retro and modern game code, built around exact widths, owned state, closed enums, visible failure and checked layouts.
 human_summary: C23 written for Uppercut Engine and the consoles it targets, so a maintainer can see every width, owner, write and failure from the line in front of them.
 status: stable
-updated: "2026-12-17"
+updated: "2026-12-20"
 accepted_through: C039
-version: 1.0.0
+version: 2.0.0
 route: /style/C
 ---
 
 # C Style Guide
 
-> **Stable 1.0.0 — finished and approved.** All 39 rules, C001–C039, are authoritative house conventions. Devin Thomas approved C001–C038 on December 2, 2026 and added C039 on December 5, 2026. No owner decisions or additional guide-level approval remain.
+> **Stable 2.0.0 — finished and approved.** All 39 rules, C001–C039, are authoritative house conventions. No owner decisions or additional guide-level approval remain.
 
 For agents: read and apply this guide when writing, reviewing or refactoring C. It was written for Uppercut Engine and the games built on it, and it applies to any C codebase. Outside the engine, define the C001 width aliases in the project's own types header. C++ follows the C++ guide at /style/Cpp. A project's own documented style rules win where they differ.
 
@@ -160,7 +160,7 @@ Checked by review.
 Choose each integer's width from the range it can reach, and use the same width for the same value everywhere it travels. Check arithmetic before narrowing: products, shifts and packed bits. Narrowing is always an explicit cast, and a counter that must not wrap saturates.
 
 ```c
-u8 stage;                                 /* 0 to 7 everywhere it is passed */
+u8 stage; /* 0 to 7 everywhere it is passed */
 
 void stage_start(Game* game, u8 stage);
 
@@ -263,11 +263,16 @@ A value the size of a pointer or smaller is passed by value. Every structure is 
 Measured on the console compilers, the pointer form was smaller or equal in code and stack in every case, and about 40% smaller on PlayStation 2.
 
 ```c
+typedef struct {
+    float x;
+    float y;
+    float z;
+} Vec3;
+
 void vec3_scale(Vec3* out, const Vec3* vector, float factor);
 void vec3_add(Vec3* out, const Vec3* left, const Vec3* right);
 
-void predict_position(Vec3* out, const Vec3* position, const Vec3* velocity, float ticks)
-{
+void predict_position(Vec3* out, const Vec3* position, const Vec3* velocity, float ticks) {
     Vec3 step;
     vec3_scale(&step, velocity, ticks);
     vec3_add(out, position, &step);
@@ -277,8 +282,13 @@ void predict_position(Vec3* out, const Vec3* position, const Vec3* velocity, flo
 Avoid:
 
 ```c
-Vec3 predict_position(Vec3 position, Vec3 velocity, float ticks)
-{
+typedef struct {
+    float x;
+    float y;
+    float z;
+} Vec3;
+
+Vec3 predict_position(Vec3 position, Vec3 velocity, float ticks) {
     return vec3_add(position, vec3_scale(velocity, ticks));
 }
 
@@ -459,7 +469,7 @@ enum {
     ENEMY_CAPACITY = 64
 };
 
-static Enemy enemies[ENEMY_CAPACITY];     /* in a platform or pool-owning file */
+static Enemy enemies[ENEMY_CAPACITY]; /* in a platform or pool-owning file */
 ```
 
 Avoid:
@@ -624,8 +634,7 @@ Checked by the style checker.
 `goto` is not used. A failure path is an early return, a nested check or a small function.
 
 ```c
-static bool copy_save(const SaveSlot* from, SaveSlot* to)
-{
+static bool copy_save(const SaveSlot* from, SaveSlot* to) {
     if (!slot_read(from)) {
         return false;
     }
@@ -675,15 +684,14 @@ Avoid:
 /* TODO fix later */
 ```
 
-## C031 — A function's brace goes on its own line
+## C031 — Open every brace on the same line
 
 Checked by the formatter.
 
-A function's opening brace is on its own line. A control statement's brace stays on the same line, with `} else {` together.
+A function, like a struct, enum or control statement, opens its brace at the end of the line that introduces it, with `} else {` together.
 
 ```c
-void game_reset(Game* game)
-{
+void game_reset(Game* game) {
     if (game->is_paused) {
         game_resume(game);
     } else {
@@ -695,7 +703,8 @@ void game_reset(Game* game)
 Avoid:
 
 ```c
-void game_reset(Game* game) {
+void game_reset(Game* game)
+{
 ```
 
 ## C032 — Spaced
@@ -794,8 +803,7 @@ Native code that needs a hardware address as a pointer calls the console's addre
 ```c
 #include "uce/native/ps2_address.h"
 
-static const volatile u32* vu1_data(void)
-{
+static const volatile u32* vu1_data(void) {
     return uce_ps2_hardware_word(VU1_DATA_ADDRESS);
 }
 ```
@@ -803,8 +811,7 @@ static const volatile u32* vu1_data(void)
 Avoid:
 
 ```c
-static u32 dma_address(const void* pointer)
-{
+static u32 dma_address(const void* pointer) {
     union {
         const void* as_pointer;
         u32 as_word;
@@ -815,6 +822,6 @@ static u32 dma_address(const void* pointer)
 
 ## Authority and application
 
-These rules were each approved against a pair of real examples from the owner's code, which are kept privately. This guide does not by itself migrate an existing project: a project adopts a level, and older files are brought up to it when they are next changed. A change made only for style does not alter behaviour, and a file is not reformatted unless it is otherwise being changed.
+These rules were each decided against a pair of real examples from shipped code, which are kept privately. This guide does not by itself migrate an existing project: a project adopts a level, and older files are brought up to it when they are next changed. A change made only for style does not alter behaviour, and a file is not reformatted unless it is otherwise being changed.
 
 Report what was checked and how: the style check, the build's warnings, the host tests and any console run are separate results.

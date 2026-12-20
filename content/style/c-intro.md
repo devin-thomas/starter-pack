@@ -4,7 +4,7 @@ Uppercut C was written for Uppercut Engine and retro console games, where a byte
 
 ## Finished and approved
 
-C 1.0.0 is the stable house guide. All 39 rules are accepted and ready for agents to read and apply; no further owner decisions or guide-level approval remain. The rule text matches Uppercut Engine's own copy word for word, and a check keeps the two the same.
+C 2.0.0 is the stable house guide. All 39 rules are accepted and ready for agents to read and apply; no further owner decisions or guide-level approval remain. 2.0.0 replaces the 1.0.0 that put a function's brace on its own line: every brace, function included, now opens on the same line (C031). The rule text matches Uppercut Engine's own copy word for word, and a check keeps the two the same.
 
 ## How to apply it
 

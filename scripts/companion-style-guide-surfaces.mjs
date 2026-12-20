@@ -73,7 +73,7 @@ const specs = [
     "rules": 39,
     "headings": 44,
     "accepted": "C039",
-    "version": "1.0.0",
+    "version": "2.0.0",
     "status": "stable"
   },
   {
