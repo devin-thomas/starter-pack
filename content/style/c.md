@@ -194,7 +194,7 @@ typedef struct {
 Avoid:
 
 ```c
-i32 det_fx_mul(i32 a, i32 b);
+i32 sim_fx_mul(i32 a, i32 b);
 typedef struct { float x, y, z; } V;
 ```
 
