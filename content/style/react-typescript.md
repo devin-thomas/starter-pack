@@ -4,7 +4,7 @@ title: React + TypeScript
 summary: An explicit React house style extending the TypeScript contract with owned state, deliberate effects, small component APIs, and a scoped Next.js profile.
 human_summary: React is a UI framework; this guide applies Devin’s TypeScript ownership and contract rules to components, hooks, effects, browser boundaries, and an optional Next.js profile.
 status: stable
-updated: "2026-10-31"
+updated: "2026-12-24"
 accepted_through: RX034
 version: 1.1.0
 route: /style/React-TypeScript
@@ -14,7 +14,7 @@ route: /style/React-TypeScript
 
 > **Stable 1.1.0 — finished and approved.** All 34 rules, RX001–RX034, are authoritative house conventions. No owner decisions or additional guide-level approval remain.
 
-For agents: apply this completed guide alongside TypeScript 1.1.0 when working on React + TypeScript. RX006 records the accepted React hook-binding exception. Preserve the target repository's existing contracts; accepting this guide does not itself authorize an application migration or dependency upgrade.
+For agents: apply this completed guide alongside TypeScript 1.1.0 when working on React + TypeScript. RX006 records the accepted React hook-binding exception. Preserve the target repository's existing contracts; accepting this guide does not itself authorize an application migration or dependency upgrade. Each rule says how it is checked. `uvx uppercut-style-check` is the style checker those lines name, and a review covers the rest.
 
 ## Scope
 
@@ -23,6 +23,8 @@ This framework companion inherits TypeScript 1.1.0; it does not replace or weake
 Do not translate Android service ownership into a browser service layer by default. Transfer the responsibility and lifetime principles, then use the runtime actually present. Framework conventions that genuinely differ from first-party defaults must be narrow and visible.
 
 ## RX001 — Keep the TypeScript contract intact
+
+Checked by tsc and the TypeScript checks (D001, D012, D013, D015, D017), and by review.
 
 *Accepted inherited principle.*
 
@@ -34,6 +36,8 @@ Retain the accepted compiler safety baseline and add the repository's JSX, modul
 
 ## RX002 — Return the render contract actually promised
 
+Checked by the style checker for React.FC and JSX.Element, and by review.
+
 *Accepted React convention.*
 
 Give named components explicit return types. Use `ReactElement` for a component that returns an element and `ReactElement | null` when intentional absence is part of its API. Use `ReactNode` for genuine arbitrary renderable content, not merely to avoid describing a narrower result. Server async components declare the corresponding `Promise<...>` result under their framework contract.
@@ -43,6 +47,8 @@ Keep `children` and named slots explicit in the props type. Do not wrap every de
 **Basis:** [TS:D001](https://starter.uppercut-labs.com/style/TypeScript) · [TS:D015](https://starter.uppercut-labs.com/style/TypeScript) · [R:TYPES](https://react.dev/learn/typescript)
 
 ## RX003 — Treat props as small, named contracts
+
+Checked by the style checker for writable fields in *Props types, and by review.
 
 *Accepted inherited principle.*
 
@@ -54,6 +60,8 @@ A child receives the values and capabilities it needs: a title and `onRenameRequ
 
 ## RX004 — Use named functions and exports; preserve framework entry points
 
+Checked by the TypeScript checks (D014, D023, D024), and by review.
+
 *Accepted inherited principle.*
 
 Use function declarations for named components, hooks, and ordinary operations. Use explicitly typed arrows for supplied behavior and first-class function values. Prefer named exports and keep internal helpers unexported.
@@ -64,6 +72,8 @@ An actual framework entry file may require a default export. Keep that exception
 
 ## RX005 — Use library generics without creating a house hook framework
 
+Checked by review.
+
 *Accepted inherited principle.*
 
 Write a hook type argument when it supplies meaningful domain information, such as a closed screen-state union or a nullable DOM reference. Library `useState<T>` and `useRef<T>` do not need two application uses to justify their generic signatures.
@@ -73,6 +83,8 @@ Do not introduce `useGenericFeature`, a universal async-state engine, or custom 
 **Basis:** [TS:D019](https://starter.uppercut-labs.com/style/TypeScript) · [KT:K013](https://starter.uppercut-labs.com/style/Kotlin)
 
 ## RX006 — Separate render bindings from live hook handles
+
+Checked by the TypeScript checks (D002), which leave these three hooks alone.
 
 *Accepted owner decision — RX-Q01 A.*
 
@@ -105,6 +117,8 @@ Do not reassign a render snapshot or mutate it through either spelling. Updates 
 
 ## RX007 — State is a render snapshot, not a mutable record
 
+Checked by the style checker for changes made through the state variable, and by review.
+
 *Accepted React convention.*
 
 Read the state for the current render and request a next value through the setter or owner command. Never assign to the captured state variable or mutate its published arrays, objects, or nested fields. Copy the structures that actually change and avoid retaining writable aliases.
@@ -114,6 +128,8 @@ Reading a variable immediately after requesting an update is not confirmation th
 **Basis:** [KT:K003](https://starter.uppercut-labs.com/style/Kotlin) · [R:PURITY](https://react.dev/reference/rules/components-and-hooks-must-be-pure) · [R:STATE](https://react.dev/reference/react/useState)
 
 ## RX008 — Model related alternatives as named variants
+
+Checked by review.
 
 *Accepted inherited principle.*
 
@@ -125,6 +141,8 @@ Complete consumers retain the shared `assertNever` rule. A query library's exter
 
 ## RX009 — Use reducers for coupled transitions, not ceremonial actions
 
+Checked by review.
+
 *Accepted React convention.*
 
 Keep a simple independent value in local state. Move coordinated transitions into a pure reducer or named transition function when several events share invariants or the transition needs direct tests. Choose by responsibility rather than a fixed count of useState calls.
@@ -134,6 +152,8 @@ An action describes a real transition; it must not become a global string-comman
 **Basis:** [TS:D020](https://starter.uppercut-labs.com/style/TypeScript) · [GD:G012](https://starter.uppercut-labs.com/style/Godot) · [KT:K016](https://starter.uppercut-labs.com/style/Kotlin)
 
 ## RX010 — Keep derived values derived
+
+Checked by review.
 
 *Accepted inherited principle.*
 
@@ -145,6 +165,8 @@ Memoize a calculation only for an actual performance reason. Memoization is not 
 
 ## RX011 — Separate editable drafts from committed data
 
+Checked by review.
+
 *Accepted inherited principle.*
 
 A form may own a local editable draft while a repository, service, or server owns committed data. Name that distinction and decide when the draft is initialized, saved, discarded, or invalidated by a different entity. Passing an initial value does not imply perpetual bidirectional synchronization.
@@ -154,6 +176,8 @@ Validate at submission and preserve a failed draft for deliberate recovery. Do n
 **Basis:** [GD:G012](https://starter.uppercut-labs.com/style/Godot) · [KT:K003](https://starter.uppercut-labs.com/style/Kotlin) · [KT:K015](https://starter.uppercut-labs.com/style/Kotlin)
 
 ## RX012 — Commands go through semantic callbacks
+
+Checked by review.
 
 *Accepted inherited principle.*
 
@@ -165,6 +189,8 @@ Adapt a framework event into a domain value at the UI boundary. Use the correctl
 
 ## RX013 — A custom hook owns a coherent relationship
 
+Checked by the style checker for components declared inside or called like functions, by eslint-plugin-react-hooks (rules-of-hooks), and by review.
+
 *Accepted React convention.*
 
 A hook combines React-dependent behavior with one understandable responsibility, such as subscribing to an owner or coordinating a form draft. A pure calculation remains an ordinary function. Moving an entire application component into `useApplication` does not improve ownership.
@@ -174,6 +200,8 @@ Call ordinary hooks in React's supported locations and preserve their order. Do 
 **Basis:** [GD:G007](https://starter.uppercut-labs.com/style/Godot) · [GD:G015](https://starter.uppercut-labs.com/style/Godot) · [KT:K021](https://starter.uppercut-labs.com/style/Kotlin) · [R:RULES](https://react.dev/reference/rules)
 
 ## RX014 — Context distributes dependencies; it does not justify global state
+
+Checked by review.
 
 *Accepted inherited principle.*
 
@@ -185,6 +213,8 @@ Split unrelated concerns when their ownership or update patterns differ, not jus
 
 ## RX015 — Adapt external stores with a truthful snapshot contract
 
+Checked by review.
+
 *Accepted React convention.*
 
 An owner outside React needs an intentional subscription adapter. Where appropriate, use `useSyncExternalStore` with a subscription and a stable snapshot representation rather than improvised effect-and-force-render plumbing.
@@ -194,6 +224,8 @@ Do not return a newly allocated snapshot on every read when nothing changed. For
 **Basis:** [KT:K015-K016](https://starter.uppercut-labs.com/style/Kotlin) · [R:EXTERNAL](https://react.dev/reference/react/useSyncExternalStore)
 
 ## RX016 — Rendering must not perform observable work
+
+Checked by the style checker for requests, storage writes and listeners in the body of a component or hook, and by review.
 
 *Accepted React convention.*
 
@@ -205,6 +237,8 @@ User commands belong in event handling; ongoing external relationships belong at
 
 ## RX017 — Effects synchronize external relationships
 
+Checked by review.
+
 *Accepted React convention.*
 
 Use an effect when a rendered identity must establish, update, or end a relationship with something external to React. Do not use effects to chain internal calculations or to infer that a user clicked Save from an unrelated state change.
@@ -214,6 +248,8 @@ Keep independent relationships in separate effects when their lifetimes differ. 
 **Basis:** [KT:K024](https://starter.uppercut-labs.com/style/Kotlin) · [R:EFFECTS](https://react.dev/learn/you-might-not-need-an-effect)
 
 ## RX018 — Dependencies and cleanup describe actual lifetime
+
+Checked by the style checker for async effect callbacks and silenced dependency warnings, by eslint-plugin-react-hooks (exhaustive-deps), and by review.
 
 *Accepted React convention.*
 
@@ -225,6 +261,8 @@ An effect callback returns synchronous cleanup or nothing, not a Promise. Start 
 
 ## RX019 — Async results belong to an identity and failure owner
 
+Checked by the TypeScript checks (D022), and by review.
+
 *Accepted inherited principle.*
 
 Await work that must complete and supervise deliberately detached work. A `void` callback type does not prove an async handler's rejection is handled. Adapt framework callbacks through a safe command boundary and ensure a terminal error handler cannot create an unowned rejection.
@@ -234,6 +272,8 @@ Cancel obsolete requests when the underlying API supports it; otherwise reject s
 **Basis:** [TS:D021-D022](https://starter.uppercut-labs.com/style/TypeScript) · [KT:K018-K019](https://starter.uppercut-labs.com/style/Kotlin)
 
 ## RX020 — Updaters and initializers remain pure
+
+Checked by the style checker for requests, timers and setters inside a useState updater, and by review.
 
 *Accepted React convention.*
 
@@ -245,6 +285,8 @@ Likewise, an initializer should not acquire a live external resource that depend
 
 ## RX021 — Refs hold imperative handles, not hidden rendered state
 
+Checked by the style checker for ref writes while rendering, and by review.
+
 *Accepted React convention.*
 
 Use a ref for an imperative handle or a value whose mutation does not itself need to render. Render-visible state belongs in a reactive owner. A ref is nullable when its target can be absent; narrow before using it rather than asserting presence.
@@ -254,6 +296,8 @@ Access DOM handles in the appropriate event or lifecycle phase. Pair resource at
 **Basis:** [KT:K010](https://starter.uppercut-labs.com/style/Kotlin) · [KT:K021](https://starter.uppercut-labs.com/style/Kotlin) · [R:REF](https://react.dev/reference/react/useRef)
 
 ## RX022 — Identity, navigation, and clocks stay semantic
+
+Checked by the style checker for keys made anew on every render, and by review.
 
 *Accepted inherited principle.*
 
@@ -265,6 +309,8 @@ Choose a single authoritative clock for timers and progress, and label primitive
 
 ## RX023 — Failures remain meaningful at the screen boundary
 
+Checked by review.
+
 *Accepted inherited principle.*
 
 Distinguish loading, empty success, unavailable content, invalid input, and rejected commands. Preserve expected alternatives in typed state and provide a usable recovery action where the product supports it. A catch-all spinner is not an error policy.
@@ -274,6 +320,8 @@ Render error boundaries do not automatically handle every event-handler or async
 **Basis:** [TS:D021](https://starter.uppercut-labs.com/style/TypeScript) · [KT:K012](https://starter.uppercut-labs.com/style/Kotlin) · [KT:K016](https://starter.uppercut-labs.com/style/Kotlin)
 
 ## RX024 — Preserve semantic HTML and interaction contracts
+
+Checked by the style checker for onClick on plain elements and links without href, by eslint-plugin-jsx-a11y, and by review.
 
 *Accepted React convention.*
 
@@ -285,6 +333,8 @@ Manage focus for a real transition, not whenever data refreshes. Keep actions av
 
 ## RX025 — Persist and deserialize at explicit boundaries
 
+Checked by the TypeScript checks (D012), and by review.
+
 *Accepted inherited principle.*
 
 Treat local storage, IndexedDB, downloaded files, route payloads, and remote responses as runtime boundaries. Parse unknown data, validate schema/version and business constraints, then normalize into owned types. A JSON.parse result annotated as a domain record is not proof.
@@ -294,6 +344,8 @@ Name the persistence owner and its migration, conflict, and failure behavior. Do
 **Basis:** [TS:D011-D012](https://starter.uppercut-labs.com/style/TypeScript) · [KT:K011](https://starter.uppercut-labs.com/style/Kotlin)
 
 ## RX026 — Performance work must preserve the contract
+
+Checked by review.
 
 *Accepted inherited principle.*
 
@@ -305,6 +357,8 @@ Keep expensive work out of blocking interaction paths when measurements justify 
 
 ## RX027 — Keep Next.js rules scoped to Next.js applications
 
+Checked by review.
+
 *Accepted React convention.*
 
 The following server rules apply only where the app actually uses Next.js App Router or an explicitly verified compatible runtime. Keep Server and Client Component boundaries intentional. Mark the smallest interactive client boundary rather than converting the entire application to a client bundle.
@@ -314,6 +368,8 @@ Use serializable boundary data according to the framework's real contract; do no
 **Basis:** [KT:K030](https://starter.uppercut-labs.com/style/Kotlin) · [R:NEXT](https://nextjs.org/docs/app/getting-started/server-and-client-components)
 
 ## RX028 — Authorize server operations at their real boundary
+
+Checked by review.
 
 *Accepted React convention.*
 
@@ -325,6 +381,8 @@ Scope shared caches and request context so one user's data cannot become another
 
 ## RX029 — Make server data freshness and invalidation explicit
 
+Checked by review.
+
 *Accepted React convention.*
 
 Document which layer owns retrieval, caching, optimistic changes, invalidation, and reconciliation. Do not maintain competing server and client truths because both layers can fetch the same entity.
@@ -334,6 +392,8 @@ Use the pinned framework's actual cache/revalidation behavior instead of assumin
 **Basis:** [GD:G012](https://starter.uppercut-labs.com/style/Godot) · [KT:K015](https://starter.uppercut-labs.com/style/Kotlin) · [R:NEXT](https://nextjs.org/docs/app/getting-started/server-and-client-components) · [R:SECURITY](https://nextjs.org/docs/app/guides/data-security)
 
 ## RX030 — Organize around features and deliberate entry points
+
+Checked by review.
 
 *Accepted inherited principle.*
 
@@ -345,6 +405,8 @@ Avoid global models/managers/utils buckets and sweeping barrel exports. Split a 
 
 ## RX031 — Test public behavior and temporal failure cases
 
+Checked by review.
+
 *Accepted inherited principle.*
 
 Test pure transitions without rendering when they have no UI dependency. Use component tests for interaction semantics and integration/browser tests for real navigation, persistence, focus, hydration, and provider relationships.
@@ -354,6 +416,8 @@ Add regression cases for stale request completion, cleanup, identity changes, re
 **Basis:** [GD:G023](https://starter.uppercut-labs.com/style/Godot) · [KT:K036](https://starter.uppercut-labs.com/style/Kotlin)
 
 ## RX032 — Make enforcement and evidence specific
+
+Checked by the project's formatter, tsc, linter and tests in CI, and by review.
 
 *Accepted inherited principle.*
 
@@ -365,6 +429,8 @@ Do not claim that TypeScript compilation tests DOM interaction or that a formatt
 
 ## RX033 — Agents preserve product, dependency, and deployment contracts
 
+Checked by review.
+
 *Accepted inherited principle.*
 
 Read the local instructions, feature owner, route, data contract, and tests before editing. Make the smallest coherent change at the real boundary. Do not turn a style correction into a new global store, router, server framework, database, UI library, or dependency upgrade.
@@ -374,6 +440,8 @@ Preserve public URLs, permissions, persistence schemas, environment contracts, a
 **Basis:** [GD:G025](https://starter.uppercut-labs.com/style/Godot) · [KT:K038](https://starter.uppercut-labs.com/style/Kotlin)
 
 ## RX034 — Use text and proper icons; emoji require an explicit request
+
+Checked by the style checker for characters, escapes and entities in component files outside tests, and by review of the rendered page.
 
 Apply TypeScript D026 to React UI: default to clear text labels and the project's established icon components or consistent SVG assets. Do not add emoji unless the user explicitly requests them. A button such as “Start an inquiry” can stand on its text; if an arrow helps, use a matching SVG icon. A playful visual direction does not request emoji.
 

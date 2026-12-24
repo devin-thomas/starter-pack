@@ -34,7 +34,7 @@
     "format:style": "node scripts/style-guide-check.mjs --write",
     "format:app": "prettier --write \"src/*.{ts,tsx}\"",
     "check:format": "prettier --check \"src/*.{ts,tsx}\"",
-    "check:style": "node scripts/style-guide-check.mjs && node scripts/c-style-upstream.mjs && tsx --test scripts/style-guide-links.test.ts",
+    "check:style": "node scripts/style-guide-check.mjs && node scripts/c-style-upstream.mjs && node scripts/style-checks.mjs && tsx --test scripts/style-guide-links.test.ts",
     "verify:style": "node scripts/style-guide-surfaces.mjs && node scripts/godot-style-guide-surfaces.mjs && node scripts/kotlin-style-guide-surfaces.mjs && node scripts/companion-style-guide-surfaces.mjs",
     "test:routes": "tsx --test scripts/legacy-routing.test.ts scripts/local-deployment.test.ts scripts/seo-migration.test.ts scripts/claude-api-usage-seo.test.ts scripts/godot-style-seo.test.ts scripts/mcp.test.ts scripts/oauth.test.ts scripts/chat.test.ts scripts/page-routes.test.ts",
     "test:controls": "node scripts/react-controls-browser.mjs",

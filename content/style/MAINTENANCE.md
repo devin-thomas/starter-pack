@@ -16,6 +16,12 @@ Example markers are HTML comments and do not appear in the human reading surface
 
 Existing hosting-toolchain dependency debt discovered during the audit is tracked separately in issue #3. A passing guide release is not a blanket security certification of the hosting application.
 
+## How each rule is checked
+
+Every rule carries a "Checked by" line under its heading, so an agent knows which rules a tool decides and which need a reader. The sentences come from the checker, not from the guides: `content/style/checks.json` is the output of `uvx uppercut-style-check --rules --json`, and `node scripts/style-checks.mjs --write` puts each sentence under its rule. `npm run check:style` fails when a line is missing or out of date, or when a rule's number or title differs from the checker's. These lines are not rules and do not change a guide's version.
+
+After a new checker release, export `checks.json` again and run the script. After a rule or an example changes, update the checker first: its tests hold every guide's rule titles and examples (`packages/uppercut-style-check/tests/snapshot_guides.py` in uppercut-labs/py-kit), then release it and export again. The C guide is the exception. Its lines are part of the engine's text in `upstream/c-style.md`, and `uppercut-style-check` is the style checker they name outside the engine.
+
 ## Completion and agent authority
 
 When the owner accepts the final outstanding decision for a completed guide and no substantive choices remain, record the guide as finished, stable `1.0.0`, and accepted through its final rule. Do not invent a second guide-level approval gate or leave accepted guidance labeled provisional. Apply the status consistently to the guide, introduction, maintenance record, README, generated machine-readable resources, catalogs, and tests. Stable guides are authoritative for agent use; ordinary future improvements do not make an accepted version unfinished.
