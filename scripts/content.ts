@@ -487,6 +487,10 @@ export async function generateResources(data: SiteData, output: string) {
       {
         id: "style-guides",
         status: data.styles.guides.some((guide) => guide.status === "in-progress") ? "in-progress" : "stable",
+        checker: {
+          command: "uvx uppercut-style-check",
+          package: "https://pypi.org/project/uppercut-style-check/",
+        },
         guides: styleCatalog,
       },
       null,

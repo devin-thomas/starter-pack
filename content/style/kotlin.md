@@ -4,7 +4,7 @@ title: Kotlin
 summary: An explicit Kotlin house style with an Android TV profile, built around truthful types, stable bindings, owned mutation, and deliberate lifecycles.
 human_summary: Kotlin is a statically typed language used for native Android apps; this guide applies explicit contracts and ownership to TV interfaces, remote input, and media lifecycles.
 status: stable
-updated: "2026-09-26"
+updated: "2026-12-24"
 accepted_through: K038
 version: 1.0.0
 route: /style/Kotlin
@@ -12,7 +12,7 @@ route: /style/Kotlin
 
 # Kotlin Style Guide — Android TV
 
-For agents: apply accepted rules K001–K038 to first-party Kotlin. Preserve external contracts at their boundaries. Kotlin uses native stable-binding semantics: `val` prevents reference reassignment, while types and ownership express underlying mutability. This reusable guide has an Android TV profile; project-specific versions and product decisions remain in the target repository. See the validation scope before making claims about compiled examples or device behavior.
+For agents: apply accepted rules K001–K038 to first-party Kotlin. Preserve external contracts at their boundaries. Kotlin uses native stable-binding semantics: `val` prevents reference reassignment, while types and ownership express underlying mutability. This reusable guide has an Android TV profile; project-specific versions and product decisions remain in the target repository. See the validation scope before making claims about compiled examples or device behavior. Each rule says how it is checked. `uvx uppercut-style-check` is the style checker those lines name, and a review covers the rest.
 
 ## Purpose and scope
 
@@ -25,6 +25,8 @@ The guide does not prescribe mobile parity, Kotlin Multiplatform, a backend, a d
 **Reading the rules:** “Must” describes this accepted house contract, not a claim that the language mandates the choice. References explain platform behavior; ecosystem defaults do not overrule an explicit house choice.
 
 ## K001 — Write explicit, truthful types
+
+Checked by the style checker for properties, function results and lambda parameters, and by review for how precise a type is.
 
 Annotate properties, local bindings, function parameters, named-function return types, and lambda parameters wherever Kotlin offers a useful annotation position. Include `Unit` on named functions and overrides, including UI-emitting composables. Keep expression bodies when a single expression is clearer.
 
@@ -45,6 +47,8 @@ This deliberately overrides Kotlin's general recommendation to omit redundant `U
 
 ## K002 — Separate binding stability, mutability, and ownership
 
+Checked by detekt (VarCouldBeVal), and by review.
+
 Use `val` when the local binding is not reassigned and `var` when reassignment is intentional. A `val` reference may point to an explicitly mutable resource. Mutation authority must remain visible in its type, API, and owner.
 
 ```kotlin
@@ -61,6 +65,8 @@ External callers must not acquire a second writer for state they do not own. Unl
 
 ## K003 — Value snapshots are immutable by design
 
+Checked by the style checker for data class fields, and by review for aliases kept behind a snapshot.
+
 Use `val` fields for ordinary snapshots, configuration, and state variants. Expose `List`, `Set`, and `Map` when callers should not mutate a collection. Do not call a read-only view an immutable snapshot while retaining a live mutable alias behind it.
 
 Copy mutable collection structure when transferring a snapshot and ensure elements also follow the intended immutability contract. Kotlin `data class.copy()` is shallow. A copied record does not independently own a nested mutable list. [S3][S4]
@@ -68,6 +74,8 @@ Copy mutable collection structure when transferring a snapshot and ensure elemen
 Prefer replacing a small state value over mutating published fields. Introduce persistent collections or defensive runtime wrappers only for an actual ownership, stability, or performance need. Do not add a universal deep-copy or deep-freeze framework.
 
 ## K004 — Keep callback intent beside the behavior
+
+Checked by the style checker for implicit `it`, and by review.
 
 Use named, typed lambda parameters instead of implicit `it` in first-party business logic. A stored function value declares its complete function type.
 
@@ -83,6 +91,8 @@ Use `_` for intentionally unused parameters. Make non-local returns explicit in 
 
 ## K005 — Use data classes for values, classes for runtime owners
 
+Checked by review.
+
 A Kotlin `data class` is the normal representation of a named record. It is not prohibited by the TypeScript guide's preference for data over behavioral classes. Put the identity-bearing data fields in the primary constructor; generated equality and copying do not include ordinary properties added in the class body. [S4]
 
 Use ordinary classes for continuing objects that own a resource, evolving private state, lifecycle, or temporal invariants. Framework components such as a `ViewModel`, `Activity`, or service have real platform roles and do not need artificial justification.
@@ -90,6 +100,8 @@ Use ordinary classes for continuing objects that own a resource, evolving privat
 Keep transformations as named functions when no continuing object is needed. Do not manufacture `Manager`, `Helper`, `Utils`, or one-method use-case classes solely to group functions. Composition is the default; inheritance requires a truthful substitutable relationship or an actual framework contract.
 
 ## K006 — Closed states use named sealed variants
+
+Checked by review.
 
 Use `sealed interface` with named `data class` and `data object` variants when different alternatives carry different information. Use a sealed class instead only when shared constructor state or implementation is genuinely useful.
 
@@ -113,6 +125,8 @@ Kotlin's sealed hierarchy provides native variant identity. Do not add a redunda
 
 ## K007 — Complete consumers are exhaustive without catch-all branches
 
+Checked by the style checker for enums and sealed types declared in the project, by the compiler, and by review for partial operations.
+
 ```kotlin
 internal fun playbackLabel(state: PlaybackState): String =
     when (state) {
@@ -129,6 +143,8 @@ A deliberately partial predicate may use `is`, `if`, or another clearly partial 
 
 ## K008 — Enums are appropriate for closed, payload-free choices
 
+Checked by the style checker for renamed scalars, and by review.
+
 Use an `enum class` for a finite scalar choice such as a display mode or a bounded reason code. Use sealed variants when alternatives need different payload shapes.
 
 ```kotlin
@@ -144,6 +160,8 @@ Avoid documentation-only scalar aliases and arbitrary ID wrappers. A custom valu
 
 ## K009 — Null has one clear meaning at each boundary
 
+Checked by the style checker for `!!`, and by review.
+
 Use `T?` for ordinary optionality or absence when no richer alternative helps. Kotlin has no separate `undefined` value; use named variants when the difference between omitted, cleared, disconnected, and invalid matters.
 
 Do not use `!!` in ordinary first-party code. Kotlin's operator does perform a runtime null check, unlike TypeScript's erased assertion, but it still provides a poor substitute for deliberate failure semantics. Use visible narrowing, `requireNotNull` for an argument precondition, or `checkNotNull` for an internal requirement. [S7][S8]
@@ -151,6 +169,8 @@ Do not use `!!` in ordinary first-party code. Kotlin's operator does perform a r
 Use `?.` and `?:` when absence genuinely permits skipping or a fallback. Do not silently ignore a required command with `controller?.play()` unless “no controller” is an intentionally handled state.
 
 ## K010 — Initialization timing is a contract
+
+Checked by review.
 
 Prefer constructor-supplied dependencies and immediately initialized properties. `lateinit` is restricted to a narrow framework or test lifecycle where initialization precedes every legitimate read and that relationship is checked.
 
@@ -160,6 +180,8 @@ Use `lazy` only when initialization-on-first-access is truly the desired timing 
 
 ## K011 — Validate runtime input before claiming a domain value
 
+Checked by review.
+
 Choose the representation that describes the real boundary: bytes, text, `JsonElement`, an external DTO, or `Any?` for genuinely dynamic interop. Do not route already structured data through `Any?` merely to mimic TypeScript's `unknown`.
 
 A configured deserializer can establish shape and primitive types. It does not automatically establish business constraints, acceptable URLs, authorization, sane time ranges, or referential integrity. Validate those separately, then normalize into owned values.
@@ -167,6 +189,8 @@ A configured deserializer can establish shape and primitive types. It does not a
 Keep external field names, missing/null behavior, and discriminators truthful. Validate at trust boundaries; do not re-parse the same trusted value in every function. Handle Java/platform nullability and SDK inconsistencies at the adapter rather than spreading assertions through application code.
 
 ## K012 — Failures communicate their actual meaning
+
+Checked by review.
 
 Use ordinary absence for a lookup miss, named result variants for expected alternatives the caller must inspect, and exceptions when the operation cannot deliver its promised normal result. A named result is not proof that a function cannot throw.
 
@@ -176,6 +200,8 @@ Use `require` and `check` for the appropriate argument/state preconditions, and 
 
 ## K013 — Abstraction must earn its place
 
+Checked by review.
+
 Introduce a first-party generic only for real supported type variation and useful relationships. An abstraction used in one concrete configuration should normally remain concrete. This does not prohibit library collections, flows, or generic decoding APIs.
 
 Use interfaces for intentional behavioral substitution; a real platform adapter, test fake, or alternate implementation can justify the seam. Do not create an interface for every class by default. A `sealed interface` modeling a closed sum type is a different native role, not a loophole requiring ordinary records to become interfaces.
@@ -184,6 +210,8 @@ Prefer meaningful names such as `Media3PlaybackController` and `HttpStationSourc
 
 ## K014 — Use functions and scope constructs without hiding control flow
 
+Checked by the style checker for stacked scope functions, and by review.
+
 Use `fun` for named behavior, expression bodies for simple transformations, and lambdas for supplied behavior. Name same-typed arguments and booleans when their meaning is not obvious at the call site.
 
 A short `apply` for one object's construction or a short typed `let` for optional data is acceptable. Do not stack `let`/`run`/`also`/`apply` chains into a miniature execution framework, or nest implicit receivers until ownership becomes unclear. Their receiver and return-value meanings differ; none creates a coroutine or switches threads by itself. [S9]
@@ -191,6 +219,8 @@ A short `apply` for one object's construction or a short typed `let` for optiona
 Keep extension functions local to their semantic feature. Avoid general extensions on `Any`, `Context`, or `String` that perform surprising I/O or mutate unrelated owners. Standard Compose and Gradle receiver DSLs remain valid; custom DSLs require a concrete need.
 
 ## K015 — State has one authoritative writer
+
+Checked by the style checker for exposed mutable flows, state and collections, and by review.
 
 Commands travel toward the owner through named operations. Reads use deliberate query APIs or read-only observations. Facts travel outward through typed observations or callbacks.
 
@@ -207,6 +237,8 @@ This is a property fragment for an owning class, with the appropriate coroutine-
 
 ## K016 — State, events, and commands are not interchangeable
 
+Checked by review.
+
 Use a direct method or a typed callback for a known command. Use `StateFlow` for the current observable state; it is not an event journal and may conflate updates. Do not use repeated equal state values as a guaranteed repeated command signal. [S11]
 
 Use a transient stream only when its loss, replay, buffering, cancellation, and consumer contract are explicit. Important UI outcomes that must still be visible after a lifecycle gap belong in state or a deliberate acknowledged-work model, not an unqualified “one-shot event.” A channel or shared stream alone does not guarantee that an absent UI handles an event. [S12]
@@ -214,6 +246,8 @@ Use a transient stream only when its loss, replay, buffering, cancellation, and 
 Do not turn the Godot signal convention into a global Android event bus. There is no need for Redux-style action objects when a few named commands already express ownership clearly.
 
 ## K017 — Dependencies are supplied at a composition boundary
+
+Checked by review.
 
 Use constructor parameters for ordinary collaborators and pass explicit screen data/callbacks to UI components. Use the platform's actual construction hooks for framework-owned components.
 
@@ -223,6 +257,8 @@ Use `CompositionLocal` for genuinely ambient presentation infrastructure, such a
 
 ## K018 — Coroutine lifetimes must match the work
 
+Checked by the style checker for GlobalScope, and by review.
+
 Use `suspend` functions for one-shot asynchronous operations and `Flow` for continuing observations. A suspend function is not automatically background work. The boundary performing blocking work must make it safe for its caller, with an explicit dispatcher policy. [S10]
 
 Use the shortest correct owner: composition for presentation-only work, a screen state holder for screen work, a service for service work, or a deliberately application-scoped owner when the work truly outlives them. No `GlobalScope` or anonymous unowned scope as a shortcut.
@@ -230,6 +266,8 @@ Use the shortest correct owner: composition for presentation-only work, a screen
 Use structured concurrency for related child work. Await required results; choose concurrency and supervision intentionally. A `Job` reference by itself is not a failure policy. Detached work needs both a lifetime owner and a failure owner, and no in-process scope is a guarantee of survival after process death.
 
 ## K019 — Cancellation remains cancellation
+
+Checked by the style checker for broad catches around suspending calls it can see, and by review.
 
 Catch expected exception types at the boundary able to decide recovery. Never swallow `CancellationException`; rethrow it at any broad catch boundary. Do not turn cancellation into an offline error, retry request, or success value. [S10]
 
@@ -239,6 +277,8 @@ Put cleanup in the actual owner or `finally`; reserve non-cancellable cleanup fo
 
 ## K020 — Time and thread affinity stay explicit
 
+Checked by review.
+
 Keep duration, elapsed time, server schedule time, and UI animation time distinct. Name primitive units, such as `positionMs` and `durationMs`, at APIs that use primitive counts. Use a duration type where it improves the owned contract and fits the pinned toolchain.
 
 Let the player own playback position and the product's authoritative schedule own live alignment. Do not advance playback by counting recompositions or decrementing an independent UI counter. Poll only when an API genuinely requires it, and stop polling with the appropriate lifetime.
@@ -246,6 +286,8 @@ Let the player own playback position and the product's authoritative schedule ow
 Document thread/dispatcher confinement for mutable owners and comply with each framework resource's required thread. A read-only type, coroutine scope, or mutex does not erase a player's thread-affinity contract. ExoPlayer must be accessed on its designated application thread. [S23]
 
 ## K021 — Lifecycle callbacks perform their own semantic jobs
+
+Checked by review.
 
 Construction establishes intrinsic dependencies. Activity/service setup creates the appropriate platform relationship. Active-lifecycle observation attaches only while useful. Teardown releases the resources owned by that lifetime.
 
@@ -255,6 +297,8 @@ Keep framework callbacks thin enough to delegate meaningful work, but do not cre
 
 ## K022 — Compose renders state; it does not become the domain owner
 
+Checked by Compose lint (CoroutineCreationDuringComposition), and by review.
+
 Prefer a small screen entry point that connects the screen owner to a content composable. Content receives values and semantic callbacks. A `ViewModel` is appropriate when there is real screen-level state/lifecycle work; a service-backed single-screen client does not need a duplicate player model merely to resemble a template. [S14]
 
 Keep focus, expanded panels, and other presentation-local details near the UI when no broader owner needs them. Do not require a ViewModel for every card or button.
@@ -262,6 +306,8 @@ Keep focus, expanded panels, and other presentation-local details near the UI wh
 No network calls, player commands, database writes, or listener registration directly in a composable's execution body. Recomposition is not an event or a transaction commit. [S15]
 
 ## K023 — Composable APIs are small and explicit
+
+Checked by the style checker for the names of UI composables, Compose lint (ModifierParameter), and by review.
 
 UI-emitting composables use PascalCase; value-producing composables use the naming appropriate to the value-producing operation. Give reusable visual components a `modifier: Modifier = Modifier` parameter, normally the first optional parameter, and apply it to the appropriate root.
 
@@ -271,6 +317,8 @@ Preserve K001's explicit `Unit` return for named composables. Do not use opaque 
 
 ## K024 — Effects and observations obey their lifecycle
 
+Checked by the style checker for collectAsState, and by review.
+
 Use `LaunchedEffect` for composition-owned suspending effects, keyed by the identity that should restart the work. Use `DisposableEffect` for an attach/detach relationship, and `rememberUpdatedState` when the current callback must be observed without restarting an ongoing effect. These tools have different lifecycle behavior. [S15]
 
 Collect screen-facing flows with a lifecycle-aware mechanism such as `collectAsStateWithLifecycle`. Keep service work outside that collector's lifetime. Do not restart playback or reclaim focus every time metadata changes.
@@ -278,6 +326,8 @@ Collect screen-facing flows with a lifecycle-aware mechanism such as `collectAsS
 `remember` is not durable storage. `rememberSaveable` and saved-state facilities are for appropriate small restorable UI values, not open players, live controllers, or an entire media catalog. Use persistence for actual durable records. [S16]
 
 ## K025 — Stability declarations must be truthful
+
+Checked by the style checker for @Stable and @Immutable on fields that change, and by review.
 
 Prefer immutable UI values and predictable updates. Do not mutate an ordinary list in place and expect Compose to observe an arbitrary field change.
 
@@ -287,6 +337,8 @@ Use stable identity keys for repeated UI content. Introduce immutable collection
 
 ## K026 — TV components are the default for TV controls
 
+Checked by the style checker for mobile and TV Material mixed in one file, and by review.
+
 Use Compose foundations/layout primitives and the TV Material components appropriate to the interface. Inspect imports: TV and mobile Material components can have the same simple names but different behavior and themes. Do not silently mix both theme systems. [S18]
 
 Preserve room-scale legibility, visible focus, and a small number of impactful controls. Custom styling is allowed; replacing the interaction contract is not an automatic consequence of wanting a distinctive look.
@@ -294,6 +346,8 @@ Preserve room-scale legibility, visible focus, and a small number of impactful c
 Keep user-visible text in Android resources and make controls expose useful accessibility semantics. A custom drawn control must still provide focusability, activation, state, and a meaningful label.
 
 ## K027 — Focus is a behavioral contract
+
+Checked by review.
 
 Every actionable TV control must be reachable and operable with a remote. Define sensible initial focus, movement between groups, restoration after returning, and fallback when the focused item disappears.
 
@@ -303,6 +357,8 @@ Do not steal focus when artwork, progress, or network status updates. Preserve s
 
 ## K028 — Input follows the semantic owner
 
+Checked by review.
+
 Use standard activation for focused controls. Treat media Play/Pause commands as media commands and route them through the media session. Intercept raw keys only when default behavior does not implement the required contract.
 
 Consume only an event actually handled. Prevent duplicate action from key-down/key-up, repeat events, or simultaneous handling at child and Activity levels. Back navigation must unwind the current UI consistently; Home/backgrounding is a different platform operation. [S20]
@@ -310,6 +366,8 @@ Consume only an event actually handled. Prevent duplicate action from key-down/k
 Do not rely on touch, hover, an on-screen keyboard, or a mouse-only affordance for a required TV workflow. A successful phone test does not prove remote navigation is correct.
 
 ## K029 — Background playback belongs to a service
+
+Checked by review.
 
 For playback that must continue after the Activity is no longer visible, put the player and media session under `MediaSessionService`. The Activity connects with a controller; it does not create a competing player or release the service's player when the screen disappears. [S21]
 
@@ -319,6 +377,8 @@ Keep manifest declarations, foreground-service permissions/types, notification b
 
 ## K030 — Product capabilities remain product-specific
 
+Checked by review.
+
 A radio app does not acquire a queue, Previous/Next, seeking, playlists, or stale-position resumption merely because Media3 can support them. Expose and advertise only the operations the product actually implements.
 
 For example, a live radio client may deliberately offer one Play/Pause control, background playback, and live-target resolution when playback resumes. Its Activity observes a service-owned session. Those are product requirements, not universal rules for every Android TV app.
@@ -326,6 +386,8 @@ For example, a live radio client may deliberately offer one Play/Pause control, 
 A future video or on-demand app may legitimately support a different command set. The style rule is truthful capability modeling and explicit ownership, not “all TV apps must behave like this radio.”
 
 ## K031 — Organize around features and ownership
+
+Checked by the style checker for file and package names, and by review for the feature layout.
 
 Prefer packages such as `playback`, `station`, and `nowplaying`, with the small data, state owner, UI, and adapters that belong together. Do not organize a growing app primarily into global `models`, `managers`, `helpers`, and `utils` silos.
 
@@ -335,6 +397,8 @@ Keep pure logic independent of Android APIs when the logic has no Android role. 
 
 ## K032 — Boundaries are narrow, visible, and named
 
+Checked by the style checker for wildcard imports, and by review for visibility.
+
 Use `private` for implementation details and `internal` for module-contained APIs. Deliberate public entry points should be recognizable; preserve visibility required by framework creation and interoperability. Kotlin defaults to public, and `internal` means module scope, not package scope. [S22]
 
 A read-only query property is valid when it is cheap and unsurprising. Use an explicit method for expensive work, I/O, or a meaningful operation. Mutation with domain rules uses named methods rather than publicly writable fields or surprising setters.
@@ -342,6 +406,8 @@ A read-only query property is valid when it is cheap and unsurprising. Use an ex
 Use explicit imports rather than wildcard imports in owned source. Aliases are acceptable when they resolve a meaningful collision, especially TV/mobile API ambiguity. Do not mistake source visibility for protection of secrets in an APK.
 
 ## K033 — Names reveal meaning rather than declaration categories
+
+Checked by the style checker for names, and by review for what they mean.
 
 Use PascalCase for types and named variants, camelCase for ordinary functions/properties, and predicate names for booleans. Use SCREAMING_SNAKE_CASE for true constants and enum entries. Keep acronyms readable, such as `HttpStationSource` and `apiUrl`, while preserving externally prescribed names.
 
@@ -351,6 +417,8 @@ Order declarations for a reader: state/dependencies, initialization, lifecycle/p
 
 ## K034 — Formatting has one deterministic owner
 
+Checked by the style checker for tabs, member indentation and width, and by the pinned formatter.
+
 Use UTF-8, LF, four-space Kotlin indentation, standard braces/spacing, and trailing commas in supported multiline lists. Use a 100-character working line limit, with narrow allowances for unbreakable external literals or tool-owned content. The checked-in formatter configuration is the mechanical authority. [S1]
 
 Use one formatter, not two competing formatting systems. Keep `.editorconfig`, the formatter, and IDE settings aligned. Do not choose a formatter preset that strips explicit types or `Unit`, changes the adopted K002 semantics, or rewrites deliberate framework exceptions without a reviewed configuration.
@@ -358,6 +426,8 @@ Use one formatter, not two competing formatting systems. Keep `.editorconfig`, t
 Comments explain invariants, ownership, units, failure/retry semantics, and reasons for an exception. Do not restate obvious syntax or attach unmaintained speculative architecture notes to every function.
 
 ## K035 — Enforce what the tools can prove
+
+Checked by the style checker for suppressions with no comment and floating dependency versions, and by review.
 
 Pin the formatter, static-analysis tools, Kotlin compiler, Android tooling, and dependency configuration. Gate formatting, compilation, enabled correctness/house diagnostics, and relevant tests. Tune noisy advisory rules before promoting them; do not leave a growing permanent warning backlog as the normal standard.
 
@@ -367,6 +437,8 @@ Scope suppressions to the narrowest justified boundary, record the reason, and r
 
 ## K036 — Test the smallest truthful boundary
 
+Checked by review.
+
 Pure Kotlin tests cover validation, time calculations, complete state transformations, result semantics, and command policy. Coroutine tests cover cancellation, retry limits, competing requests, and failure ownership when those behaviors exist.
 
 Use Compose/platform tests for focus, remote activation, Back behavior, state restoration, and lifecycle relationships. Use integration/device tests for the media session and actual background playback. No screenshot-only suite can establish these behavioral contracts.
@@ -374,6 +446,8 @@ Use Compose/platform tests for focus, remote activation, Back behavior, state re
 Test through the intentional API, not by routinely poking private fields. Add regression cases for fixed defects. Keep fakes concrete and behaviorally faithful. Match test naming and APIs to the supported Android runtime; local JVM tests and device tests do not have identical execution constraints.
 
 ## K037 — Build evidence is specific
+
+Checked by review.
 
 Use the checked-in Gradle wrapper from the Android project directory. A project that declares the corresponding Android tasks may use:
 
@@ -390,6 +464,8 @@ Add the selected formatter/static-analysis tasks and appropriate Android lint/re
 Report separately: compilation, unit tests, lint, emulator launch, remote interaction, background playback, and physical-device validation. Keep release/shrinking validation distinct from debug builds. A manifest declaration or successful APK build is not evidence that the device behavior works.
 
 ## K038 — Agents preserve contracts and report reality
+
+Checked by review.
 
 Before editing, read the local project instructions, build files, manifests, owning classes, relevant Compose tree, public data contracts, and tests. Make the smallest coherent change at the real owner.
 
