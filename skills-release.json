@@ -1,12 +1,12 @@
 {
   "schemaVersion": 1,
   "package": "@uppercut-labs/skills",
-  "version": "2.3.2",
+  "version": "2.4.0",
   "source": "release",
   "artifact": {
-    "name": "skills-distribution-2.3.2.tgz",
-    "url": "https://github.com/devin-thomas/skills/releases/download/v2.3.2/skills-distribution-2.3.2.tgz",
-    "sha256": "3452b71fded00624ed1e09fc2669102f10dacee6af9d4f2e45928342dc69f11a"
+    "name": "skills-distribution-2.4.0.tgz",
+    "url": "https://github.com/devin-thomas/skills/releases/download/v2.4.0/skills-distribution-2.4.0.tgz",
+    "sha256": "005026d84114340062745a484b33467a903e8c5961a1b219855ff4977e084c58"
   },
-  "filesDigest": "e51cc3fb190a18728ca22b96de56d5375e5d0e991838eb692dc398ae7e3edc39"
+  "filesDigest": "8c985911d26a91cd3c16b022f32978f90bb7819fd422bef4a85b6775da8989e7"
 }

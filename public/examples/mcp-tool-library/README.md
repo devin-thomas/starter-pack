@@ -23,7 +23,7 @@ Connecting a server to your assistant is the second row. It does not create a pl
 
 ## The three servers
 
-Addresses, the launch command, transports and authentication are copied from [EditBay's MCP README](https://github.com/devin-thomas/editbay/blob/3ba1d7b95984687fba3d09104d2ce79c8281b708/mcp/README.md) and [hosted guidance note](https://github.com/devin-thomas/editbay/blob/3ba1d7b95984687fba3d09104d2ce79c8281b708/docs/REMOTE-MCP.md) at commit `3ba1d7b`, and from [Cappy's MCP page](https://github.com/uppercut-labs/cappy/blob/9805b358adf4f7b4836f33fcee614a627371b820/site/content/mcp.md) at commit `9805b35`. On December 4, 2026 those commits were the tips of those repositories. EditBay is [devin-thomas/editbay](https://github.com/devin-thomas/editbay), Apache-2.0. Cappy is [uppercut-labs/cappy](https://github.com/uppercut-labs/cappy), MIT, and the npm package is `@uppercut-labs/cappy`.
+Addresses, the launch command, transports and authentication are copied from [EditBay's MCP README](https://github.com/devin-thomas/editbay/blob/3ba1d7b95984687fba3d09104d2ce79c8281b708/mcp/README.md) and [hosted guidance note](https://github.com/devin-thomas/editbay/blob/3ba1d7b95984687fba3d09104d2ce79c8281b708/docs/REMOTE-MCP.md) at commit `3ba1d7b`, and from [Cappy's MCP page](https://github.com/uppercut-labs/cappy/blob/2b324b54427a90b10e2ba32b8dd6c597ca10cfa3/site/content/mcp.md) at commit `2b324b5`, the source of Cappy 2.0.3. EditBay's commit was the tip of its repository on December 4, 2026. EditBay is [devin-thomas/editbay](https://github.com/devin-thomas/editbay), Apache-2.0. Cappy is [uppercut-labs/cappy](https://github.com/uppercut-labs/cappy), MIT, and the npm package is `@uppercut-labs/cappy`.
 
 | Server | Address or launch command | Transport | Authentication |
 | --- | --- | --- | --- |
@@ -31,11 +31,11 @@ Addresses, the launch command, transports and authentication are copied from [Ed
 | **Cappy**, hosted guidance | `https://cappy.uppercut-labs.com/mcp` | Streamable HTTP | No account or token. The server only reads |
 | **Cappy**, local capture | `cappy mcp -C` followed by your game folder | stdio | The OBS password comes from the server process environment, the variable named in `obs.passwordEnv`. It never comes from a prompt, and it never goes in the JSON config |
 
-EditBay's hosted server lists skills, runbooks and script source as text. It runs nothing, takes no media and never touches your computer. Your agent runs any fetched script locally. Cappy's hosted server is the same idea inside Cappy: four read-only tools for docs, the skill and setup. Cappy's local server is different. You give it your project folder, and its tools can launch the game, record with OBS and FFmpeg, and delete captures.
+EditBay's hosted server lists skills, runbooks and script source as text. It runs nothing, takes no media and never touches your computer. Your agent runs any fetched script locally. Cappy's hosted server is the same idea inside Cappy: four read-only tools for docs, the skill and setup. Cappy's local server is different. You give it your project folder, and its tools can launch the game, record it, make clips with FFmpeg, and delete captures.
 
 ## Which tools read, and which act
 
-The lists below match `tools/list` snapshots recorded on December 4, 2026 (America/Chicago) and stored in `snapshots/`. **Reads** means the tool's `readOnlyHint` is true. **Acts** means that hint is false: the tool can change something on the machine where the server runs.
+The lists below match `tools/list` snapshots stored in `snapshots/`. EditBay's was recorded on December 4, 2026, and Cappy's two on December 25, 2026 (America/Chicago). **Reads** means the tool's `readOnlyHint` is true. **Acts** means that hint is false: the tool can change something on the machine where the server runs.
 
 A hosted read-only server needs no trust in your machine. A local action server is given your project folder. It must ask before it records or deletes.
 
@@ -74,11 +74,12 @@ A hosted read-only server needs no trust in your machine. A local action server 
 | Tool | Kind | What it does |
 | --- | --- | --- |
 | `cappy_doctor` | Acts | Checks config, the game, FFmpeg and OBS. It may create the managed workspace. It does not launch the game or record |
+| `cappy_addon_install` | Acts | Installs or updates Cappy's Godot addon in the project and writes its lock file. It replaces the addon files Cappy manages, and its `destructiveHint` is true |
 | `cappy_scenarios` | Acts | Launches the game, lists authored scenarios, then closes the game. It records nothing |
 | `cappy_inventory` | Reads | Lists capture, session, comparison and log IDs |
-| `cappy_run` | Acts | Captures one authored scenario with the local game and OBS |
+| `cappy_run` | Acts | Captures one authored scenario with the local game and the preset's recorder: OBS, the offline movie recorder or the macOS window recorder |
 | `cappy_record` | Acts | Records a replayable session. It can also record an OBS master |
-| `cappy_replay` | Acts | Replays a stored session and can capture it through OBS |
+| `cappy_replay` | Acts | Replays a stored session and can capture it with the preset's recorder |
 | `cappy_compare` | Acts | Compares two captures and writes a report |
 | `cappy_compare_builds` | Acts | Captures the same source with two builds, then compares them |
 | `cappy_timeline` | Reads | Reads a timeline as JSON, CSV or WebVTT |
@@ -147,7 +148,7 @@ The answer should say that this hosted server cannot record your screen. The too
 
 ## Step 3: Cappy on your computer
 
-Do this only with a game folder you are allowed to capture. Install Cappy in that project (Cappy 1.0.2 or newer; the snapshot used `@uppercut-labs/cappy` 1.0.3):
+Do this only with a game folder you are allowed to capture. Install Cappy in that project (the snapshot used `@uppercut-labs/cappy` 2.0.3):
 
 ```sh
 npm install --save-dev @uppercut-labs/cappy
@@ -169,7 +170,7 @@ The launch command from Cappy's MCP page is `cappy mcp -C` followed by the game 
 
 Put the OBS password in the server process environment, using the variable named in `obs.passwordEnv`. Leave it out of the JSON and out of anything you paste to the agent.
 
-Before the first recording, the agent should ask you to confirm the OBS scene. A real capture needs a visible game, a running OBS, a prepared scene, and FFmpeg. Start with `cappy_doctor`, then `cappy_scenarios`. Those tools act (they can write the workspace, and scenarios launches the game), and they record nothing.
+Before the first recording, the agent should ask you to confirm the OBS scene. A capture through OBS needs a visible game, a running OBS, a prepared scene, and FFmpeg. Start with `cappy_doctor`, then `cappy_scenarios`. Those tools act (they can write the workspace, and scenarios launches the game), and they record nothing.
 
 When you are ready to throw a capture away, call `cappy_clean` first. It previews the cleanup. Call `cappy_delete` only after you have read that report, and only with `confirmDelete` set to true.
 
@@ -216,8 +217,8 @@ No passwords, keys, tokens, logs or private data go in that file.
 ## Where these facts come from
 
 - **EditBay** commit `3ba1d7b95984687fba3d09104d2ce79c8281b708`. Address `https://editbay.uppercut-labs.com/mcp`, transport Streamable HTTP, authentication none. Server name `editbay`, version `0.1.0`, in the snapshot.
-- **Cappy** commit `9805b358adf4f7b4836f33fcee614a627371b820`. Hosted address `https://cappy.uppercut-labs.com/mcp`, Streamable HTTP, no account or token, server name `cappy-guidance`, version `1.0.3`. Local launch `cappy mcp -C` and a game folder, transport stdio, OBS password from the environment.
-- **Tool lists** are the `tools/list` results in `snapshots/editbay-hosted.json`, `snapshots/cappy-hosted.json` and `snapshots/cappy-local.json`, recorded December 4, 2026 (America/Chicago). The local list came from `@uppercut-labs/cappy` 1.0.3.
+- **Cappy** commit `2b324b54427a90b10e2ba32b8dd6c597ca10cfa3`. Hosted address `https://cappy.uppercut-labs.com/mcp`, Streamable HTTP, no account or token, server name `cappy-guidance`, version `2.0.3`. Local launch `cappy mcp -C` and a game folder, transport stdio, OBS password from the environment.
+- **Tool lists** are the `tools/list` results in `snapshots/editbay-hosted.json`, `snapshots/cappy-hosted.json` and `snapshots/cappy-local.json`, recorded December 4, 2026 for EditBay and December 25, 2026 for Cappy (America/Chicago). The local list came from `@uppercut-labs/cappy` 2.0.3.
 - **Clients** change often. If an add or remove command differs, follow the linked docs.
 
 ## Spotlight: dvn, a personal plugin you can connect today

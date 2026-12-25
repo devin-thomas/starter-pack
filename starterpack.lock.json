@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "plugin": "starterpack",
-  "version": "2.3.2",
+  "version": "2.4.0",
   "skills": [
     {
       "id": "starter-pack",
@@ -405,19 +405,19 @@
     {
       "id": "style",
       "source": "devin-thomas/skills",
-      "revision": "06ab6562091c72ebc8fecfc1a61416e542e2a998",
+      "revision": "a0fd9ad79d36d8490aae756105f030002f13bcc5",
       "files": [
         {
           "path": "SKILL.md",
-          "gitBlobSha": "a2e42132f74bea8948360dbe936891b813944b9c"
+          "gitBlobSha": "cb9e5fbb9cfdc47c23e8e8305272569e36e1d65c"
         },
         {
           "path": "agents/openai.yaml",
-          "gitBlobSha": "35334752745efb4e88c4c1d5064c90acf3349c55"
+          "gitBlobSha": "ca385a6dac7bc30c0f2bc6b47a2986512e88b97f"
         },
         {
           "path": "dvn.json",
-          "gitBlobSha": "ba926c47b732a790cb93cb7b2bd8b59b7dd4925b"
+          "gitBlobSha": "7891b9caa0b8fcb2bf39cce09aaaaae7a4802bc6"
         }
       ]
     },
@@ -1058,7 +1058,7 @@
     {
       "id": "desktop-app",
       "source": "devin-thomas/skills",
-      "revision": "461e41a24a928a1c5dedfef0ff3a6e955d65ef0d",
+      "revision": "e452f075721897e1f59dc597e86160f1057912e4",
       "files": [
         {
           "path": "LICENSE",
@@ -1066,7 +1066,7 @@
         },
         {
           "path": "SKILL.md",
-          "gitBlobSha": "e77bf4504b06f71c2aefdc4bdbe0ec3c09dd5165"
+          "gitBlobSha": "56dc8509e41044acd0a7b41a9c2d72ae3775b97c"
         },
         {
           "path": "agents/openai.yaml",
@@ -1074,7 +1074,7 @@
         },
         {
           "path": "dvn.json",
-          "gitBlobSha": "d612670a2487c966f10c5b68a215dfbd7fe4f171"
+          "gitBlobSha": "ff402955a01961fdc51efc35e26251d387c7075b"
         },
         {
           "path": "references/content-app.md",
@@ -1102,7 +1102,7 @@
         },
         {
           "path": "references/premium-bar.md",
-          "gitBlobSha": "53f0d13f21ac25dd80be04d4352b283efb4b3bfe"
+          "gitBlobSha": "86c81682a0a6e5522939f03af2bd8a0f5d02868b"
         },
         {
           "path": "references/release-evidence.md",
@@ -1274,7 +1274,7 @@
         },
         {
           "path": "starters/web-three-systems/README.md",
-          "gitBlobSha": "3fbe95471bde0eb2580dcd59db6e705572bd8d85"
+          "gitBlobSha": "a67a797e01716d8681b03befaeafaf1bdfcb9603"
         },
         {
           "path": "starters/web-three-systems/app.config.json",
@@ -1430,7 +1430,7 @@
         },
         {
           "path": "starters/web-three-systems/qa/audit.ts",
-          "gitBlobSha": "ce354d4316d912bda10f17549f65367f6b35a4d0"
+          "gitBlobSha": "667cd00b83a0a4a9b0b52a96b32a49688599edbf"
         },
         {
           "path": "starters/web-three-systems/qa/banned-terms.json",
@@ -1454,7 +1454,7 @@
         },
         {
           "path": "starters/web-three-systems/qa/planted-breaks.ts",
-          "gitBlobSha": "166b69025eea415bc40b219b556b10a62986adeb"
+          "gitBlobSha": "09a47eec3069a24b7368716625534c185cb4b7ba"
         },
         {
           "path": "starters/web-three-systems/qa/premium-gate.ts",
@@ -1670,7 +1670,7 @@
         },
         {
           "path": "starters/web-three-systems/src/App.tsx",
-          "gitBlobSha": "de95be18d4dcabd9cfec41848cb58394ce7fd1da"
+          "gitBlobSha": "e99e17789e3cd2981b9f0255d72dd29384b43b7d"
         },
         {
           "path": "starters/web-three-systems/src/bridge.fake.ts",
@@ -1689,12 +1689,16 @@
           "gitBlobSha": "69a9c49016233255b855fbcb980b28d933e8f33a"
         },
         {
+          "path": "starters/web-three-systems/src/components/Splitter.tsx",
+          "gitBlobSha": "1c19663e069078e5783ad1fc69c86517e307393a"
+        },
+        {
           "path": "starters/web-three-systems/src/components/StatusBar.tsx",
           "gitBlobSha": "ec88e116fca2752dd99c914d9c2c96c32d0796b3"
         },
         {
           "path": "starters/web-three-systems/src/components/TitleBar.tsx",
-          "gitBlobSha": "ab38e9cd01b5211a5b0ed89e28f5bc2c8bae9a64"
+          "gitBlobSha": "c1d30c7aba809ee3d3f1fff0ae4dc1ee2dad6c5f"
         },
         {
           "path": "starters/web-three-systems/src/components/Toaster.tsx",
@@ -1742,7 +1746,7 @@
         },
         {
           "path": "starters/web-three-systems/src/styles/app.css",
-          "gitBlobSha": "1d2ee79653a14485118f14f2ec9a6689fe113991"
+          "gitBlobSha": "862985d765cb31a3d6cbcd8c295c22f85e6dc374"
         },
         {
           "path": "starters/web-three-systems/test/adapter.test.ts",
