@@ -10,7 +10,15 @@ import origins from "../src/site-origin.json";
 
 const digest = (bytes: Uint8Array) => createHash("sha256").update(bytes).digest("hex");
 
-test("Worker and real static-assets pipeline preserve the legacy routing contract", { timeout: 30_000 }, async (t) => {
+// The test requests every file of the site, and each release adds hundreds, so 16 checks run at a time.
+async function each<T>(items: readonly T[], check: (item: T) => Promise<void>) {
+  const queue = items.values();
+  await Promise.all(Array.from({ length: 16 }, async () => {
+    for (const item of queue) await check(item);
+  }));
+}
+
+test("Worker and real static-assets pipeline preserve the legacy routing contract", { timeout: 120_000 }, async (t) => {
   await loadContent();
   const config = JSON.parse(await readFile("wrangler.jsonc", "utf8"));
   assert.equal(config.assets.run_worker_first, true);
@@ -24,7 +32,7 @@ test("Worker and real static-assets pipeline preserve the legacy routing contrac
   };
   const htmlFiles = (await files("dist")).filter(file => file.endsWith(".html") && file !== "dist/404.html" && !file.startsWith("dist/artifacts/progress-workbench/") && !file.startsWith("dist/examples/") && !/^dist\/skills\/[^/]+\/./.test(file));
   assert.deepEqual(new Set(htmlFiles.map(file => file === "dist/index.html" ? "/" : file.slice(4, -5))), new Set(routes));
-  for (const route of routes) {
+  await each(routes, async (route) => {
     assert.equal(readingRoute(route), route, route);
     for (const alias of new Set([route, route === "/" ? "/index.html" : route + ".html", route === "/" ? "/" : route + "/"])) {
       for (const method of ["GET", "HEAD"]) {
@@ -40,10 +48,10 @@ test("Worker and real static-assets pipeline preserve the legacy routing contrac
         else assert.ok(Buffer.from(bytes).toString().includes(`<link rel="canonical" href="${origins.canonicalOrigin}${route}"`), `served canonical: ${route}`);
       }
     }
-  }
+  });
   // Example sites route their own pages (clean addresses, 301 and 410); their tests cover them.
   const rawFiles = (await files("dist")).filter(file => !htmlFiles.includes(file) && !(file.startsWith("dist/examples/") && file.endsWith(".html")) && !["dist/404.html", "dist/_headers", "dist/_redirects"].includes(file));
-  for (const file of rawFiles) {
+  await each(rawFiles, async (file) => {
     const path = file.slice(4);
     assert.equal(readingRoute(path), undefined, `machine overlap: ${path}`);
     const response = await fetch(origins.legacyOrigin, path);
@@ -59,7 +67,7 @@ test("Worker and real static-assets pipeline preserve the legacy routing contrac
     assert.equal(head.headers.get("link"), link, path);
     assert.equal(response.headers.get("x-robots-tag"), null, path);
     assert.equal(head.headers.get("x-robots-tag"), null, path);
-  }
+  });
   for (const path of ["/artifacts/progress-workbench/index.html", "/artifacts/progress-workbench", "/artifacts/progress-workbench/"]) {
     const download = await fetch(origins.legacyOrigin, path);
     assert.equal(download.status, 200, path);
