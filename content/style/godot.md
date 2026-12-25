@@ -4,7 +4,7 @@ title: Godot
 summary: A Godot 4.7.2 and GDScript house style built around explicit ownership, semantic engine boundaries, and agent-readable architecture.
 human_summary: Godot is a scene-based game engine; this guide turns its flexible scenes, nodes, signals, Resources, lifecycle hooks, and GDScript features into one explicit architecture pinned to Godot 4.7.2.
 status: stable
-updated: "2026-09-25"
+updated: "2026-12-24"
 accepted_through: G025
 version: 1.0.1
 route: /style/Godot
@@ -12,9 +12,11 @@ route: /style/Godot
 
 # Godot Style Guide
 
-For agents: apply the accepted rules below to first-party Godot 4.7.2 projects using GDScript. This guide is hard-pinned to Godot 4.7.2; later engine behavior is not silently imported. Preserve engine-owned, addon-owned, serialized, and platform-owned contracts at their boundaries. Uncovered specialized topics are not implicit house rules.
+For agents: apply the accepted rules below to first-party Godot 4.7.2 projects using GDScript. This guide is hard-pinned to Godot 4.7.2; later engine behavior is not silently imported. Preserve engine-owned, addon-owned, serialized, and platform-owned contracts at their boundaries. Uncovered specialized topics are not implicit house rules. Each rule says how it is checked. `uvx uppercut-style-check` is the style checker those lines name, and a review covers the rest.
 
 ## G001 — Write explicit static types by default
+
+Checked by the style checker, by the engine (untyped_declaration and inferred_declaration as errors), and by review.
 
 Use explicit static annotations wherever GDScript provides a useful annotation point. Types are source-level contracts for humans and coding agents, not merely information the editor can infer.
 
@@ -32,6 +34,8 @@ Do not replace explicit declarations with inferred static typing solely because 
 
 ## G002 — Enforce maximum practical static safety
 
+Checked by the style checker for the warning settings and unexplained suppressions, by the engine, and by review.
+
 Treat missing type declarations, inferred declarations that bypass G001, inference from Variant, and unsafe calls/casts/member access as first-party correctness failures.
 
 Promote these warnings to errors in first-party code where Godot 4.7.2 supports it:
@@ -48,6 +52,8 @@ Promote these warnings to errors in first-party code where Godot 4.7.2 supports 
 Keep context-sensitive hygiene warnings advisory unless they prove enough to justify an error. Use narrow warning suppressions only at real proof or integration boundaries. Third-party addons do not become first-party code merely because they are checked into res://addons.
 
 ## G003 — Follow Godot naming and give types real identity
+
+Checked by the style checker for file, class, member, enum and node names, and by review.
 
 Use:
 
@@ -69,6 +75,8 @@ extends CharacterBody2D
 Keep the file/class relationship obvious: player_controller.gd → PlayerController. A scene-local script may remain unnamed until global type/editor identity is actually useful.
 
 ## G004 — Keep declarations in Godot's role-first order
+
+Checked by the style checker, and by review for overridden methods.
 
 Use this script order:
 
@@ -93,6 +101,8 @@ Use this script order:
 Within comparable groups, public declarations come before private ones. Keep local variables near first use. Do not turn locals into members just to organize a file, and do not use regions to hide a script that owns too many responsibilities.
 
 ## G005 — Acquire Node references according to relationship semantics
+
+Checked by the style checker for chained parent access, and by review.
 
 Use the reference form that tells the truth about the dependency.
 
@@ -121,6 +131,8 @@ Avoid brittle parent traversal such as ../../.. as dependency injection. Acquire
 
 ## G006 — Export only intentional authoring configuration
 
+Checked by review.
+
 An exported property is part of the Inspector-facing authoring API.
 
 ~~~gdscript
@@ -138,6 +150,8 @@ Do not depend on Inspector overrides in _init(); serialized values are applied l
 
 ## G007 — Connect signals in code at the relationship-owning boundary
 
+Checked by the style checker for string-based connections and connections saved in scenes, and by review.
+
 The event owner declares and emits a typed signal. The object/composition boundary that owns the emitter-receiver relationship normally establishes the connection in code.
 
 ~~~gdscript
@@ -152,6 +166,8 @@ Do not make editor-persisted signal connections the ordinary first-party source 
 Use CONNECT_ONE_SHOT for a true next-event-only relationship. Use deferred connections only when deferred timing is part of the contract.
 
 ## G008 — Commands and queries are calls; events are signals
+
+Checked by review.
 
 Use a direct method call when one object intentionally asks a known collaborator to do something or return information.
 
@@ -175,6 +191,8 @@ A command may cause an event: Player calls Weapon.fire(), then Weapon may emit f
 
 ## G009 — Give self-contained composed game objects their own scenes
 
+Checked by review.
+
 Create a saved scene when a subtree has become a coherent game/editor object that should own its internal composition, configuration, lifecycle, and root API.
 
 Reuse strengthens the case but is not required.
@@ -195,6 +213,8 @@ A script-only Node remains valid when a .tscn wrapper would add no meaningful de
 
 ## G010 — Compose by default; inheritance must prove is-a
 
+Checked by review.
+
 Use composition for optional, swappable, orthogonal, or independently meaningful capabilities.
 
 ~~~text
@@ -210,6 +230,8 @@ Use script or scene inheritance only when the derived object is genuinely a spec
 Code reuse alone does not justify inheritance. A subclass that repeatedly overrides base behavior to do nothing is evidence that the base contract is lying. Do not create a base class or generic component for hypothetical future reuse.
 
 ## G011 — Use the lightest truthful runtime representation
+
+Checked by review.
 
 Choose representation by semantics:
 
@@ -236,6 +258,8 @@ Keep authored Resource definitions separate from per-instance mutable runtime st
 
 ## G012 — State flows through one authoritative owner
 
+Checked by review.
+
 The canonical direction is:
 
 ~~~text
@@ -258,6 +282,8 @@ A coordinator may orchestrate several owners without absorbing their underlying 
 
 ## G013 — Autoloads are exceptional global infrastructure
 
+Checked by the style checker for a class_name that hides its autoload, and by review.
+
 Use an Autoload only when the system genuinely has project/session-wide lifetime and access needs that cross ordinary scene boundaries.
 
 Strong candidates include scene-transition coordination, save/load orchestration, or a truly persistent quest/dialogue/music system.
@@ -275,6 +301,8 @@ An Autoload script does not declare a class_name matching its Autoload name; God
 Use static functions/values for shared behavior that has no continuing runtime instance or Node lifecycle. Do not move a scene-local dependency to Autoload merely to avoid passing a reference.
 
 ## G014 — Groups represent semantic sets, not hidden services
+
+Checked by the style checker for literal group names and get_first_node_in_group, and by review.
 
 Use groups when membership itself is meaningful and callers genuinely want the current set.
 
@@ -298,6 +326,8 @@ Do not use a one-member group as a service locator for "the player" or another s
 
 ## G015 — Give each lifecycle callback one semantic job
 
+Checked by the style checker for child nodes read in _init, and by review.
+
 ~~~text
 _init()         intrinsic object construction
 _enter_tree()   repeated active SceneTree entry
@@ -313,6 +343,8 @@ Use _enter_tree() / _exit_tree() for work that must pair with every tree members
 Prefer dedicated callbacks over a giant _notification() switchboard. request_ready() is exceptional; repeated tree-entry semantics normally belong in _enter_tree().
 
 ## G016 — Give each time-based responsibility one semantic clock
+
+Checked by review.
 
 ~~~text
 Fixed simulation / collision-sensitive state
@@ -333,6 +365,8 @@ Do not make the fixed physics tick a universal gameplay clock, and do not make r
 Avoid independently mutating the same state transition from both process loops. A manual countdown is justified when its changing intermediate value itself belongs to that clock, not merely to recreate Timer behavior.
 
 ## G017 — Route input by semantic ownership
+
+Checked by review.
 
 Use InputMap action names as the normal gameplay contract.
 
@@ -357,6 +391,8 @@ Do not hardcode Space means jump when the domain concept is jump. Poll movement 
 
 ## G018 — Use await for short, owned, linear sequences
 
+Checked by the style checker for await in per-frame callbacks, and by review.
+
 A good await sequence has one clear owner and one clear continuation.
 
 ~~~gdscript
@@ -373,6 +409,8 @@ If the caller needs completion/result, the caller awaits too. Calling a coroutin
 An await crosses time; revalidate dependencies after suspension when they can genuinely become invalid. Do not use await inside per-frame callbacks as a normal delay mechanism.
 
 ## G019 — Let loading communicate ownership and timing
+
+Checked by the style checker for scripts preloaded to name a type, and by review.
 
 Use this ladder:
 
@@ -402,6 +440,8 @@ Loading a PackedScene and instantiating it are separate operations. Repeated loa
 
 ## G020 — Spawn at an explicit ownership boundary
 
+Checked by review.
+
 The boundary that decides an instance should exist owns the construction sequence:
 
 ~~~text
@@ -420,6 +460,8 @@ Do not introduce a universal SceneFactory unless construction policy itself beco
 Use SceneTree scene-change APIs for replacing the main scene rather than rebuilding current-scene bookkeeping manually.
 
 ## G021 — Distinguish bugs, expected failures, and diagnostics
+
+Checked by the style checker for assertions that change state, and by review.
 
 Use different mechanisms for different meanings:
 
@@ -446,6 +488,8 @@ push_error() reports a problem; it does not define control flow. Use null only f
 
 ## G022 — Organize res:// by game concept and ownership
 
+Checked by review.
+
 Prefer feature/domain colocation:
 
 ~~~text
@@ -470,6 +514,8 @@ Keep third-party/plugin content isolated under addons/ and do not rewrite it mer
 
 ## G023 — Test public behavior; isolate tool and debug code
 
+Checked by review.
+
 Test the smallest truthful unit.
 
 Keep pure logic testable outside SceneTree when it does not need Node semantics. Use the smallest real scene fixture when lifecycle/composition matters. Test through public commands, queries, and signals rather than normalizing private-state mutation.
@@ -483,6 +529,8 @@ Use @tool only when editor execution is itself a feature. Use Engine.is_editor_h
 Use OS.is_debug_build() for debug-only runtime instrumentation, never for release correctness or secrets.
 
 ## G024 — Automate only what tools can actually prove
+
+Checked by the style checker for all of the mechanical style but line endings, by the engine for the G001 and G002 warnings, and by review.
 
 First-party GDScript follows the Godot 4.7.2 mechanical style where this guide has not deliberately overridden it: UTF-8 without BOM, LF, tabs, trailing commas in multiline collections/enums, one statement per line, normal whitespace, double quotes by default, English and/or/not operators, and code lines under 100 characters.
 
@@ -545,6 +593,8 @@ Run the repository's real automated tests as part of validation.
 Do not claim a formatter, regex, or generic lint preset can prove architectural decisions such as correct ownership, scene boundaries, signal semantics, Autoload justification, or clock choice. Those remain review obligations.
 
 ## G025 — Agents preserve semantic ownership and verify reality
+
+Checked by review.
 
 Before editing, inspect the owning scene, scripts, Resources, local project instructions, and relevant tests.
 

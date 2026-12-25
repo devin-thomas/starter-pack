@@ -4,7 +4,7 @@ title: Rust
 summary: An explicit Rust house style built around truthful types, owned state, native enums, deliberate failure contracts, and small safety boundaries.
 human_summary: Rust makes ownership and borrowing part of the type system; this guide applies the house conventions to values, resources, errors, and concurrent work.
 status: stable
-updated: "2026-10-22"
+updated: "2026-12-24"
 accepted_through: RS036
 version: 1.0.0
 route: /style/Rust
@@ -14,7 +14,7 @@ route: /style/Rust
 
 > **Stable 1.0.0 — finished and approved.** All 36 rules, RS001–RS036, are authoritative house conventions. No owner decisions or additional guide-level approval remain.
 
-For agents: read and apply this completed guide when working on Rust. It translates established TypeScript, Godot, and Kotlin conventions into Rust's actual semantics, including the accepted unsafe policy and rationale in RS025. Do not defer its use for further style approval. Preserve the target repository's existing contracts; this guide does not authorize a migration, a toolchain upgrade, or silently weakening a stricter local policy.
+For agents: read and apply this completed guide when working on Rust. It translates established TypeScript, Godot, and Kotlin conventions into Rust's actual semantics, including the accepted unsafe policy and rationale in RS025. Do not defer its use for further style approval. Preserve the target repository's existing contracts; this guide does not authorize a migration, a toolchain upgrade, or silently weakening a stricter local policy. Each rule says how it is checked. `uvx uppercut-style-check` is the style checker those lines name, and a review covers the rest.
 
 ## Scope
 
@@ -25,6 +25,8 @@ The accepted guides establish the preference for explicit contracts, meaningful 
 Use the language's own mechanisms: ordinary immutable bindings are `let`, values are usually structs and enums, fallible operations return `Result`, and complete enum consumers use exhaustive `match`. The words “must” and “prefer” below describe the accepted house contract, not requirements imposed by every Rust project.
 
 ## RS001 — Write explicit, precise contracts
+
+Checked by the style checker for simple bindings and function results, and by review.
 
 Annotate named fields, ordinary local bindings, parameters, and return types wherever Rust offers a useful position. Include `-> ()` on named procedures and ordinary closure results. Retain native receiver syntax such as `self`, `&self`, and `&mut self`; a redundant receiver annotation adds no contract.
 
@@ -46,6 +48,8 @@ Anonymous closure types, opaque future types, and iterator types containing anon
 
 ## RS002 — Use native binding and borrowing semantics
 
+Checked by the compiler, and by review.
+
 Use `let` by default and `let mut` when the binding or an owned value needs mutation through that binding. Rust `const` defines a compile-time constant; it is not the replacement for an ordinary stable local.
 
 <!-- example: owned-construction -->
@@ -66,6 +70,8 @@ Do not transplant TypeScript's stronger `const`/`let` convention into Rust. Acce
 
 ## RS003 — Make snapshot and shared-state claims truthful
 
+Checked by review.
+
 Ordinary configuration, state variants, and snapshots should contain values whose reachable data obeys the intended snapshot contract. An immutable binding or a shared reference does not prove an entire graph is frozen. `Cell`, `RefCell`, atomics, locks, and handles to externally changing resources have real mutation semantics.
 
 An owned `Vec<T>` is a useful independent collection when its elements are independent values. A clone of `Vec<Arc<Mutex<T>>>` still shares the mutable objects. `Arc<T>` can share an immutable value when `T` and its reachable graph actually have that contract; the wrapper alone proves neither mutability nor immutability.
@@ -74,6 +80,8 @@ Keep interior mutability out of objects described as immutable snapshots unless 
 
 ## RS004 — Structs and inherent methods are native value tools
 
+Checked by review.
+
 Use `struct` for named records and `enum` for alternatives. A Rust struct is not a TypeScript behavioral class. An `impl` block containing a constructor, validator, query, or transformation does not require a continuing-resource justification.
 
 Use an owning struct for a live connection, recorder, file writer, or other resource when its state and lifetime need an owner. Keep those fields private when their mutation has rules. A data value and a live resource may both use `struct`; their contracts distinguish them.
@@ -81,6 +89,8 @@ Use an owning struct for a live connection, recorder, file writer, or other reso
 Keep standalone transformations as functions when that is the clearer relationship. Do not manufacture `Manager`, `Helper`, or `Service` structs solely to group free functions, and do not split a coherent value's behavior away merely to imitate another language. [H1:D020][H3:K005][R6]
 
 ## RS005 — Give closed states named enum variants
+
+Checked by review.
 
 Model coordinated state as an enum with named alternatives, not independent flags and optional fields that permit contradictory combinations. Native variant identity replaces a redundant in-memory `kind` property.
 
@@ -106,6 +116,8 @@ Serialized tags and external codes remain deliberate wire contracts. Do not pers
 
 ## RS006 — Complete consumers must remain exhaustive
 
+Checked by the style checker for enums declared in the project.
+
 Handle every variant of an owned closed enum in a complete consumer. Do not add `_ => ...`, `unreachable!()`, or an `assertNever` imitation that hides a newly added case from the compiler.
 
 <!-- example: exhaustive-state -->
@@ -129,6 +141,8 @@ fn run_label(state: &RunState) -> &'static str {
 Use `if let`, `let ... else`, or `matches!` for deliberately partial handling. A wildcard required by another crate's `#[non_exhaustive]` API is a different boundary: define what an unknown future alternative means. A guard does not necessarily provide exhaustive coverage. Untrusted strings and bytes do not become closed enums until they are actually parsed. [H3:K007][R7][R8]
 
 ## RS007 — Distinguish absence, alternatives, and failure
+
+Checked by review.
 
 Use `Option<T>` for an ordinary missing value. Use a named enum when alternatives carry meaningful domain outcomes, and `Result<T, E>` when an operation can fail to produce its promised result. Propagate appropriate failures with `?`.
 
@@ -160,6 +174,8 @@ A successful operation can itself have alternatives, so `Result<JoinOutcome, Tra
 
 ## RS008 — Custom scalars must earn their boundary
 
+Checked by the style checker for renamed scalars and open wrappers, and by review.
+
 Do not introduce `type PlayerId = String` or `struct PlayerId(String)` solely to rename an unrestricted string or make it appear validated. A custom scalar should establish a real allowed-value restriction, unit contract, validated invariant, or necessary integration/trait boundary.
 
 <!-- example: validated-title -->
@@ -190,6 +206,8 @@ Place invariant-bearing types behind the appropriate module boundary. Private fi
 
 ## RS009 — Validate the real input boundary
 
+Checked by review.
+
 Receive bytes, text, a structured wire value, or a genuinely validated DTO according to what the boundary actually supplies. Do not route already typed data through `Any` or a general JSON tree merely to imitate TypeScript's `unknown`.
 
 Decoding can establish shape and primitive types; it does not automatically establish acceptable ranges, safe resource limits, schema versions, permitted paths, authorization, or relationships between fields. Validate these before granting the value domain authority. Keep coercion, unknown fields, missing values, and explicit null behavior deliberate.
@@ -197,6 +215,8 @@ Decoding can establish shape and primitive types; it does not automatically esta
 Preserve external spelling and discriminators before normalizing. For example, a decoder that maps both missing and null to `None` is unsuitable when their distinction matters. Keep raw pointers and foreign data in their own adapter. Revalidate when trust changes, not redundantly at every internal function. [H1:D011–D013][H3:K011]
 
 ## RS010 — Functions and closures show their behavior contracts
+
+Checked by the style checker.
 
 Use named `fn` items or meaningful inherent methods for reusable operations. Use closures for behavior supplied locally, with explicit parameters and result types where the types are expressible. A closure with an explicit result type uses a block body; preserve that required syntax even for one expression.
 
@@ -214,6 +234,8 @@ The local closure's concrete type cannot be written; its visible input and outpu
 Use a tail expression for a clear result and early `return` for an actual branch or guard. Do not force nested combinators where straightforward control flow is easier to follow. [H1:D014/D015][H3:K004/K014][R1][R2]
 
 ## RS011 — Borrow for access and own for retention
+
+Checked by review.
 
 Take `&T` for temporary shared access, `&mut T` for deliberate exclusive mutation, and `T` when ownership transfer is part of the contract. Prefer `&str`, `&[T]`, and `&Path` over references to their owning containers when only a borrowed view is needed.
 
@@ -233,6 +255,8 @@ Use lifetime elision where Rust already expresses an unambiguous relationship. N
 
 ## RS012 — Copies and clones have explicit meanings
 
+Checked by Clippy (clone_on_ref_ptr), and by review.
+
 Move a value when the caller is finished with it. Borrow it when access is temporary. Clone it when a second owned value or handle is actually wanted. Do not add `.clone()` across a call chain merely to silence the borrow checker.
 
 `Copy` promises implicit copying is valid; reserve it for values where that is the intended API. Do not add it to a resource owner or treat a public `Copy` implementation as inconsequential. `Clone` may allocate, perform type-specific work, or share an underlying resource. It is not a generic deep-copy guarantee.
@@ -240,6 +264,8 @@ Move a value when the caller is finished with it. Borrow it when access is tempo
 Use `Arc::clone(&handle)` or `Rc::clone(&handle)` when that makes shared ownership explicit. Measure copying costs where they matter, but do not turn a small, clear value copy into an elaborate lifetime abstraction without evidence. [H3:K003/K013][R5][R12]
 
 ## RS013 — Traits, generics, and dynamic dispatch must serve real variation
+
+Checked by review.
 
 Use traits for supported behavioral substitution or a meaningful native protocol such as `Display`, `TryFrom`, `Iterator`, or `Drop`. Do not create a trait for every struct. A concrete platform adapter or faithful test implementation can justify a seam.
 
@@ -249,6 +275,8 @@ Choose `dyn Trait` when runtime heterogeneity, a runtime-selected implementation
 
 ## RS014 — Use collections and iteration for the actual operation
 
+Checked by review.
+
 Use typed standard collections before introducing a custom container. Choose `iter`, `iter_mut`, and `into_iter` deliberately: shared borrowing, mutable borrowing, and consumption are different contracts. Iterator adaptors are lazy until consumed.
 
 Use short `map`, `filter`, and collection pipelines for clear transformations. Use a loop for substantial branching, ordered effects, or evolving local state. Do not use `map` only for side effects, force complex state into `fold`, or collect a temporary vector that has no useful role.
@@ -256,6 +284,8 @@ Use short `map`, `filter`, and collection pipelines for clear transformations. U
 Use checked access such as `get` when an index can be absent. Direct indexing requires a locally established bound; a comment claiming “cannot fail” does not establish it. A `HashMap` has no stable iteration-order promise, so sort or choose an ordered representation when output order is part of the contract. [H1:D003/D014][H3:K014][R14]
 
 ## RS015 — Numbers, units, and conversions are deliberate
+
+Checked by the style checker for `as` casts with no stated reason, and by review.
 
 Choose integer widths and signedness according to the domain or external format. Use `usize` for native indexing and sizes when appropriate, not as an assumed portable wire integer. Use `Duration`, `Instant`, and typed domain units where they carry the actual contract.
 
@@ -265,6 +295,8 @@ Select checked, saturating, wrapping, or ordinary arithmetic according to the me
 
 ## RS016 — Preserve useful error identity and context
 
+Checked by the style checker for string and erased errors in signatures, and by review.
+
 Use a concrete error enum or struct when callers need to inspect failure kinds or data. Preserve the underlying cause where it helps diagnosis; add safe context at the boundary that knows what operation failed. Converting every error to a string destroys machine-readable distinctions.
 
 At an application reporting boundary, an error-erasing container may be appropriate when the only remaining behavior is reporting, termination, or forwarding an opaque failure. Do not spread `Box<dyn Error>` or an application-reporting crate through a domain that needs typed recovery. A library's intentional public error policy is an API decision, not a universal requirement for one representation.
@@ -273,6 +305,8 @@ Do not choose an error crate merely because a guide exists. Return a failure to 
 
 ## RS017 — Panics are not ordinary error handling
 
+Checked by the style checker for unwrap, todo and unimplemented, and by review for expect and panic.
+
 Do not use `unwrap()`, `expect()`, `panic!()`, or `unreachable!()` for normal absence, invalid user/configuration data, failed I/O, or a recoverable domain outcome. Use `Option`, `Result`, or a deliberate domain alternative.
 
 A narrow `expect` can express an already established internal invariant when violation is a programming defect and a panic is the chosen consequence. Its message explains why the value must be present, not merely “failed.” Prefer a representation that removes the impossible case when that is practical. A test may use a clear expectation to establish its fixture.
@@ -280,6 +314,8 @@ A narrow `expect` can express an already established internal invariant when vio
 `assert!` checks an asserted condition in normal release builds; `debug_assert!` may be disabled. Neither should replace boundary validation or contain required side effects. A panic strategy, panic isolation boundary, and process termination policy belong to the project. Do not claim a `Result` return makes all panics impossible, or that catching a panic restores arbitrary corrupted state. [H3:K009/K012][R9][R17]
 
 ## RS018 — Canonical state has one authoritative writer
+
+Checked by review.
 
 Keep canonical mutable state behind its owner. Expose named commands for changes with validation, persistence, notifications, or temporal rules, and deliberate queries or snapshots for reading. A coordinator orchestrates owners without creating a second truth.
 
@@ -317,6 +353,8 @@ The example shows one state transition, not an audio recording implementation. A
 
 ## RS019 — Resources have owners and explicit completion
 
+Checked by review.
+
 Use RAII and `Drop` for appropriate scope-bound cleanup. Let resource ownership determine teardown, and preserve the intended order when resources depend on one another. Do not keep unused handles alive solely because it is easier than finding their owner.
 
 When flush, commit, close, or shutdown can fail and the outcome matters, expose an explicit operation returning `Result`. A destructor cannot report an ordinary error to its caller or be assumed to await asynchronous work. Best-effort cleanup during drop does not prove a recording was saved or a transaction committed.
@@ -324,6 +362,8 @@ When flush, commit, close, or shutdown can fail and the outcome matters, expose 
 Do not promise that destructors always run: process exit, aborts, leaked values, and reference cycles can prevent the expected cleanup. Avoid panicking from cleanup. Distinguish releasing a local handle from confirming a remote effect or stopping independently running work. [H2:G015][H3:K021][R18][R33]
 
 ## RS020 — Shared ownership is a deliberate capability
+
+Checked by the style checker for static mut and unproven Send or Sync, and by review.
 
 Use `Box` for single ownership with indirection when useful, `Rc` for deliberate single-thread shared ownership, and `Arc` for shared ownership whose thread-safety contract supports the use. Do not wrap every object in `Arc<Mutex<_>>` by default.
 
@@ -333,6 +373,8 @@ Use `Weak` where a back-reference must not retain the owner, and define what hap
 
 ## RS021 — Work has a completion and shutdown owner
 
+Checked by the style checker for discarded task handles, and by review.
+
 Every thread, background task, queue consumer, or retry loop needs an owner for completion, failure, cancellation, and shutdown. Use scoped threads when work borrows data and must finish within a scope. Join or await required work; do not report completion because a task was merely started.
 
 Start independent operations together when concurrency serves the requirement. Preserve sequential order when operations depend on each other. Bound parallelism, retries, queues, and resource consumption rather than starting one unbounded task for every item.
@@ -340,6 +382,8 @@ Start independent operations together when concurrency serves the requirement. P
 A detached task is an explicit product/architecture choice with supervision and a lifetime contract. Dropping a handle may detach work rather than stop it. Consult the actual runtime or thread API; the word “cancel” does not establish which effects stopped or which failures were observed. [H1:D022][H3:K018–K020][R20][R21][R34]
 
 ## RS022 — Async contracts describe actual execution
+
+Checked by review.
 
 Use synchronous Rust when it meets the requirement. Add an async runtime for real asynchronous I/O or concurrency needs, not as a mandatory language layer. An `async fn` declares the value produced when awaited, such as `Result<Report, Error>`; it does not manually wrap that result in a second future.
 
@@ -349,6 +393,8 @@ Define cancellation at each suspension point when partial state or external effe
 
 ## RS023 — Synchronization preserves semantic ownership
 
+Checked by the style checker for unwrapped locks, by Clippy (await_holding_lock), and by review.
+
 Keep lock scopes short and visible. Do not hold a blocking lock across `.await`. If an async lock must span a suspension, make that necessary lifetime explicit and review deadlock, cancellation, and contention. Do not assume an async mutex makes a poorly defined critical section safe.
 
 Choose a recovery policy for poisoned locks where the lock implementation supports poisoning. Do not automatically unwrap a poisoned result or discard its state warning without understanding the protected invariant.
@@ -357,6 +403,8 @@ Use channels when message passing expresses the ownership relationship. Specify 
 
 ## RS024 — Dependencies enter through clear composition boundaries
 
+Checked by review.
+
 Supply collaborators through constructors or function parameters at a meaningful composition boundary. A small program can assemble concrete values directly. Use a function argument for a single capability when it conveys the contract more clearly than a new trait hierarchy.
 
 Keep filesystem, clock, process, network, and provider access visible where they affect behavior. Avoid global service locators, hidden connections in cheap-looking queries, and speculative dependency-injection frameworks.
@@ -364,6 +412,8 @@ Keep filesystem, clock, process, network, and provider access visible where they
 A command-line entry point may be thin while a library module owns reusable behavior, but do not create a workspace or library crate merely to satisfy a diagram. Separate pure logic from integration only where the boundary actually helps ownership, reuse, or testing. [H3:K013/K017/K031]
 
 ## RS025 — Allow justified unsafe at explicit systems boundaries
+
+Checked by review.
 
 Use safe Rust for ordinary first-party logic. Never reach for `unsafe`, `transmute`, unchecked indexing, or invented lifetimes to silence a borrow checker or type mismatch. A compiler inconvenience is not a demonstrated unsafe requirement.
 
@@ -383,6 +433,8 @@ Ordinary application and domain logic stays safe. This accepted exception requir
 
 ## RS026 — Unsafe and FFI boundaries must establish their guarantees
 
+Checked by the style checker for missing safety comments, and by review.
+
 Where an existing project decision permits unsafe, keep each unsafe operation in a minimal block with a concrete safety explanation: validity, alignment, initialization, aliasing, lifetime, thread rules, and ownership as relevant. An `unsafe fn` does not eliminate the need to identify its unsafe operations or document callers' obligations.
 
 Expose a safe wrapper only when it establishes all requirements for every safe caller. Use an unsafe public API with a precise `# Safety` contract when unavoidable obligations remain with the caller. A comment is a review aid, not proof by itself.
@@ -393,6 +445,8 @@ Do not allow panic/unwind to cross an incompatible boundary. Miri, sanitizers, f
 
 ## RS027 — Derives and macros must preserve the actual contract
 
+Checked by review.
+
 Use standard derives when their generated behavior matches the type. Check whether `Clone` shares handles, `Copy` makes implicit copies part of the API, `Default` invents an invalid state, `Debug` exposes secrets, or a serialization derive bypasses validation.
 
 Use established macros for their intended language/framework roles. Introduce a first-party macro only for real syntax-level repetition or a capability ordinary functions, traits, and generics cannot express cleanly. Do not create a private DSL merely to hide control flow or avoid readable types.
@@ -400,6 +454,8 @@ Use established macros for their intended language/framework roles. Introduce a 
 Generated code belongs to an explicit boundary. Review the relevant expansion or documented generated contract when safety, visibility, serialization, or lifecycle behavior depends on it. Do not treat macro use as automatic approval of the generated semantics. [H3:K004/K014/K035][R25]
 
 ## RS028 — Visibility and imports expose intentional APIs
+
+Checked by the style checker for wildcard imports, and by review.
 
 Keep implementation details private by default. Use `pub(crate)`, a narrower scoped visibility, or `pub` according to the audience that actually needs the item. Do not expose mutable fields or re-export every internal type to avoid designing a small API.
 
@@ -409,6 +465,8 @@ Keep public re-exports deliberate. Source visibility is a maintenance and correc
 
 ## RS029 — Organize modules around features and owners
 
+Checked by the style checker for file names, and by review.
+
 Keep a feature's data, operations, adapters, and focused tests near one another. Avoid global `helpers`, `managers`, and `utils` buckets as the primary structure. Split modules or crates when responsibilities, dependency direction, reuse, ownership, or build requirements justify the boundary.
 
 Use Rust's native `snake_case` module and source-file names. Follow the repository's established module layout; do not churn `foo.rs` into `foo/mod.rs`, or the reverse, for stylistic novelty. Keep closely related small declarations together instead of imposing one type per file.
@@ -416,6 +474,8 @@ Use Rust's native `snake_case` module and source-file names. Follow the reposito
 Separate the public contract from private implementation without generating a trait, façade, and forwarding layer for every operation. A workspace is a useful Cargo tool, not a required architecture for every application. [H2:G022][H3:K031][R26]
 
 ## RS030 — Names and comments explain meaning
+
+Checked by the style checker for names, and by review for comments.
 
 Use `UpperCamelCase` for types, traits, and variants; `snake_case` for functions, methods, modules, fields, and locals; and `SCREAMING_SNAKE_CASE` for constants and statics. Keep acronyms readable, such as `HttpSource` and `api_url`. Preserve required external names at the boundary.
 
@@ -425,6 +485,8 @@ Document invariants, ownership transfer, units, failure semantics, side effects,
 
 ## RS031 — Formatting has one deterministic owner
 
+Checked by the style checker for tabs, width and the rustfmt settings, and by rustfmt.
+
 Use the pinned toolchain's `rustfmt`, UTF-8, LF, native four-space indentation, and a 100-column working width. Let the formatter own braces, spacing, and line wrapping. Keep exceptional unbreakable literals or generated content scoped to their actual need.
 
 Record the language edition and formatting style edition supported by the repository's toolchain. A formatter style edition and a language edition have distinct jobs. Do not silently raise either while changing unrelated code, and avoid unstable formatter options unless the project intentionally owns that dependency.
@@ -432,6 +494,8 @@ Record the language edition and formatting style edition supported by the reposi
 Do not run competing formatters or manually fight deterministic output. Formatting is not permission to remove source contracts, introduce type erasure, or rewrite ownership. Align editor settings with the checked-in configuration. [H3:K034][R28]
 
 ## RS032 — Toolchain and compatibility are repository contracts
+
+Checked by the style checker for an exact toolchain version, and by review.
 
 Record the Rust compiler/toolchain, Cargo configuration, edition, supported targets, formatter, lint tools, and minimum supported Rust version when compatibility is promised. Pin the reproducible development/CI toolchain with an intentional update process; a floating `stable` label alone is not an exact version record.
 
@@ -441,6 +505,8 @@ Prefer stable language features. Nightly features, `no_std`, WASM, embedded, nat
 
 ## RS033 — Dependencies and features are deliberate
 
+Checked by review.
+
 Use the standard library where it meets the need, and adopt a crate when its maintained capability earns the dependency. Keep versions, enabled features, native system requirements, and build scripts reviewable. Avoid installing a broad framework for a small helper or copying an unsafe implementation merely to avoid a justified dependency.
 
 Commit the lockfile for a reproducible application or workspace and use locked resolution in the verification workflow where appropriate. A library repository can also retain a lockfile for its own development; downstream dependents resolve their own graph. Do not describe a checked-in library lockfile as pinning every consumer.
@@ -448,6 +514,8 @@ Commit the lockfile for a reproducible application or workspace and use locked r
 Test supported feature combinations. `--all-features` is not a universal substitute for a compatibility matrix, particularly when features are intentionally incompatible or need different platforms. A dependency or feature update must preserve the declared API, licensing, target, and compatibility constraints. [H3:K035/K038][R29][R30]
 
 ## RS034 — Gate useful checks without erasing house rules
+
+Checked by the style checker for lint settings and unexplained allowances, and by Clippy.
 
 Gate formatting, compilation, enabled correctness/house diagnostics, and relevant tests. Use the compiler and Clippy for what they actually enforce; neither checks the entire architecture or all missing local annotations. Do not mechanically enable every restriction lint or keep a permanent backlog of ignored warnings.
 
@@ -459,6 +527,8 @@ Run checks for the actual workspace, targets, and supported features. The comman
 
 ## RS035 — Test the smallest truthful boundary
 
+Checked by review.
+
 Test parsers and invariant constructors with acceptance, rejection, and boundary cases. Test state transitions without a UI, and actual adapters where filesystem, process, network, audio, FFI, or runtime behavior matters. Use deterministic capabilities where they preserve the contract faithfully.
 
 For a public type promise that matters, include a focused compile-fail case where useful: an unhandled enum variant, invalid borrow, or bypassed constructor should fail for the intended reason. Do not confuse an arbitrary compilation failure with proof of the desired guarantee.
@@ -466,6 +536,8 @@ For a public type promise that matters, include a focused compile-fail case wher
 Test cancellation, partial failure, bounded retries, and shutdown when those are supported behaviors. Use Miri/fuzzing/sanitizers for a concrete risk and supported target, not as an automatic checklist or substitute for review. Performance claims require representative measurements. A pure Rust snippet test does not certify hardware, a platform integration, or an unsafe abstraction. [H2:G023][H3:K036][R24]
 
 ## RS036 — Agents preserve contracts and report what ran
+
+Checked by review.
 
 Before editing, read local instructions, Cargo manifests, toolchain files, feature flags, owning modules, public types, and relevant tests. Make the smallest coherent change at the real owner. Do not add cloning, dynamic dispatch, shared mutable state, unsafe code, or extra abstraction simply to make an inconvenient error disappear.
 

@@ -1,0 +1,1944 @@
+{
+  "typescript": [
+    {
+      "id": "D001",
+      "title": "Explicit types by default",
+      "checked_by": "the style checker, and by tsc (noImplicitAny); types that satisfies, as const, a schema builder or `typeof` in a type keep exact are left to review"
+    },
+    {
+      "id": "D002",
+      "title": "`const` means immutable; `let` means mutable",
+      "checked_by": "the style checker for a const changed through its own name, and by review"
+    },
+    {
+      "id": "D003",
+      "title": "Maximum practical compiler strictness",
+      "checked_by": "the style checker for the flags in tsconfig.json, and by tsc"
+    },
+    {
+      "id": "D004",
+      "title": "Named domain states first; semantic nullish fallback",
+      "checked_by": "review"
+    },
+    {
+      "id": "D005",
+      "title": "`type` for data; `interface` for implementation contracts",
+      "checked_by": "the style checker for interfaces that only hold data, and by review"
+    },
+    {
+      "id": "D006",
+      "title": "Name meaningful union variants",
+      "checked_by": "the style checker for exported or larger type aliases with unnamed variants, and by review"
+    },
+    {
+      "id": "D007",
+      "title": "Use a shared `assertNever` for exhaustiveness",
+      "checked_by": "the style checker for a switch on `kind` with no default, by tsc in assertNever, and by review"
+    },
+    {
+      "id": "D008",
+      "title": "Owned unions use `kind`; external discriminators stay truthful",
+      "checked_by": "review"
+    },
+    {
+      "id": "D009",
+      "title": "Literal unions for closed scalar domains",
+      "checked_by": "the style checker"
+    },
+    {
+      "id": "D010",
+      "title": "No unconstrained scalar wrapper types",
+      "checked_by": "the style checker for aliases of a bare primitive, and by review"
+    },
+    {
+      "id": "D011",
+      "title": "Match runtime validation APIs to the meaning of failure",
+      "checked_by": "the style checker for the results of isX and parseX functions, and by review"
+    },
+    {
+      "id": "D012",
+      "title": "Untrusted values start as `unknown`",
+      "checked_by": "the style checker for `any` outside generic constraints and for types written on JSON.parse and .json(), and by review"
+    },
+    {
+      "id": "D013",
+      "title": "Explicit annotations by default; use `satisfies` when precision helps",
+      "checked_by": "the style checker for `as any` and `as unknown as T` with no explanation beside them, and by review"
+    },
+    {
+      "id": "D014",
+      "title": "Function declarations for named behavior; arrows for function values",
+      "checked_by": "the style checker for arrows and function expressions that name a module's behavior and for one-expression blocks, and by review"
+    },
+    {
+      "id": "D015",
+      "title": "Keep callback parameter and return types explicit",
+      "checked_by": "the style checker"
+    },
+    {
+      "id": "D016",
+      "title": "Use `as const` selectively for useful literal precision",
+      "checked_by": "review"
+    },
+    {
+      "id": "D017",
+      "title": "Do not use non-null assertions",
+      "checked_by": "the style checker, and by typescript-eslint (no-non-null-assertion)"
+    },
+    {
+      "id": "D018",
+      "title": "Freeze at runtime only when enforcement matters",
+      "checked_by": "review"
+    },
+    {
+      "id": "D019",
+      "title": "Generics must earn their place",
+      "checked_by": "the style checker for type parameters that relate nothing, and by review"
+    },
+    {
+      "id": "D020",
+      "title": "Prefer data and functions; classes represent continuing runtime objects",
+      "checked_by": "the style checker for classes with no state outside tests, and by review"
+    },
+    {
+      "id": "D021",
+      "title": "Represent failure according to what it means",
+      "checked_by": "review"
+    },
+    {
+      "id": "D022",
+      "title": "Async structure should expose causality",
+      "checked_by": "the style checker for `void call()` with no catch in sight, by typescript-eslint (no-floating-promises with ignoreVoid off), and by review"
+    },
+    {
+      "id": "D023",
+      "title": "Keep module boundaries narrow and named",
+      "checked_by": "the style checker for default exports, export * and type-only imports, and by review"
+    },
+    {
+      "id": "D024",
+      "title": "Use semantic names with conventional TypeScript casing",
+      "checked_by": "the style checker for casing, category prefixes, acronyms and file names, and by review"
+    },
+    {
+      "id": "D025",
+      "title": "Automate formatting and enforce reliable rules in CI",
+      "checked_by": "the style checker for suppressions that are blanket or unexplained, by the project's formatter, linter and tsc in CI, and by review"
+    },
+    {
+      "id": "D026",
+      "title": "Use text and proper icons; emoji require an explicit request",
+      "checked_by": "the style checker for characters and escapes in strings and templates outside tests, and by review of the rendered page"
+    }
+  ],
+  "react-typescript": [
+    {
+      "id": "RX001",
+      "title": "Keep the TypeScript contract intact",
+      "checked_by": "tsc and the TypeScript checks (D001, D012, D013, D015, D017), and by review"
+    },
+    {
+      "id": "RX002",
+      "title": "Return the render contract actually promised",
+      "checked_by": "the style checker for React.FC and JSX.Element, and by review"
+    },
+    {
+      "id": "RX003",
+      "title": "Treat props as small, named contracts",
+      "checked_by": "the style checker for writable fields in *Props types, and by review"
+    },
+    {
+      "id": "RX004",
+      "title": "Use named functions and exports; preserve framework entry points",
+      "checked_by": "the TypeScript checks (D014, D023, D024), and by review"
+    },
+    {
+      "id": "RX005",
+      "title": "Use library generics without creating a house hook framework",
+      "checked_by": "review"
+    },
+    {
+      "id": "RX006",
+      "title": "Separate render bindings from live hook handles",
+      "checked_by": "the TypeScript checks (D002), which leave these three hooks alone"
+    },
+    {
+      "id": "RX007",
+      "title": "State is a render snapshot, not a mutable record",
+      "checked_by": "the style checker for changes made through the state variable, and by review"
+    },
+    {
+      "id": "RX008",
+      "title": "Model related alternatives as named variants",
+      "checked_by": "review"
+    },
+    {
+      "id": "RX009",
+      "title": "Use reducers for coupled transitions, not ceremonial actions",
+      "checked_by": "review"
+    },
+    {
+      "id": "RX010",
+      "title": "Keep derived values derived",
+      "checked_by": "review"
+    },
+    {
+      "id": "RX011",
+      "title": "Separate editable drafts from committed data",
+      "checked_by": "review"
+    },
+    {
+      "id": "RX012",
+      "title": "Commands go through semantic callbacks",
+      "checked_by": "review"
+    },
+    {
+      "id": "RX013",
+      "title": "A custom hook owns a coherent relationship",
+      "checked_by": "the style checker for components declared inside or called like functions, by eslint-plugin-react-hooks (rules-of-hooks), and by review"
+    },
+    {
+      "id": "RX014",
+      "title": "Context distributes dependencies; it does not justify global state",
+      "checked_by": "review"
+    },
+    {
+      "id": "RX015",
+      "title": "Adapt external stores with a truthful snapshot contract",
+      "checked_by": "review"
+    },
+    {
+      "id": "RX016",
+      "title": "Rendering must not perform observable work",
+      "checked_by": "the style checker for requests, storage writes and listeners in the body of a component or hook, and by review"
+    },
+    {
+      "id": "RX017",
+      "title": "Effects synchronize external relationships",
+      "checked_by": "review"
+    },
+    {
+      "id": "RX018",
+      "title": "Dependencies and cleanup describe actual lifetime",
+      "checked_by": "the style checker for async effect callbacks and silenced dependency warnings, by eslint-plugin-react-hooks (exhaustive-deps), and by review"
+    },
+    {
+      "id": "RX019",
+      "title": "Async results belong to an identity and failure owner",
+      "checked_by": "the TypeScript checks (D022), and by review"
+    },
+    {
+      "id": "RX020",
+      "title": "Updaters and initializers remain pure",
+      "checked_by": "the style checker for requests, timers and setters inside a useState updater, and by review"
+    },
+    {
+      "id": "RX021",
+      "title": "Refs hold imperative handles, not hidden rendered state",
+      "checked_by": "the style checker for ref writes while rendering, and by review"
+    },
+    {
+      "id": "RX022",
+      "title": "Identity, navigation, and clocks stay semantic",
+      "checked_by": "the style checker for keys made anew on every render, and by review"
+    },
+    {
+      "id": "RX023",
+      "title": "Failures remain meaningful at the screen boundary",
+      "checked_by": "review"
+    },
+    {
+      "id": "RX024",
+      "title": "Preserve semantic HTML and interaction contracts",
+      "checked_by": "the style checker for onClick on plain elements and links without href, by eslint-plugin-jsx-a11y, and by review"
+    },
+    {
+      "id": "RX025",
+      "title": "Persist and deserialize at explicit boundaries",
+      "checked_by": "the TypeScript checks (D012), and by review"
+    },
+    {
+      "id": "RX026",
+      "title": "Performance work must preserve the contract",
+      "checked_by": "review"
+    },
+    {
+      "id": "RX027",
+      "title": "Keep Next.js rules scoped to Next.js applications",
+      "checked_by": "review"
+    },
+    {
+      "id": "RX028",
+      "title": "Authorize server operations at their real boundary",
+      "checked_by": "review"
+    },
+    {
+      "id": "RX029",
+      "title": "Make server data freshness and invalidation explicit",
+      "checked_by": "review"
+    },
+    {
+      "id": "RX030",
+      "title": "Organize around features and deliberate entry points",
+      "checked_by": "review"
+    },
+    {
+      "id": "RX031",
+      "title": "Test public behavior and temporal failure cases",
+      "checked_by": "review"
+    },
+    {
+      "id": "RX032",
+      "title": "Make enforcement and evidence specific",
+      "checked_by": "the project's formatter, tsc, linter and tests in CI, and by review"
+    },
+    {
+      "id": "RX033",
+      "title": "Agents preserve product, dependency, and deployment contracts",
+      "checked_by": "review"
+    },
+    {
+      "id": "RX034",
+      "title": "Use text and proper icons; emoji require an explicit request",
+      "checked_by": "the style checker for characters, escapes and entities in component files outside tests, and by review of the rendered page"
+    }
+  ],
+  "javascript": [
+    {
+      "id": "JS001",
+      "title": "Choose where new checked JavaScript belongs",
+      "checked_by": "review"
+    },
+    {
+      "id": "JS002",
+      "title": "Use TypeScript-supported JSDoc as a real contract",
+      "checked_by": "the style checker for @param and @returns on functions and class methods, and by tsc (checkJs)"
+    },
+    {
+      "id": "JS003",
+      "title": "Keep source-visible contracts even without annotation syntax",
+      "checked_by": "the style checker for variables, fields, named function values and vague JSDoc types, and by review for inline callbacks"
+    },
+    {
+      "id": "JS004",
+      "title": "Shared contract placement is an explicit authoring choice",
+      "checked_by": "review"
+    },
+    {
+      "id": "JS005",
+      "title": "Preserve the stronger const/let convention",
+      "checked_by": "the style checker for a const changed through its own name, and by review"
+    },
+    {
+      "id": "JS006",
+      "title": "Name data shapes and their variants",
+      "checked_by": "review"
+    },
+    {
+      "id": "JS007",
+      "title": "Complete consumers retain assertNever",
+      "checked_by": "the style checker for a switch on `kind` with no default, by tsc (checkJs) in assertNever, and by review"
+    },
+    {
+      "id": "JS008",
+      "title": "Use literal domains without fake runtime enums",
+      "checked_by": "the style checker for typedefs of a bare primitive, and by review"
+    },
+    {
+      "id": "JS009",
+      "title": "Keep null and undefined meanings deliberate",
+      "checked_by": "review"
+    },
+    {
+      "id": "JS010",
+      "title": "Raw runtime input begins as unknown",
+      "checked_by": "the style checker for types written on JSON.parse and .json(), and by review"
+    },
+    {
+      "id": "JS011",
+      "title": "Assertions and satisfies retain their distinct meanings",
+      "checked_by": "tsc (checkJs), and by review"
+    },
+    {
+      "id": "JS012",
+      "title": "Use named declarations for named behavior",
+      "checked_by": "the style checker for arrows and function expressions that name a module's behavior and for one-expression blocks, and by review"
+    },
+    {
+      "id": "JS013",
+      "title": "Behavioral capabilities do not require classes",
+      "checked_by": "the style checker for classes with no state outside tests, and by review"
+    },
+    {
+      "id": "JS014",
+      "title": "Generics express supported variation",
+      "checked_by": "review"
+    },
+    {
+      "id": "JS015",
+      "title": "Failures follow the operation contract",
+      "checked_by": "review"
+    },
+    {
+      "id": "JS016",
+      "title": "Async returns and callback adaptation stay explicit",
+      "checked_by": "the style checker for `void call()` with no catch in sight, by typescript-eslint (no-floating-promises with ignoreVoid off), and by review"
+    },
+    {
+      "id": "JS017",
+      "title": "Cancellation, concurrency, and retries are real policies",
+      "checked_by": "review"
+    },
+    {
+      "id": "JS018",
+      "title": "State has one writer and explicit readers",
+      "checked_by": "review"
+    },
+    {
+      "id": "JS019",
+      "title": "Own resources and listener relationships",
+      "checked_by": "review"
+    },
+    {
+      "id": "JS020",
+      "title": "Use one clock for each timed responsibility",
+      "checked_by": "review"
+    },
+    {
+      "id": "JS021",
+      "title": "Module and runtime configuration must agree",
+      "checked_by": "review"
+    },
+    {
+      "id": "JS022",
+      "title": "Static checking must include the files it claims to cover",
+      "checked_by": "the style checker for checkJs in the project's tsconfig.json or jsconfig.json, and by review of the files it includes"
+    },
+    {
+      "id": "JS023",
+      "title": "Keep the type checker independent of formatting and lint",
+      "checked_by": "the style checker for suppressions that are blanket or unexplained, by the project's formatter, linter and tsc in CI, and by review"
+    },
+    {
+      "id": "JS024",
+      "title": "Persist and migrate data through an intentional adapter",
+      "checked_by": "review"
+    },
+    {
+      "id": "JS025",
+      "title": "Scripts are applications with side effects, not disposable exceptions",
+      "checked_by": "the style checker for shell commands built from values, and by review"
+    },
+    {
+      "id": "JS026",
+      "title": "Organize modules around feature ownership",
+      "checked_by": "the style checker for default exports, export *, casing and file names, and by review"
+    },
+    {
+      "id": "JS027",
+      "title": "Test both runtime behavior and rejected static operations",
+      "checked_by": "tests, and by review"
+    },
+    {
+      "id": "JS028",
+      "title": "Agents must not turn checked JavaScript into unchecked convenience",
+      "checked_by": "review"
+    },
+    {
+      "id": "JS029",
+      "title": "Use text and proper icons; emoji require an explicit request",
+      "checked_by": "the style checker for characters and escapes in strings and templates outside tests, and by review of the rendered page"
+    }
+  ],
+  "python": [
+    {
+      "id": "PY001",
+      "title": "Write explicit contracts wherever Python has a useful position",
+      "checked_by": "the style checker for parameters, results, plain bindings and the fields of classes whose bases it can read, by a strict type checker (mypy, disallow_untyped_defs), and by review"
+    },
+    {
+      "id": "PY002",
+      "title": "Use a real checker; annotations do not validate runtime input",
+      "checked_by": "the style checker for a configured strict type checker, and by review"
+    },
+    {
+      "id": "PY003",
+      "title": "Treat binding stability as a separate explicit policy",
+      "checked_by": "the style checker for module constants and bare Final, by the type checker, and by review"
+    },
+    {
+      "id": "PY004",
+      "title": "Make snapshot immutability real",
+      "checked_by": "the style checker for list, dict and set fields of frozen dataclasses, and by review"
+    },
+    {
+      "id": "PY005",
+      "title": "Give values, mappings, and runtime owners distinct roles",
+      "checked_by": "review"
+    },
+    {
+      "id": "PY006",
+      "title": "Keep domain alternatives named and internally consistent",
+      "checked_by": "review"
+    },
+    {
+      "id": "PY007",
+      "title": "Choose one default representation for closed payload variants",
+      "checked_by": "the style checker for undeclared union aliases, and by review"
+    },
+    {
+      "id": "PY008",
+      "title": "Use a checked complete consumer, not a silent fallback",
+      "checked_by": "the style checker for matches over two or more of the project's classes, by the type checker (assert_never), and by review"
+    },
+    {
+      "id": "PY009",
+      "title": "Choose literal or enum identity for closed scalar domains",
+      "checked_by": "review"
+    },
+    {
+      "id": "PY010",
+      "title": "Custom scalars must establish more than a new spelling",
+      "checked_by": "the style checker for renamed scalars and unproven NewType, and by review"
+    },
+    {
+      "id": "PY011",
+      "title": "Unknown input stays unknown until inspected",
+      "checked_by": "the style checker for Any and for decoded JSON, YAML and TOML given a type, and by review"
+    },
+    {
+      "id": "PY012",
+      "title": "Separate schema validation from domain representation",
+      "checked_by": "review"
+    },
+    {
+      "id": "PY013",
+      "title": "Failure contracts follow meaning",
+      "checked_by": "the style checker for hidden broad failures, lost causes, and is_ and parse_ results, and by review"
+    },
+    {
+      "id": "PY014",
+      "title": "Assertions and diagnostics are not recovery policy",
+      "checked_by": "review"
+    },
+    {
+      "id": "PY015",
+      "title": "Use functions before manufacturing continuing objects",
+      "checked_by": "the style checker for classes made only of static methods, and by review"
+    },
+    {
+      "id": "PY016",
+      "title": "Callbacks carry their complete callable contract",
+      "checked_by": "the style checker for callables without a signature, and by review"
+    },
+    {
+      "id": "PY017",
+      "title": "Protocols are behavioral seams, not mandatory wrappers",
+      "checked_by": "review"
+    },
+    {
+      "id": "PY018",
+      "title": "Generics must earn their place",
+      "checked_by": "the style checker for a bare type parameter used once, and by review"
+    },
+    {
+      "id": "PY019",
+      "title": "State has one authoritative writer",
+      "checked_by": "the style checker for methods that return a private list, dict or set, and by review"
+    },
+    {
+      "id": "PY020",
+      "title": "Inject dependencies where objects are composed",
+      "checked_by": "the style checker for environment reads in constructors, and by review"
+    },
+    {
+      "id": "PY021",
+      "title": "Imports establish dependencies, not surprise execution",
+      "checked_by": "the style checker for network calls, subprocesses, argument parsing and main() run on import, and by review"
+    },
+    {
+      "id": "PY022",
+      "title": "Async signatures describe awaited outcomes",
+      "checked_by": "the style checker for nested awaitable results and known blocking calls, and by review"
+    },
+    {
+      "id": "PY023",
+      "title": "Own tasks, concurrency, and their failures",
+      "checked_by": "the style checker for discarded asyncio tasks, and by review"
+    },
+    {
+      "id": "PY024",
+      "title": "Cancellation must not become an ordinary failure",
+      "checked_by": "the style checker for swallowed cancellation and bare except, and by review"
+    },
+    {
+      "id": "PY025",
+      "title": "Release resources deterministically",
+      "checked_by": "the style checker for files opened outside with and for classes that rely on __del__, and by review"
+    },
+    {
+      "id": "PY026",
+      "title": "Keep units, clocks, and timezone meaning explicit",
+      "checked_by": "the style checker for naive datetimes and time.time() differences, and by review"
+    },
+    {
+      "id": "PY027",
+      "title": "Make collection and iterator contracts deliberate",
+      "checked_by": "the style checker for comprehensions used as statements, and by review"
+    },
+    {
+      "id": "PY028",
+      "title": "Keep filesystem and subprocess boundaries safe and explicit",
+      "checked_by": "the style checker for os.path strings, shells, unread exit statuses and missing text encodings, and by review"
+    },
+    {
+      "id": "PY029",
+      "title": "Keep serialization and persistence outside ordinary records",
+      "checked_by": "review"
+    },
+    {
+      "id": "PY030",
+      "title": "Use native names and narrow module APIs",
+      "checked_by": "the style checker for names, wildcard imports and leading double underscores, and by review"
+    },
+    {
+      "id": "PY031",
+      "title": "Organize by feature and ownership",
+      "checked_by": "review"
+    },
+    {
+      "id": "PY032",
+      "title": "Logs and CLI output serve different consumers",
+      "checked_by": "review"
+    },
+    {
+      "id": "PY033",
+      "title": "Format deterministically without erasing the house contract",
+      "checked_by": "the style checker for tabs and unexplained suppressions, by a formatter (ruff format --check), and by review"
+    },
+    {
+      "id": "PY034",
+      "title": "Test the smallest truthful boundary",
+      "checked_by": "review"
+    },
+    {
+      "id": "PY035",
+      "title": "Versions and validation claims stay repository-specific",
+      "checked_by": "review"
+    }
+  ],
+  "rust": [
+    {
+      "id": "RS001",
+      "title": "Write explicit, precise contracts",
+      "checked_by": "the style checker for simple bindings and function results, and by review"
+    },
+    {
+      "id": "RS002",
+      "title": "Use native binding and borrowing semantics",
+      "checked_by": "the compiler, and by review"
+    },
+    {
+      "id": "RS003",
+      "title": "Make snapshot and shared-state claims truthful",
+      "checked_by": "review"
+    },
+    {
+      "id": "RS004",
+      "title": "Structs and inherent methods are native value tools",
+      "checked_by": "review"
+    },
+    {
+      "id": "RS005",
+      "title": "Give closed states named enum variants",
+      "checked_by": "review"
+    },
+    {
+      "id": "RS006",
+      "title": "Complete consumers must remain exhaustive",
+      "checked_by": "the style checker for enums declared in the project"
+    },
+    {
+      "id": "RS007",
+      "title": "Distinguish absence, alternatives, and failure",
+      "checked_by": "review"
+    },
+    {
+      "id": "RS008",
+      "title": "Custom scalars must earn their boundary",
+      "checked_by": "the style checker for renamed scalars and open wrappers, and by review"
+    },
+    {
+      "id": "RS009",
+      "title": "Validate the real input boundary",
+      "checked_by": "review"
+    },
+    {
+      "id": "RS010",
+      "title": "Functions and closures show their behavior contracts",
+      "checked_by": "the style checker"
+    },
+    {
+      "id": "RS011",
+      "title": "Borrow for access and own for retention",
+      "checked_by": "review"
+    },
+    {
+      "id": "RS012",
+      "title": "Copies and clones have explicit meanings",
+      "checked_by": "Clippy (clone_on_ref_ptr), and by review"
+    },
+    {
+      "id": "RS013",
+      "title": "Traits, generics, and dynamic dispatch must serve real variation",
+      "checked_by": "review"
+    },
+    {
+      "id": "RS014",
+      "title": "Use collections and iteration for the actual operation",
+      "checked_by": "review"
+    },
+    {
+      "id": "RS015",
+      "title": "Numbers, units, and conversions are deliberate",
+      "checked_by": "the style checker for `as` casts with no stated reason, and by review"
+    },
+    {
+      "id": "RS016",
+      "title": "Preserve useful error identity and context",
+      "checked_by": "the style checker for string and erased errors in signatures, and by review"
+    },
+    {
+      "id": "RS017",
+      "title": "Panics are not ordinary error handling",
+      "checked_by": "the style checker for unwrap, todo and unimplemented, and by review for expect and panic"
+    },
+    {
+      "id": "RS018",
+      "title": "Canonical state has one authoritative writer",
+      "checked_by": "review"
+    },
+    {
+      "id": "RS019",
+      "title": "Resources have owners and explicit completion",
+      "checked_by": "review"
+    },
+    {
+      "id": "RS020",
+      "title": "Shared ownership is a deliberate capability",
+      "checked_by": "the style checker for static mut and unproven Send or Sync, and by review"
+    },
+    {
+      "id": "RS021",
+      "title": "Work has a completion and shutdown owner",
+      "checked_by": "the style checker for discarded task handles, and by review"
+    },
+    {
+      "id": "RS022",
+      "title": "Async contracts describe actual execution",
+      "checked_by": "review"
+    },
+    {
+      "id": "RS023",
+      "title": "Synchronization preserves semantic ownership",
+      "checked_by": "the style checker for unwrapped locks, by Clippy (await_holding_lock), and by review"
+    },
+    {
+      "id": "RS024",
+      "title": "Dependencies enter through clear composition boundaries",
+      "checked_by": "review"
+    },
+    {
+      "id": "RS025",
+      "title": "Allow justified unsafe at explicit systems boundaries",
+      "checked_by": "review"
+    },
+    {
+      "id": "RS026",
+      "title": "Unsafe and FFI boundaries must establish their guarantees",
+      "checked_by": "the style checker for missing safety comments, and by review"
+    },
+    {
+      "id": "RS027",
+      "title": "Derives and macros must preserve the actual contract",
+      "checked_by": "review"
+    },
+    {
+      "id": "RS028",
+      "title": "Visibility and imports expose intentional APIs",
+      "checked_by": "the style checker for wildcard imports, and by review"
+    },
+    {
+      "id": "RS029",
+      "title": "Organize modules around features and owners",
+      "checked_by": "the style checker for file names, and by review"
+    },
+    {
+      "id": "RS030",
+      "title": "Names and comments explain meaning",
+      "checked_by": "the style checker for names, and by review for comments"
+    },
+    {
+      "id": "RS031",
+      "title": "Formatting has one deterministic owner",
+      "checked_by": "the style checker for tabs, width and the rustfmt settings, and by rustfmt"
+    },
+    {
+      "id": "RS032",
+      "title": "Toolchain and compatibility are repository contracts",
+      "checked_by": "the style checker for an exact toolchain version, and by review"
+    },
+    {
+      "id": "RS033",
+      "title": "Dependencies and features are deliberate",
+      "checked_by": "review"
+    },
+    {
+      "id": "RS034",
+      "title": "Gate useful checks without erasing house rules",
+      "checked_by": "the style checker for lint settings and unexplained allowances, and by Clippy"
+    },
+    {
+      "id": "RS035",
+      "title": "Test the smallest truthful boundary",
+      "checked_by": "review"
+    },
+    {
+      "id": "RS036",
+      "title": "Agents preserve contracts and report what ran",
+      "checked_by": "review"
+    }
+  ],
+  "kotlin": [
+    {
+      "id": "K001",
+      "title": "Write explicit, truthful types",
+      "checked_by": "the style checker for properties, function results and lambda parameters, and by review for how precise a type is"
+    },
+    {
+      "id": "K002",
+      "title": "Separate binding stability, mutability, and ownership",
+      "checked_by": "detekt (VarCouldBeVal), and by review"
+    },
+    {
+      "id": "K003",
+      "title": "Value snapshots are immutable by design",
+      "checked_by": "the style checker for data class fields, and by review for aliases kept behind a snapshot"
+    },
+    {
+      "id": "K004",
+      "title": "Keep callback intent beside the behavior",
+      "checked_by": "the style checker for implicit `it`, and by review"
+    },
+    {
+      "id": "K005",
+      "title": "Use data classes for values, classes for runtime owners",
+      "checked_by": "review"
+    },
+    {
+      "id": "K006",
+      "title": "Closed states use named sealed variants",
+      "checked_by": "review"
+    },
+    {
+      "id": "K007",
+      "title": "Complete consumers are exhaustive without catch-all branches",
+      "checked_by": "the style checker for enums and sealed types declared in the project, by the compiler, and by review for partial operations"
+    },
+    {
+      "id": "K008",
+      "title": "Enums are appropriate for closed, payload-free choices",
+      "checked_by": "the style checker for renamed scalars, and by review"
+    },
+    {
+      "id": "K009",
+      "title": "Null has one clear meaning at each boundary",
+      "checked_by": "the style checker for `!!`, and by review"
+    },
+    {
+      "id": "K010",
+      "title": "Initialization timing is a contract",
+      "checked_by": "review"
+    },
+    {
+      "id": "K011",
+      "title": "Validate runtime input before claiming a domain value",
+      "checked_by": "review"
+    },
+    {
+      "id": "K012",
+      "title": "Failures communicate their actual meaning",
+      "checked_by": "review"
+    },
+    {
+      "id": "K013",
+      "title": "Abstraction must earn its place",
+      "checked_by": "review"
+    },
+    {
+      "id": "K014",
+      "title": "Use functions and scope constructs without hiding control flow",
+      "checked_by": "the style checker for stacked scope functions, and by review"
+    },
+    {
+      "id": "K015",
+      "title": "State has one authoritative writer",
+      "checked_by": "the style checker for exposed mutable flows, state and collections, and by review"
+    },
+    {
+      "id": "K016",
+      "title": "State, events, and commands are not interchangeable",
+      "checked_by": "review"
+    },
+    {
+      "id": "K017",
+      "title": "Dependencies are supplied at a composition boundary",
+      "checked_by": "review"
+    },
+    {
+      "id": "K018",
+      "title": "Coroutine lifetimes must match the work",
+      "checked_by": "the style checker for GlobalScope, and by review"
+    },
+    {
+      "id": "K019",
+      "title": "Cancellation remains cancellation",
+      "checked_by": "the style checker for broad catches around suspending calls it can see, and by review"
+    },
+    {
+      "id": "K020",
+      "title": "Time and thread affinity stay explicit",
+      "checked_by": "review"
+    },
+    {
+      "id": "K021",
+      "title": "Lifecycle callbacks perform their own semantic jobs",
+      "checked_by": "review"
+    },
+    {
+      "id": "K022",
+      "title": "Compose renders state; it does not become the domain owner",
+      "checked_by": "Compose lint (CoroutineCreationDuringComposition), and by review"
+    },
+    {
+      "id": "K023",
+      "title": "Composable APIs are small and explicit",
+      "checked_by": "the style checker for the names of UI composables, Compose lint (ModifierParameter), and by review"
+    },
+    {
+      "id": "K024",
+      "title": "Effects and observations obey their lifecycle",
+      "checked_by": "the style checker for collectAsState, and by review"
+    },
+    {
+      "id": "K025",
+      "title": "Stability declarations must be truthful",
+      "checked_by": "the style checker for @Stable and @Immutable on fields that change, and by review"
+    },
+    {
+      "id": "K026",
+      "title": "TV components are the default for TV controls",
+      "checked_by": "the style checker for mobile and TV Material mixed in one file, and by review"
+    },
+    {
+      "id": "K027",
+      "title": "Focus is a behavioral contract",
+      "checked_by": "review"
+    },
+    {
+      "id": "K028",
+      "title": "Input follows the semantic owner",
+      "checked_by": "review"
+    },
+    {
+      "id": "K029",
+      "title": "Background playback belongs to a service",
+      "checked_by": "review"
+    },
+    {
+      "id": "K030",
+      "title": "Product capabilities remain product-specific",
+      "checked_by": "review"
+    },
+    {
+      "id": "K031",
+      "title": "Organize around features and ownership",
+      "checked_by": "the style checker for file and package names, and by review for the feature layout"
+    },
+    {
+      "id": "K032",
+      "title": "Boundaries are narrow, visible, and named",
+      "checked_by": "the style checker for wildcard imports, and by review for visibility"
+    },
+    {
+      "id": "K033",
+      "title": "Names reveal meaning rather than declaration categories",
+      "checked_by": "the style checker for names, and by review for what they mean"
+    },
+    {
+      "id": "K034",
+      "title": "Formatting has one deterministic owner",
+      "checked_by": "the style checker for tabs, member indentation and width, and by the pinned formatter"
+    },
+    {
+      "id": "K035",
+      "title": "Enforce what the tools can prove",
+      "checked_by": "the style checker for suppressions with no comment and floating dependency versions, and by review"
+    },
+    {
+      "id": "K036",
+      "title": "Test the smallest truthful boundary",
+      "checked_by": "review"
+    },
+    {
+      "id": "K037",
+      "title": "Build evidence is specific",
+      "checked_by": "review"
+    },
+    {
+      "id": "K038",
+      "title": "Agents preserve contracts and report reality",
+      "checked_by": "review"
+    }
+  ],
+  "swift-swiftui": [
+    {
+      "id": "SW001",
+      "title": "Write precise source-visible types",
+      "checked_by": "the style checker for simple bindings, function results and `$0`, and by review for how precise a type is"
+    },
+    {
+      "id": "SW002",
+      "title": "Choose binding semantics for mutable reference objects",
+      "checked_by": "the compiler (variable was never mutated), and by review"
+    },
+    {
+      "id": "SW003",
+      "title": "Use structs and enums for ordinary values",
+      "checked_by": "review"
+    },
+    {
+      "id": "SW004",
+      "title": "Closed alternatives use associated-value enums",
+      "checked_by": "the style checker for enums declared in the project when the switch shows which one, by the compiler, and by review"
+    },
+    {
+      "id": "SW005",
+      "title": "Use optionals for one meaningful absence",
+      "checked_by": "the style checker for force unwraps and implicitly unwrapped types, and by review"
+    },
+    {
+      "id": "SW006",
+      "title": "Custom identity wrappers must carry a real constraint",
+      "checked_by": "the style checker for renamed scalars, and by review for one-field wrappers"
+    },
+    {
+      "id": "SW007",
+      "title": "Validate decoded data before granting domain authority",
+      "checked_by": "the style checker for `as!` and `try!`, and by review"
+    },
+    {
+      "id": "SW008",
+      "title": "Failure mechanisms communicate their actual jobs",
+      "checked_by": "review"
+    },
+    {
+      "id": "SW009",
+      "title": "Assertions never replace release validation",
+      "checked_by": "review"
+    },
+    {
+      "id": "SW010",
+      "title": "Protocols describe supported behavioral substitution",
+      "checked_by": "review"
+    },
+    {
+      "id": "SW011",
+      "title": "Named behavior is a function or meaningful method",
+      "checked_by": "review"
+    },
+    {
+      "id": "SW012",
+      "title": "Snapshot collections do not expose parallel writers",
+      "checked_by": "review"
+    },
+    {
+      "id": "SW013",
+      "title": "Canonical state is writable through its owner",
+      "checked_by": "review"
+    },
+    {
+      "id": "SW014",
+      "title": "Define the precise SwiftUI binding exception",
+      "checked_by": "review"
+    },
+    {
+      "id": "SW015",
+      "title": "Place state at its real view, scene, or application lifetime",
+      "checked_by": "review"
+    },
+    {
+      "id": "SW016",
+      "title": "Views render data and emit semantic intent",
+      "checked_by": "review"
+    },
+    {
+      "id": "SW017",
+      "title": "Keep result builders and opaque types native",
+      "checked_by": "the style checker for functions and properties that return AnyView, and by review"
+    },
+    {
+      "id": "SW018",
+      "title": "Async view work follows identity and cancellation",
+      "checked_by": "review"
+    },
+    {
+      "id": "SW019",
+      "title": "Structured tasks and unstructured tasks have different contracts",
+      "checked_by": "review"
+    },
+    {
+      "id": "SW020",
+      "title": "Preserve cancellation and bound retry behavior",
+      "checked_by": "review"
+    },
+    {
+      "id": "SW021",
+      "title": "Actors express isolation, not just scheduling intent",
+      "checked_by": "the style checker for nonisolated(unsafe) with no comment, by the compiler's strict concurrency checking, and by review"
+    },
+    {
+      "id": "SW022",
+      "title": "Transfer safe values across isolation boundaries",
+      "checked_by": "the style checker for @unchecked Sendable with no comment, by the compiler's strict concurrency checking, and by review"
+    },
+    {
+      "id": "SW023",
+      "title": "ARC and capture lists follow actual ownership",
+      "checked_by": "review"
+    },
+    {
+      "id": "SW024",
+      "title": "Events, commands, and observation remain distinct",
+      "checked_by": "review"
+    },
+    {
+      "id": "SW025",
+      "title": "Navigation state belongs to a scene, not an accidental singleton",
+      "checked_by": "review"
+    },
+    {
+      "id": "SW026",
+      "title": "Persistence and model observation are separate responsibilities",
+      "checked_by": "review"
+    },
+    {
+      "id": "SW027",
+      "title": "Identity and equality describe domain meaning",
+      "checked_by": "the style checker for a UUID made in a computed property, and by review"
+    },
+    {
+      "id": "SW028",
+      "title": "Use native accessible controls before gesture-only substitutes",
+      "checked_by": "the style checker for tap handlers on plain views, and by review"
+    },
+    {
+      "id": "SW029",
+      "title": "Desktop and mobile presentation remain scoped profiles",
+      "checked_by": "review"
+    },
+    {
+      "id": "SW030",
+      "title": "Keep UIKit and AppKit bridges narrow",
+      "checked_by": "review"
+    },
+    {
+      "id": "SW031",
+      "title": "Access levels expose a deliberate API",
+      "checked_by": "review"
+    },
+    {
+      "id": "SW032",
+      "title": "Names and files reveal the semantic role",
+      "checked_by": "the style checker for names, and by review for what they mean and the feature layout"
+    },
+    {
+      "id": "SW033",
+      "title": "Keep formatting deterministic and comments substantive",
+      "checked_by": "the style checker for tabs and member indentation, by the pinned formatter, and by review for comments"
+    },
+    {
+      "id": "SW034",
+      "title": "Test values, owners, and native behavior at their real boundaries",
+      "checked_by": "review"
+    },
+    {
+      "id": "SW035",
+      "title": "Toolchain evidence is not interchangeable across targets",
+      "checked_by": "review"
+    }
+  ],
+  "dart-flutter": [
+    {
+      "id": "DF001",
+      "title": "Write explicit, truthful types",
+      "checked_by": "the style checker for simple bindings, parameters and function results, and by review for how precise a type is"
+    },
+    {
+      "id": "DF002",
+      "title": "Choose the final policy for mutable local objects",
+      "checked_by": "the analyzer (prefer_final_locals, prefer_final_fields), and by review"
+    },
+    {
+      "id": "DF003",
+      "title": "Treat const as a language constant, not a runtime freeze call",
+      "checked_by": "the analyzer (prefer_const_constructors, prefer_const_declarations), and by review"
+    },
+    {
+      "id": "DF004",
+      "title": "Construct snapshots without mutable collection aliases",
+      "checked_by": "review"
+    },
+    {
+      "id": "DF005",
+      "title": "Use values for records and classes for continuing owners",
+      "checked_by": "review"
+    },
+    {
+      "id": "DF006",
+      "title": "Closed payload alternatives use sealed variants",
+      "checked_by": "the style checker for enums and sealed classes declared in the project, by the analyzer, and by review"
+    },
+    {
+      "id": "DF007",
+      "title": "Use enums for finite payload-free choices",
+      "checked_by": "review"
+    },
+    {
+      "id": "DF008",
+      "title": "Nullability represents deliberate absence",
+      "checked_by": "the style checker for postfix `!`, and by review"
+    },
+    {
+      "id": "DF009",
+      "title": "late and initialization timing require a lifecycle proof",
+      "checked_by": "review"
+    },
+    {
+      "id": "DF010",
+      "title": "Validate dynamic input before claiming an owned type",
+      "checked_by": "the style checker for dynamic and for decoded JSON given a type unchecked, by the analyzer (strict-casts), and by review"
+    },
+    {
+      "id": "DF011",
+      "title": "Failure results, exceptions, and bugs stay distinct",
+      "checked_by": "the style checker for a catch that names no type and passes nothing on, and by review"
+    },
+    {
+      "id": "DF012",
+      "title": "Assertions are not production validation",
+      "checked_by": "review"
+    },
+    {
+      "id": "DF013",
+      "title": "Interfaces are earned behavioral seams",
+      "checked_by": "review"
+    },
+    {
+      "id": "DF014",
+      "title": "Generics and code generation need concrete value",
+      "checked_by": "review"
+    },
+    {
+      "id": "DF015",
+      "title": "Functions and callback contracts stay explicit",
+      "checked_by": "the style checker for callback parameters without a type, and by review"
+    },
+    {
+      "id": "DF016",
+      "title": "State has one canonical writer",
+      "checked_by": "review"
+    },
+    {
+      "id": "DF017",
+      "title": "Choose whether Riverpod is a profile or a default",
+      "checked_by": "review"
+    },
+    {
+      "id": "DF018",
+      "title": "Riverpod observation and commands retain their jobs",
+      "checked_by": "review"
+    },
+    {
+      "id": "DF019",
+      "title": "Widgets present state; owners perform domain work",
+      "checked_by": "review"
+    },
+    {
+      "id": "DF020",
+      "title": "Widget identity and equality remain meaningful",
+      "checked_by": "the style checker for keys made in build, and by review"
+    },
+    {
+      "id": "DF021",
+      "title": "Lifecycle callbacks each own one relationship phase",
+      "checked_by": "review"
+    },
+    {
+      "id": "DF022",
+      "title": "setState callbacks stay synchronous and focused",
+      "checked_by": "the style checker for async setState callbacks, and by review"
+    },
+    {
+      "id": "DF023",
+      "title": "Check context validity after suspension, then check identity",
+      "checked_by": "the analyzer (use_build_context_synchronously), and by review"
+    },
+    {
+      "id": "DF024",
+      "title": "Async contracts use Future and Stream deliberately",
+      "checked_by": "the style checker for async void and a raw Future, and by review"
+    },
+    {
+      "id": "DF025",
+      "title": "unawaited is not an error handler",
+      "checked_by": "the style checker for detached work whose code shows no handler, by the analyzer (discarded_futures, unawaited_futures), and by review"
+    },
+    {
+      "id": "DF026",
+      "title": "Cancellation support must exist in the underlying operation",
+      "checked_by": "review"
+    },
+    {
+      "id": "DF027",
+      "title": "Dispose subscriptions and async cleanup through the correct owner",
+      "checked_by": "the analyzer (cancel_subscriptions, close_sinks), and by review"
+    },
+    {
+      "id": "DF028",
+      "title": "Keep time and execution affinity explicit",
+      "checked_by": "review"
+    },
+    {
+      "id": "DF029",
+      "title": "Persistence and routing do not define domain truth",
+      "checked_by": "review"
+    },
+    {
+      "id": "DF030",
+      "title": "Use native semantic controls and accessible presentation",
+      "checked_by": "the style checker for a GestureDetector tap with no Semantics around it, and by review"
+    },
+    {
+      "id": "DF031",
+      "title": "Library privacy and names stay native",
+      "checked_by": "the style checker for file, type and member names, and by review"
+    },
+    {
+      "id": "DF032",
+      "title": "Organize code around features and semantic owners",
+      "checked_by": "review"
+    },
+    {
+      "id": "DF033",
+      "title": "Analyzer and formatter policy is specific and honest",
+      "checked_by": "the style checker for strict-casts, strict-inference, strict-raw-types and whole-file ignores, by the pinned formatter, and by review"
+    },
+    {
+      "id": "DF034",
+      "title": "Test values, widgets, and integrations separately",
+      "checked_by": "review"
+    },
+    {
+      "id": "DF035",
+      "title": "Agents preserve versions, platform scope, and evidence",
+      "checked_by": "review"
+    }
+  ],
+  "godot": [
+    {
+      "id": "G001",
+      "title": "Write explicit static types by default",
+      "checked_by": "the style checker, by the engine (untyped_declaration and inferred_declaration as errors), and by review"
+    },
+    {
+      "id": "G002",
+      "title": "Enforce maximum practical static safety",
+      "checked_by": "the style checker for the warning settings and unexplained suppressions, by the engine, and by review"
+    },
+    {
+      "id": "G003",
+      "title": "Follow Godot naming and give types real identity",
+      "checked_by": "the style checker for file, class, member, enum and node names, and by review"
+    },
+    {
+      "id": "G004",
+      "title": "Keep declarations in Godot's role-first order",
+      "checked_by": "the style checker, and by review for overridden methods"
+    },
+    {
+      "id": "G005",
+      "title": "Acquire Node references according to relationship semantics",
+      "checked_by": "the style checker for chained parent access, and by review"
+    },
+    {
+      "id": "G006",
+      "title": "Export only intentional authoring configuration",
+      "checked_by": "review"
+    },
+    {
+      "id": "G007",
+      "title": "Connect signals in code at the relationship-owning boundary",
+      "checked_by": "the style checker for string-based connections and connections saved in scenes, and by review"
+    },
+    {
+      "id": "G008",
+      "title": "Commands and queries are calls; events are signals",
+      "checked_by": "review"
+    },
+    {
+      "id": "G009",
+      "title": "Give self-contained composed game objects their own scenes",
+      "checked_by": "review"
+    },
+    {
+      "id": "G010",
+      "title": "Compose by default; inheritance must prove is-a",
+      "checked_by": "review"
+    },
+    {
+      "id": "G011",
+      "title": "Use the lightest truthful runtime representation",
+      "checked_by": "review"
+    },
+    {
+      "id": "G012",
+      "title": "State flows through one authoritative owner",
+      "checked_by": "review"
+    },
+    {
+      "id": "G013",
+      "title": "Autoloads are exceptional global infrastructure",
+      "checked_by": "the style checker for a class_name that hides its autoload, and by review"
+    },
+    {
+      "id": "G014",
+      "title": "Groups represent semantic sets, not hidden services",
+      "checked_by": "the style checker for literal group names and get_first_node_in_group, and by review"
+    },
+    {
+      "id": "G015",
+      "title": "Give each lifecycle callback one semantic job",
+      "checked_by": "the style checker for child nodes read in _init, and by review"
+    },
+    {
+      "id": "G016",
+      "title": "Give each time-based responsibility one semantic clock",
+      "checked_by": "review"
+    },
+    {
+      "id": "G017",
+      "title": "Route input by semantic ownership",
+      "checked_by": "review"
+    },
+    {
+      "id": "G018",
+      "title": "Use await for short, owned, linear sequences",
+      "checked_by": "the style checker for await in per-frame callbacks, and by review"
+    },
+    {
+      "id": "G019",
+      "title": "Let loading communicate ownership and timing",
+      "checked_by": "the style checker for scripts preloaded to name a type, and by review"
+    },
+    {
+      "id": "G020",
+      "title": "Spawn at an explicit ownership boundary",
+      "checked_by": "review"
+    },
+    {
+      "id": "G021",
+      "title": "Distinguish bugs, expected failures, and diagnostics",
+      "checked_by": "the style checker for assertions that change state, and by review"
+    },
+    {
+      "id": "G022",
+      "title": "Organize res:// by game concept and ownership",
+      "checked_by": "review"
+    },
+    {
+      "id": "G023",
+      "title": "Test public behavior; isolate tool and debug code",
+      "checked_by": "review"
+    },
+    {
+      "id": "G024",
+      "title": "Automate only what tools can actually prove",
+      "checked_by": "the style checker for all of the mechanical style but line endings, by the engine for the G001 and G002 warnings, and by review"
+    },
+    {
+      "id": "G025",
+      "title": "Agents preserve semantic ownership and verify reality",
+      "checked_by": "review"
+    }
+  ],
+  "c": [
+    {
+      "id": "C001",
+      "title": "Exact-width integers everywhere",
+      "checked_by": "the style checker"
+    },
+    {
+      "id": "C002",
+      "title": "`bool` for anything with exactly two states",
+      "checked_by": "the style checker where it can tell, and by review"
+    },
+    {
+      "id": "C003",
+      "title": "The pointer star belongs to the type",
+      "checked_by": "the style checker"
+    },
+    {
+      "id": "C004",
+      "title": "`char` is for text only",
+      "checked_by": "the style checker"
+    },
+    {
+      "id": "C005",
+      "title": "`size_t` is for host and SDK sizes only",
+      "checked_by": "the style checker"
+    },
+    {
+      "id": "C006",
+      "title": "A loop over a byte range uses `u8` and leaves before it wraps",
+      "checked_by": "the style checker"
+    },
+    {
+      "id": "C007",
+      "title": "The smallest width that covers every reachable value",
+      "checked_by": "review"
+    },
+    {
+      "id": "C008",
+      "title": "A name says what the thing is",
+      "checked_by": "review"
+    },
+    {
+      "id": "C009",
+      "title": "Code uses the glossary's words",
+      "checked_by": "review and by a text check on what reaches the screen"
+    },
+    {
+      "id": "C010",
+      "title": "One form for each kind of name",
+      "checked_by": "the style checker"
+    },
+    {
+      "id": "C011",
+      "title": "A pointer to a single value says so in its name",
+      "checked_by": "review"
+    },
+    {
+      "id": "C012",
+      "title": "Pass by value what fits in a pointer; pass every structure by pointer",
+      "checked_by": "review"
+    },
+    {
+      "id": "C013",
+      "title": "No typedef that only renames",
+      "checked_by": "the style checker"
+    },
+    {
+      "id": "C014",
+      "title": "A closed set is an enum, the enum states its width, and the enum is the type",
+      "checked_by": "the style checker"
+    },
+    {
+      "id": "C015",
+      "title": "Enumerators carry their enum's name",
+      "checked_by": "the style checker"
+    },
+    {
+      "id": "C016",
+      "title": "A switch handles every expected value and always has a default that reports",
+      "checked_by": "the style checker"
+    },
+    {
+      "id": "C017",
+      "title": "Integer constants are enum blocks; float constants are `static const`",
+      "checked_by": "the style checker"
+    },
+    {
+      "id": "C018",
+      "title": "A number that means something gets a name",
+      "checked_by": "review"
+    },
+    {
+      "id": "C019",
+      "title": "State lives in a structure with one owner",
+      "checked_by": "the style checker for `extern` variables, and by review"
+    },
+    {
+      "id": "C020",
+      "title": "No allocation during play",
+      "checked_by": "the style checker"
+    },
+    {
+      "id": "C021",
+      "title": "Failure shows in the return type",
+      "checked_by": "review"
+    },
+    {
+      "id": "C022",
+      "title": "A helper exists once",
+      "checked_by": "the style checker"
+    },
+    {
+      "id": "C023",
+      "title": "Everything is `static` unless a header declares it",
+      "checked_by": "the style checker"
+    },
+    {
+      "id": "C024",
+      "title": "Headers have one guard form and one include order",
+      "checked_by": "the style checker"
+    },
+    {
+      "id": "C025",
+      "title": "Portable code includes no SDK header",
+      "checked_by": "the style checker"
+    },
+    {
+      "id": "C026",
+      "title": "Reinterpret bits through a union, never through a cast pointer",
+      "checked_by": "the style checker"
+    },
+    {
+      "id": "C027",
+      "title": "Initialise by field name, and reset by naming every field",
+      "checked_by": "review"
+    },
+    {
+      "id": "C028",
+      "title": "No `goto`",
+      "checked_by": "the style checker"
+    },
+    {
+      "id": "C029",
+      "title": "`assert` is for tests; a static assert is for layout facts",
+      "checked_by": "the style checker"
+    },
+    {
+      "id": "C030",
+      "title": "Comments give the reason, in full sentences",
+      "checked_by": "the style checker for form, and by review for content"
+    },
+    {
+      "id": "C031",
+      "title": "Open every brace on the same line",
+      "checked_by": "the formatter and the style checker"
+    },
+    {
+      "id": "C032",
+      "title": "Spaced",
+      "checked_by": "the formatter and the style checker"
+    },
+    {
+      "id": "C033",
+      "title": "Braces on every body; one statement and one declaration per line",
+      "checked_by": "the formatter and the style checker"
+    },
+    {
+      "id": "C034",
+      "title": "Lines stop at 120 columns",
+      "checked_by": "the formatter and the style checker"
+    },
+    {
+      "id": "C035",
+      "title": "Small forms: literals, increments, and no ternary",
+      "checked_by": "the formatter and the style checker"
+    },
+    {
+      "id": "C036",
+      "title": "No hard limit on function size; long functions are flagged",
+      "checked_by": "review, with a place to read for each function over 100 lines"
+    },
+    {
+      "id": "C037",
+      "title": "Tests are `test_<module>.c` with plain `assert`",
+      "checked_by": "the style checker"
+    },
+    {
+      "id": "C038",
+      "title": "One standard and the same warnings on every build",
+      "checked_by": "the build, with its flags read by the style checker"
+    },
+    {
+      "id": "C039",
+      "title": "Pointers become addresses only through the console's address helpers",
+      "checked_by": "the style checker"
+    }
+  ],
+  "cpp": [
+    {
+      "id": "CPP001",
+      "title": "Use the engine widths",
+      "checked_by": "the style checker"
+    },
+    {
+      "id": "CPP002",
+      "title": "A question returns bool",
+      "checked_by": "the style checker for names that ask a question and for tests of pointers and numbers it can see declared, and by review"
+    },
+    {
+      "id": "CPP003",
+      "title": "Put the symbol on the type",
+      "checked_by": "the style checker for stars and ampersands, NULL and reference parameters, and by review"
+    },
+    {
+      "id": "CPP004",
+      "title": "Keep char for text",
+      "checked_by": "the style checker"
+    },
+    {
+      "id": "CPP005",
+      "title": "Counts belong to their domain",
+      "checked_by": "the style checker for names that say what they count, and by review"
+    },
+    {
+      "id": "CPP006",
+      "title": "Leave a byte loop before it wraps",
+      "checked_by": "the style checker for bounds it can read"
+    },
+    {
+      "id": "CPP007",
+      "title": "Cover every value on the path",
+      "checked_by": "the style checker for C-style and functional casts, the compiler (-Wold-style-cast, -Wconversion), and by review"
+    },
+    {
+      "id": "CPP008",
+      "title": "Name the thing",
+      "checked_by": "review"
+    },
+    {
+      "id": "CPP009",
+      "title": "Use the word on screen",
+      "checked_by": "review"
+    },
+    {
+      "id": "CPP010",
+      "title": "Give each name one form",
+      "checked_by": "the style checker for the form of each name, this-> and trailing return types, and by review"
+    },
+    {
+      "id": "CPP011",
+      "title": "Mark a pointer to one scalar",
+      "checked_by": "review"
+    },
+    {
+      "id": "CPP012",
+      "title": "Keep writes visible at the call",
+      "checked_by": "the style checker for reference parameters, and by review"
+    },
+    {
+      "id": "CPP013",
+      "title": "An alias needs a job",
+      "checked_by": "the style checker for renamed scalars and structs that hold one, and by review"
+    },
+    {
+      "id": "CPP014",
+      "title": "Make the set the type",
+      "checked_by": "the style checker for the enum's scope, width and size assertion, and by review"
+    },
+    {
+      "id": "CPP015",
+      "title": "Scope does the prefixing",
+      "checked_by": "the style checker"
+    },
+    {
+      "id": "CPP016",
+      "title": "Report the unexpected case",
+      "checked_by": "the style checker"
+    },
+    {
+      "id": "CPP017",
+      "title": "Type constants at the declaration",
+      "checked_by": "the style checker for numeric macros and unnamed enums"
+    },
+    {
+      "id": "CPP018",
+      "title": "Put the unit in the name",
+      "checked_by": "review"
+    },
+    {
+      "id": "CPP019",
+      "title": "One owner holds the state",
+      "checked_by": "the style checker for extern variables, and by review"
+    },
+    {
+      "id": "CPP020",
+      "title": "Allocate before play",
+      "checked_by": "the style checker for new, delete and malloc in a project with game code, and by review"
+    },
+    {
+      "id": "CPP021",
+      "title": "The return type names failure",
+      "checked_by": "the style checker for .value() on an optional, and by review"
+    },
+    {
+      "id": "CPP022",
+      "title": "Own each helper once",
+      "checked_by": "the style checker for a static helper copied between files, and by review"
+    },
+    {
+      "id": "CPP023",
+      "title": "Make linkage deliberate",
+      "checked_by": "the style checker for unnamed namespaces, functions no header declares and (void), and by review"
+    },
+    {
+      "id": "CPP024",
+      "title": "Name headers for their reader",
+      "checked_by": "the style checker for guards, include order and C++ in a .h, and by review"
+    },
+    {
+      "id": "CPP025",
+      "title": "Keep the SDK in the port",
+      "checked_by": "the style checker for SDK headers in a project with game code, and by review"
+    },
+    {
+      "id": "CPP026",
+      "title": "Copy a representation legally",
+      "checked_by": "the style checker for a retyped pointer that is dereferenced, and by review"
+    },
+    {
+      "id": "CPP027",
+      "title": "Initialize with braces and reset every field by name",
+      "checked_by": "the style checker for scalars initialized with = and memset over an object, and by review"
+    },
+    {
+      "id": "CPP028",
+      "title": "Return at the failure",
+      "checked_by": "the style checker for goto, and by review"
+    },
+    {
+      "id": "CPP029",
+      "title": "Test assumptions in the right place",
+      "checked_by": "the style checker for assert, and by review"
+    },
+    {
+      "id": "CPP030",
+      "title": "Comment the constraint",
+      "checked_by": "the style checker for form, and by review for content"
+    },
+    {
+      "id": "CPP031",
+      "title": "Open every brace on the same line",
+      "checked_by": "clang-format (BreakBeforeBraces: Attach) and the style checker"
+    },
+    {
+      "id": "CPP032",
+      "title": "Use four spaces",
+      "checked_by": "clang-format and the style checker"
+    },
+    {
+      "id": "CPP033",
+      "title": "Brace every body",
+      "checked_by": "clang-format (InsertBraces: true) and the style checker"
+    },
+    {
+      "id": "CPP034",
+      "title": "Stop at 120 columns",
+      "checked_by": "clang-format (ColumnLimit: 120) and the style checker"
+    },
+    {
+      "id": "CPP035",
+      "title": "Spell small forms consistently",
+      "checked_by": "the style checker"
+    },
+    {
+      "id": "CPP036",
+      "title": "Review functions over 100 lines",
+      "checked_by": "review, with a place to read for each function over 100 lines"
+    },
+    {
+      "id": "CPP037",
+      "title": "Test the module and the replay",
+      "checked_by": "the style checker for the file name and assert, and by review"
+    },
+    {
+      "id": "CPP038",
+      "title": "Pin the build for each target",
+      "checked_by": "the style checker for switched-off warnings, by the build, and by review"
+    },
+    {
+      "id": "CPP039",
+      "title": "Convert addresses in native helpers",
+      "checked_by": "the style checker for a cast of an address literal and a union of a pointer and an integer, and by review"
+    },
+    {
+      "id": "CPP040",
+      "title": "Start with a struct and a function",
+      "checked_by": "review"
+    },
+    {
+      "id": "CPP041",
+      "title": "Make ownership survive an early return",
+      "checked_by": "review"
+    },
+    {
+      "id": "CPP042",
+      "title": "Keep types visible",
+      "checked_by": "the style checker for auto and implicit constructors, clang-tidy (misc-const-correctness) for const locals, and by review"
+    },
+    {
+      "id": "CPP043",
+      "title": "Bound the standard library work",
+      "checked_by": "review"
+    },
+    {
+      "id": "CPP044",
+      "title": "Pay for abstractions where they run",
+      "checked_by": "the style checker for default captures, using namespace in a header and missing overrides, the compiler (-Wnon-virtual-dtor), and by review"
+    },
+    {
+      "id": "CPP045",
+      "title": "Contain exceptions and type information",
+      "checked_by": "the style checker for throw, try, dynamic_cast and typeid, the compiler (-fno-exceptions, -fno-rtti), and by review"
+    },
+    {
+      "id": "CPP046",
+      "title": "Separate the tick from presentation",
+      "checked_by": "review"
+    },
+    {
+      "id": "CPP047",
+      "title": "Record the exact host contract",
+      "checked_by": "review"
+    },
+    {
+      "id": "CPP048",
+      "title": "Separate the record from the game object",
+      "checked_by": "the style checker for a packing switch over a whole file, and by review"
+    },
+    {
+      "id": "CPP049",
+      "title": "Decode bytes in the format's order",
+      "checked_by": "the style checker for a retyped pointer into a buffer, and by review"
+    },
+    {
+      "id": "CPP050",
+      "title": "Round-trip the untouched save first",
+      "checked_by": "review"
+    },
+    {
+      "id": "CPP051",
+      "title": "Give a mod an unload path",
+      "checked_by": "review"
+    },
+    {
+      "id": "CPP052",
+      "title": "Prove the change at its boundary",
+      "checked_by": "review"
+    }
+  ]
+}

@@ -1,0 +1,185 @@
+{
+  "schemaVersion": 1,
+  "skillName": "style",
+  "skillBlobSha": "cb9e5fbb9cfdc47c23e8e8305272569e36e1d65c",
+  "auditComplete": true,
+  "resources": [
+    {
+      "key": "typescript",
+      "path": "typescript.md",
+      "gitBlobSha": "64a068c77bf9b25ae12813f45030bee1b5a7d1a0",
+      "required": "stage",
+      "repository": "devin-thomas/starter-pack",
+      "root": "content/style"
+    },
+    {
+      "key": "godot",
+      "path": "godot.md",
+      "gitBlobSha": "e4e049f8a7e5a3236d13e4aece93c3ff5378081e",
+      "required": "stage",
+      "repository": "devin-thomas/starter-pack",
+      "root": "content/style"
+    },
+    {
+      "key": "kotlin",
+      "path": "kotlin.md",
+      "gitBlobSha": "8c0bd247bce5652aeb6d3d2cb1a1713051e6e232",
+      "required": "stage",
+      "repository": "devin-thomas/starter-pack",
+      "root": "content/style"
+    },
+    {
+      "key": "react-typescript",
+      "path": "react-typescript.md",
+      "gitBlobSha": "a7d95dfce448a4e24813827c45d2cfb8970a7c7d",
+      "required": "stage",
+      "repository": "devin-thomas/starter-pack",
+      "root": "content/style",
+      "requires": [
+        "typescript"
+      ]
+    },
+    {
+      "key": "python",
+      "path": "python.md",
+      "gitBlobSha": "dba6e3bdfa730fd888aa6cf900f1105b6babc227",
+      "required": "stage",
+      "repository": "devin-thomas/starter-pack",
+      "root": "content/style"
+    },
+    {
+      "key": "swift-swiftui",
+      "path": "swift-swiftui.md",
+      "gitBlobSha": "82db09e42f9d2ef8a71faca7ae8db91902d04ef2",
+      "required": "stage",
+      "repository": "devin-thomas/starter-pack",
+      "root": "content/style"
+    },
+    {
+      "key": "javascript",
+      "path": "javascript.md",
+      "gitBlobSha": "72493589d1e7daeb8f06c53e8cb663136c64dbed",
+      "required": "stage",
+      "repository": "devin-thomas/starter-pack",
+      "root": "content/style",
+      "requires": [
+        "typescript"
+      ]
+    },
+    {
+      "key": "dart-flutter",
+      "path": "dart-flutter.md",
+      "gitBlobSha": "66627bcba86eae517e4ef9cc15bfc8d4d020c434",
+      "required": "stage",
+      "repository": "devin-thomas/starter-pack",
+      "root": "content/style"
+    },
+    {
+      "key": "rust",
+      "path": "rust.md",
+      "gitBlobSha": "47129f04de1bd7999b56f40eaa1802b6131e61fc",
+      "required": "stage",
+      "repository": "devin-thomas/starter-pack",
+      "root": "content/style"
+    },
+    {
+      "key": "c",
+      "path": "c.md",
+      "gitBlobSha": "30882b03c8309f4c5d3332c4c8cd5017dbe00a5a",
+      "required": "stage",
+      "repository": "devin-thomas/starter-pack",
+      "root": "content/style"
+    },
+    {
+      "key": "cpp",
+      "path": "cpp.md",
+      "gitBlobSha": "a0df3752afeef24343a8d612bce322a434331dc6",
+      "required": "stage",
+      "repository": "devin-thomas/starter-pack",
+      "root": "content/style",
+      "requires": [
+        "c"
+      ]
+    }
+  ],
+  "stages": [
+    {
+      "key": "typescript",
+      "resources": [
+        "typescript"
+      ],
+      "dependencies": []
+    },
+    {
+      "key": "godot",
+      "resources": [
+        "godot"
+      ],
+      "dependencies": []
+    },
+    {
+      "key": "kotlin",
+      "resources": [
+        "kotlin"
+      ],
+      "dependencies": []
+    },
+    {
+      "key": "react-typescript",
+      "resources": [
+        "react-typescript"
+      ],
+      "dependencies": []
+    },
+    {
+      "key": "python",
+      "resources": [
+        "python"
+      ],
+      "dependencies": []
+    },
+    {
+      "key": "swift-swiftui",
+      "resources": [
+        "swift-swiftui"
+      ],
+      "dependencies": []
+    },
+    {
+      "key": "javascript",
+      "resources": [
+        "javascript"
+      ],
+      "dependencies": []
+    },
+    {
+      "key": "dart-flutter",
+      "resources": [
+        "dart-flutter"
+      ],
+      "dependencies": []
+    },
+    {
+      "key": "rust",
+      "resources": [
+        "rust"
+      ],
+      "dependencies": []
+    },
+    {
+      "key": "c",
+      "resources": [
+        "c"
+      ],
+      "dependencies": []
+    },
+    {
+      "key": "cpp",
+      "resources": [
+        "cpp"
+      ],
+      "dependencies": []
+    }
+  ],
+  "dependencies": []
+}

@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "package": "@uppercut-labs/skills",
-  "packageVersion": "2.3.2",
+  "packageVersion": "2.4.0",
   "categories": [
     "plan",
     "build",
@@ -308,22 +308,23 @@
       "kind": "skill",
       "id": "style",
       "title": "Style",
-      "summary": "Refactor code to the matching Starter Pack style guide and run the checks, or audit it and report changes without editing.",
+      "summary": "Refactor code to the matching Starter Pack style guide until its style check is clean, or audit it and report changes without editing.",
       "category": "build",
       "order": 7,
-      "version": "1.2.2",
+      "version": "1.3.0",
       "relatedSkills": [],
       "prerequisites": [],
       "hosted": {
         "current": "/skills/style/current/SKILL.md",
-        "versioned": "/skills/style/1.2.2/SKILL.md"
+        "versioned": "/skills/style/1.3.0/SKILL.md"
       },
       "hostedVersions": [
         "1.1.1",
         "1.1.2",
         "1.2.0",
         "1.2.1",
-        "1.2.2"
+        "1.2.2",
+        "1.3.0"
       ],
       "source": "devin-thomas/skills"
     },
@@ -628,7 +629,7 @@
       "summary": "Build or improve a fast, measured desktop app: SwiftUI on macOS, a Rust utility on Windows, or an Electron content app over a bundled tool on all three systems.",
       "category": "specialized",
       "order": 3,
-      "version": "1.0.2",
+      "version": "1.0.3",
       "relatedSkills": [
         "style",
         "branded-sign-in"
@@ -636,11 +637,12 @@
       "prerequisites": [],
       "hosted": {
         "current": "/skills/desktop-app/current/SKILL.md",
-        "versioned": "/skills/desktop-app/1.0.2/SKILL.md"
+        "versioned": "/skills/desktop-app/1.0.3/SKILL.md"
       },
       "hostedVersions": [
         "1.0.1",
-        "1.0.2"
+        "1.0.2",
+        "1.0.3"
       ],
       "source": "devin-thomas/skills"
     },
@@ -1103,7 +1105,7 @@
   ],
   "install": {
     "package": "@uppercut-labs/skills",
-    "version": "2.3.2",
-    "command": "npx @uppercut-labs/skills@2.3.2"
+    "version": "2.4.0",
+    "command": "npx @uppercut-labs/skills@2.4.0"
   }
 }

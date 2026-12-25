@@ -49,7 +49,7 @@ test("the workshop's tool lists match the recorded tools/list snapshots, in orde
 
 test("the workshop names each server's address or launch command, transport and authentication from the recorded commits", () => {
   assert.match(readme, /3ba1d7b95984687fba3d09104d2ce79c8281b708/);
-  assert.match(readme, /9805b358adf4f7b4836f33fcee614a627371b820/);
+  assert.match(readme, /2b324b54427a90b10e2ba32b8dd6c597ca10cfa3/);
   assert.match(readme, /devin-thomas\/editbay/);
   assert.match(readme, /uppercut-labs\/cappy/);
   assert.match(readme, /Apache-2\.0/);

@@ -7,3 +7,7 @@ This guide makes those seams explicit. Commands travel toward known owners, even
 It is also designed for AI-assisted development. Explicit types, stable ownership, predictable scene boundaries, and honest validation give a coding agent enough nearby context to change a project without opportunistically inventing managers, factories, inheritance trees, or global state.
 
 The guide is deliberately **hard-pinned to Godot 4.7.2**. Moving to another engine version is a migration decision, not an automatic update to the rules.
+
+## Checking code against it
+
+Each rule says how it is checked. [`uppercut-style-check`](https://pypi.org/project/uppercut-style-check/) decides the ones marked "the style checker" and lists the places where a rule needs a reader's judgment. Run it in a repository with `uvx uppercut-style-check`, or add `--changed` to look only at the lines you changed. A clean run covers those rules alone: the ones marked "review" still need someone to read the code.

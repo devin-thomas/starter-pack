@@ -4,7 +4,7 @@ title: TypeScript
 summary: A strict, explicit TypeScript house style built around readable contracts, deliberate state modeling, and compiler-enforced clarity.
 human_summary: TypeScript is JavaScript with a static type system, giving you earlier feedback about mismatched values and clearer contracts without leaving the JavaScript ecosystem.
 status: stable
-updated: "2026-10-31"
+updated: "2026-12-24"
 accepted_through: D026
 version: 1.1.0
 route: /style/TypeScript
@@ -12,9 +12,11 @@ route: /style/TypeScript
 
 # TypeScript Style Guide
 
-For agents: apply the accepted rules below to first-party TypeScript. Preserve externally owned contracts at their boundaries. Topics explicitly outside this core guide are not implicit house rules. Examples are independently type-checked; the module example is a small multi-file program. Game and AI examples are illustrative, not specifications of a commercial game's rules or a provider's API.
+For agents: apply the accepted rules below to first-party TypeScript. Preserve externally owned contracts at their boundaries. Topics explicitly outside this core guide are not implicit house rules. Examples are independently type-checked; the module example is a small multi-file program. Game and AI examples are illustrative, not specifications of a commercial game's rules or a provider's API. Each rule says how it is checked. `uvx uppercut-style-check` is the style checker those lines name, and a review covers the rest.
 
 ## D001 — Explicit types by default
+
+Checked by the style checker, and by tsc (noImplicitAny); types that satisfies, as const, a schema builder or `typeof` in a type keep exact are left to review.
 
 Write explicit, precise annotations wherever TypeScript provides a useful annotation point. Types are readable source contracts for developers and coding agents, not merely information an editor can infer. Do not widen a real domain to make an annotation easier.
 
@@ -38,6 +40,8 @@ When exactly one literal is the intended contract, write that literal type, such
 Callbacks follow the same explicit rule. The narrowly accepted exceptions are useful precision from `satisfies` or `as const`, justified generic call-site inference, and syntax that has no annotation position, such as a `for...of` binding. Annotate a destructuring pattern as a whole; do not confuse property renaming with a type annotation.
 
 ## D002 — `const` means immutable; `let` means mutable
+
+Checked by the style checker for a const changed through its own name, and by review.
 
 This is a house convention stronger than JavaScript's binding-only meaning of `const`. Use `const` for a binding whose exposed value graph is intended to be immutable. If intentional mutable state exists underneath a local binding, use `let`, even when rebinding is not expected. Stable properties of a mixed-mutability type can still be `readonly`.
 
@@ -88,6 +92,8 @@ Do not use a broad `DeepReadonly<T>` transformation as the default way to define
 
 ## D003 — Maximum practical compiler strictness
 
+Checked by the style checker for the flags in tsconfig.json, and by tsc.
+
 Use this minimum safety baseline:
 
 ```json
@@ -128,6 +134,8 @@ An optional property is not automatically permission to assign `undefined`. Writ
 
 ## D004 — Named domain states first; semantic nullish fallback
 
+Checked by review.
+
 When absence or state carries useful domain meaning, give it named alternatives. Do not assemble a state machine from booleans plus nullable fields that permit contradictory combinations.
 
 <!-- example: lock-on-state -->
@@ -158,6 +166,8 @@ Describe external APIs faithfully first. For example, a DOM lookup that returns 
 
 ## D005 — `type` for data; `interface` for implementation contracts
 
+Checked by the style checker for interfaces that only hold data, and by review.
+
 Use `type` for data, state, configuration, request/response values, literal unions, tuples, and type composition. Use `interface` for intentional substitutable behavior. An exported data object does not become an interface just because it crosses a boundary.
 
 <!-- example: behavioral-contract -->
@@ -181,6 +191,8 @@ A function-only capability can remain a function type alias. A callback property
 Both forms participate in TypeScript's structural type system. A type alias is not an exact or sealed runtime shape, and `interface` does not automatically grant permission for unrelated declaration merging. Preserve deliberate external augmentation requirements only at their boundary.
 
 ## D006 — Name meaningful union variants
+
+Checked by the style checker for exported or larger type aliases with unnamed variants, and by review.
 
 Name each meaningful domain variant even when it contains only one field. Compose the names into full unions and useful subsets instead of repeatedly extracting anonymous shapes.
 
@@ -214,6 +226,8 @@ const effects: readonly JokerEffect[] = [
 Several simultaneous effects are several values. Intersecting two variants with incompatible `kind` literals does not create a valid combined effect. Tiny, genuinely incidental helper-local unions may remain inline, but a domain variant's small size is not a reason to leave it unnamed.
 
 ## D007 — Use a shared `assertNever` for exhaustiveness
+
+Checked by the style checker for a switch on `kind` with no default, by tsc in assertNever, and by review.
 
 Every consumer intended to handle a complete owned union ends its switch with the shared `assertNever` pattern. This makes exhaustiveness explicit, including in functions returning `void`.
 
@@ -252,6 +266,8 @@ Adding an unhandled variant makes the call to `assertNever` fail type checking. 
 
 ## D008 — Owned unions use `kind`; external discriminators stay truthful
 
+Checked by review.
+
 Use `kind` for owned state, effect, event, command, and result variants. Keep externally prescribed discriminator names at the boundary; normalize inward when the external representation should not propagate.
 
 <!-- example: provider-normalization -->
@@ -279,6 +295,8 @@ The boundary type must describe what is actually received, not a field spelling 
 
 ## D009 — Literal unions for closed scalar domains
 
+Checked by the style checker.
+
 When literal values are themselves the domain, constrain the literals directly. Do not introduce an enum just to turn the desired string into a namespaced token.
 
 <!-- example: literal-rarities -->
@@ -301,6 +319,8 @@ A list typed `readonly JokerRarity[]` checks its entries; it does not prove that
 
 ## D010 — No unconstrained scalar wrapper types
 
+Checked by the style checker for aliases of a bare primitive, and by review.
+
 If every value of a primitive is legal, use the primitive. Do not create documentation-only aliases such as `type PlayerId = string`, nominal brands for arbitrary strings, or `{ value: string }` wrappers solely to distinguish identities.
 
 A custom scalar must narrow legal values or record a real validated invariant:
@@ -320,6 +340,8 @@ const replayId: ReplayId = "replay_finals-1";
 This example constrains only the prefix; it also permits `"replay_"`. It does not prove existence, authorization, a checksum, or a nonempty suffix. A runtime-only invariant may use a proof marker, but construction must pass through a validator that actually establishes that invariant. Do not add a stronger-sounding name without a stronger check.
 
 ## D011 — Match runtime validation APIs to the meaning of failure
+
+Checked by the style checker for the results of isX and parseX functions, and by review.
 
 Use `isX` for membership testing; `parseX` for a required valid value whose invalidity aborts the operation; and a named result union when callers need meaningful information about validation failure.
 
@@ -379,6 +401,8 @@ A statically expressible type still needs validation when the input arrives untr
 
 ## D012 — Untrusted values start as `unknown`
 
+Checked by the style checker for `any` outside generic constraints and for types written on JSON.parse and .json(), and by review.
+
 Raw runtime input begins as `unknown` until a real check establishes its shape. Do not annotate unvalidated data with the type you hope it has.
 
 <!-- example: unknown-boundary -->
@@ -406,6 +430,8 @@ Concrete DTO types are appropriate after an actual trusted layer establishes the
 
 ## D013 — Explicit annotations by default; use `satisfies` when precision helps
 
+Checked by the style checker for `as any` and `as unknown as T` with no explanation beside them, and by review.
+
 Keep `: Type` as the default. Use `satisfies` when checking a broader contract while retaining the expression's more precise keys or structure materially helps.
 
 <!-- example: precise-route-catalog -->
@@ -430,6 +456,8 @@ Here the catalog's actual keys are useful runtime configuration, and `ReplayScre
 `as Type` is different: it asserts a type rather than validating runtime data. Reserve it for an immediately justified proof boundary or a genuine language/framework limitation. Do not use `as any` or `as unknown as TargetType` to silence ordinary compiler disagreements. Exceptional externally forced interop stays quarantined and explained, not normalized as application style.
 
 ## D014 — Function declarations for named behavior; arrows for function values
+
+Checked by the style checker for arrows and function expressions that name a module's behavior and for one-expression blocks, and by review.
 
 Use declarations for named reusable operations. Use arrows for callbacks, locally supplied behavior, and deliberately first-class function values. This is a house distinction: ordinary functions are also first-class values and can form closures.
 
@@ -458,6 +486,8 @@ Arrows capture lexical `this`; ordinary functions use call-dependent `this`. Do 
 
 ## D015 — Keep callback parameter and return types explicit
 
+Checked by the style checker.
+
 Contextual typing is not a reason to remove the callback's local contract. Keep the types beside the behavior, including concise arrows.
 
 <!-- example: explicit-callback -->
@@ -479,6 +509,8 @@ This communicates what the developer expects to receive and produce. Giving a co
 An explicit `boolean` return is meaningful here: JavaScript filtering uses truthiness, and TypeScript's ordinary `filter` predicate signature does not itself require a boolean. The house annotation intentionally narrows our callback's contract. A callback intended to narrow a union should declare the appropriate type-predicate return instead of discarding that intent as an ordinary boolean.
 
 ## D016 — Use `as const` selectively for useful literal precision
+
+Checked by review.
 
 Use `as const` when exact literal values or tuple positions matter, not as a generic immutability button. Keep semantic domains explicit and check them with `satisfies` when both roles are useful.
 
@@ -503,6 +535,8 @@ For a tiny exact tuple, a direct annotation such as `readonly [0, 0]` may be cle
 `as const` is erased at runtime. It does not freeze an object or make a separately referenced mutable object immutable. The list above also does not prove complete domain coverage just because it satisfies an array of `Direction`.
 
 ## D017 — Do not use non-null assertions
+
+Checked by the style checker, and by typescript-eslint (no-non-null-assertion).
 
 Do not use postfix `!` to erase `null` or `undefined`. There is no ordinary framework/lifecycle exception. Narrow, validate, or call a helper that establishes presence visibly.
 
@@ -532,6 +566,8 @@ function requirePlayer(
 
 ## D018 — Freeze at runtime only when enforcement matters
 
+Checked by review.
+
 Readonly types define the normal first-party contract. Add `Object.freeze()` only when runtime mutation is a concrete risk worth preventing, such as handing shared configuration to untyped integration code.
 
 <!-- example: runtime-freezing -->
@@ -553,6 +589,8 @@ This example's fields are primitive values. Freezing is shallow: a nested object
 Freezing an object is not a security sandbox. It does not automatically prevent mutation through class methods, closures, accessors, or the internal state of objects such as `Map` and `Date`. Verify the actual representation and threat before claiming a runtime guarantee.
 
 ## D019 — Generics must earn their place
+
+Checked by the style checker for type parameters that relate nothing, and by review.
 
 Use generics only for real supported type variation and useful relationships. A first-party abstraction used in only one concrete type configuration should be concrete. Do not preserve hypothetical reuse; generalize when a second legitimate need exists.
 
@@ -584,6 +622,8 @@ Call-site inference is allowed when the concrete choice is already source-visibl
 A call such as `decode<CoachReply>(raw)` does not validate `raw` just because the type argument is explicit. Generic decoding must still use real runtime validation, for example through a supplied parser or schema. Custom type parameters are erased.
 
 ## D020 — Prefer data and functions; classes represent continuing runtime objects
+
+Checked by the style checker for classes with no state outside tests, and by review.
 
 Use plain data and named transformations for ordinary domain values. A noun, an ID, method grouping, or constructor validation does not justify a class.
 
@@ -646,6 +686,8 @@ If a value can be serialized and reconstructed from its fields as the same kind 
 
 ## D021 — Represent failure according to what it means
 
+Checked by review.
+
 Use `T | undefined` for an ordinary lookup miss. Use named result variants for expected domain alternatives callers should inspect. Throw or reject when the operation cannot produce its promised normal result and the failure should propagate to an error boundary.
 
 <!-- example: lobby-result -->
@@ -682,6 +724,8 @@ function joinLobby(playerCount: number, capacity: number): JoinLobbyResult {
 Do not wrap every foreseeable failure only to recreate propagation manually, or hide expected alternatives solely behind exceptions. A result union does not prove a function cannot also throw. Custom `Error` classes need meaningful exception identity, metadata, or behavior; expected domain information normally stays plain typed data.
 
 ## D022 — Async structure should expose causality
+
+Checked by the style checker for `void call()` with no catch in sight, by typescript-eslint (no-floating-promises with ignoreVoid off), and by review.
 
 Declare explicit `Promise<T>` return types on ordinary async functions. Await required completion, return or compose owned Promises, and use concurrency deliberately. Async generators have iterator contracts and are outside this ordinary async-function rule.
 
@@ -744,6 +788,8 @@ Prefer `async`/`await` for ordinary control flow. Direct Promise chains remain a
 
 ## D023 — Keep module boundaries narrow and named
 
+Checked by the style checker for default exports, export * and type-only imports, and by review.
+
 Named exports are the default. Leave implementation details unexported and use `import type` for type-only dependencies. The following three files form one example.
 
 ```ts
@@ -779,6 +825,8 @@ Default exports remain exceptions for genuine framework requirements or material
 
 ## D024 — Use semantic names with conventional TypeScript casing
 
+Checked by the style checker for casing, category prefixes, acronyms and file names, and by review.
+
 Use PascalCase for types, interfaces, classes, and named variants. Use camelCase for ordinary values, functions, parameters, properties, and methods. Boolean names should read as predicates, and collections should usually use meaningful plurals.
 
 <!-- example: semantic-names -->
@@ -806,6 +854,8 @@ Prefer lowercase kebab-case source paths such as `replay-label.ts` and `worker-c
 
 ## D025 — Automate formatting and enforce reliable rules in CI
 
+Checked by the style checker for suppressions that are blanket or unexplained, by the project's formatter, linter and tsc in CI, and by review.
+
 Use one deterministic formatter for mechanics, a TypeScript-aware lint system for reliable correctness/house checks, and an independent compiler check. Pin each repository's tool versions and configuration. The house contract does not permanently mandate a formatter brand or one target-specific configuration.
 
 An implementation might expose these commands after installing and pinning its selected tools:
@@ -828,6 +878,8 @@ Mechanically check only rules that are trustworthy. Do not blindly enable preset
 Architectural judgment remains necessary for correct validation, alias ownership, genuine generic reuse, class suitability, domain-error semantics, and task supervision. Passing automation is not proof of all those properties.
 
 ## D026 — Use text and proper icons; emoji require an explicit request
+
+Checked by the style checker for characters and escapes in strings and templates outside tests, and by review of the rendered page.
 
 Use clear text labels for first-party website and application UI. When an icon adds meaning, use the project's established icon set or a consistent SVG asset. Do not add emoji unless the user explicitly requests them; a playful tone, colorful design, or a request for an arrow or icon is not an emoji request. Omit an unnecessary icon.
 
