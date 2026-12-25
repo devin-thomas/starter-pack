@@ -41,17 +41,17 @@ function parseChecks(value) {
  * @returns {string}
  */
 function withChecks(guide, text, rules) {
-  /** @type {string[]} */
-  let seen = [];
+  /** @type {number} */
+  let count = 0;
   /** @type {string} */
   const updated = text.replace(RULE, (/** @type {string} */ _match, /** @type {string} */ id, /** @type {string} */ title) => {
     /** @type {RuleCheck | undefined} */
-    const rule = rules[seen.length];
+    const rule = rules[count];
     assert(rule?.id === id && rule.title === title, `${guide}: ${id} "${title}" does not match the checker's rule ${rule?.id} "${rule?.title}"`);
-    seen.push(id);
+    count += 1;
     return `## ${id} — ${title}\n\nChecked by ${rule.checked_by}.\n\n`;
   });
-  assert.equal(seen.length, rules.length, `${guide}: the checker lists ${rules.length} rules and the guide has ${seen.length}`);
+  assert.equal(count, rules.length, `${guide}: the checker lists ${rules.length} rules and the guide has ${count}`);
   return updated;
 }
 
