@@ -4,25 +4,35 @@
   "transport": "stdio",
   "authentication": "OBS password from the server process environment (obs.passwordEnv), never a prompt",
   "repository": "uppercut-labs/cappy",
-  "commit": "9805b358adf4f7b4836f33fcee614a627371b820",
+  "commit": "2b324b54427a90b10e2ba32b8dd6c597ca10cfa3",
   "docs": "site/content/mcp.md",
-  "package": "@uppercut-labs/cappy@1.0.3",
-  "recordedAt": "2026-12-04T21:38:10-06:00",
+  "package": "@uppercut-labs/cappy@2.0.3",
+  "recordedAt": "2026-12-25T13:52:54-06:00",
   "method": "tools/list",
   "serverInfo": {
     "name": "cappy",
-    "version": "1.0.3"
+    "version": "2.0.3"
   },
   "instructions": "Cappy controls this server's configured local project. Run cappy_doctor first, then discover scenarios or inventory IDs. Recording launches the configured game and may use OBS. Hosted guidance cannot capture a visitor's machine. Clean previews by default; deletion requires cappy_delete with confirmDelete=true. Only one tool operation can run at a time. Cancel a request to cancel an active recording and wait for cleanup.",
   "tools": [
     {
       "name": "cappy_doctor",
-      "description": "Check this project's configuration, game, workspace, FFmpeg, and OBS. May initialize the managed workspace; does not launch the game or capture.",
+      "description": "Check this project's configuration, game, Godot addon and file hashes, workspace, FFmpeg, and OBS. May initialize the managed workspace; does not launch the game or capture.",
       "annotations": {
         "readOnlyHint": false,
         "destructiveHint": false,
         "idempotentHint": false,
         "openWorldHint": true
+      }
+    },
+    {
+      "name": "cappy_addon_install",
+      "description": "Install or update the shipped Godot addon and its lock file. Replaces managed addon files. Target defaults to the configured project; an optional path must stay inside it.",
+      "annotations": {
+        "readOnlyHint": false,
+        "destructiveHint": true,
+        "idempotentHint": true,
+        "openWorldHint": false
       }
     },
     {
@@ -47,7 +57,7 @@
     },
     {
       "name": "cappy_run",
-      "description": "Capture an authored scenario using the configured local game and OBS; create derivatives and a manifest. Use cappy_scenarios to discover scenario IDs.",
+      "description": "Capture an authored scenario using the configured local game and the preset's recorder (OBS, the offline movie recorder, or the macOS window recorder); create derivatives and a manifest. Set noCapture to run the scenario and store its timeline without video. Use cappy_scenarios to discover scenario IDs.",
       "annotations": {
         "readOnlyHint": false,
         "destructiveHint": false,
@@ -67,7 +77,7 @@
     },
     {
       "name": "cappy_replay",
-      "description": "Replay a stored session in the local game and capture it through OBS, or set noCapture to verify playback without video.",
+      "description": "Replay a stored session in the local game and capture it with the preset's recorder (OBS, the offline movie recorder, or the macOS window recorder), or set noCapture to verify playback without video.",
       "annotations": {
         "readOnlyHint": false,
         "destructiveHint": false,
