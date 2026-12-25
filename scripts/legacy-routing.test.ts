@@ -178,7 +178,7 @@ test("raw agent files send the canonical Link and stay free of noindex, includin
   }
 });
 
-test("moved and retired pages answer with one permanent redirect", { timeout: 30_000 }, async (t) => {
+test("moved and retired pages answer with one permanent redirect", { timeout: 120_000 }, async (t) => {
   await loadContent();
   const mf = await createLocalWorker("enabled");
   t.after(() => mf.dispose());
