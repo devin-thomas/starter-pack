@@ -988,7 +988,7 @@ export function GuidedStart({
         <div className="page-heading">
           <h1>Starter Pack</h1>
           <p>
-            A practical pack for making things with an AI agent, from your first
+            A practical pack for building with an AI agent, from your first
             working idea to a project you can put online.
           </p>
         </div>
