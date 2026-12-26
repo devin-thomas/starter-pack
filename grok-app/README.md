@@ -1,6 +1,6 @@
 # Starter Pack on Grok
 
-This folder is the Grok app at <https://starter.apps.grok.bot>. It holds no pages of its own. One function, `api/site.mjs`, forwards every request to the live site at <https://starter.uppercut-labs.com> and returns its response.
+This folder is the Grok app at <https://starterpack.apps.grok.bot>. It holds no pages of its own. One function, `api/site.mjs`, forwards every request to the live site at <https://starter.uppercut-labs.com> and returns its response.
 
 Changes to the live site appear in the app right away, with nothing to publish. Publish the app again only when a file in this folder changes.
 

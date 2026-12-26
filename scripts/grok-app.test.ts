@@ -74,9 +74,9 @@ test("only listed request headers are sent on", async () => {
 
 test("API writes from this app reach the live site as its own origin", async () => {
   for (const headers of [
-    { "Sec-Fetch-Site": "same-origin", Origin: "https://starter.apps.grok.bot" },
+    { "Sec-Fetch-Site": "same-origin", Origin: "https://starterpack.apps.grok.bot" },
     { "Sec-Fetch-Site": "none" },
-    { Origin: "https://starter.apps.grok.bot" },
+    { Origin: "https://starterpack.apps.grok.bot" },
   ] as Record<string, string>[]) {
     const { response, sent } = await send("/api/feedback", write(headers, '{"kind":"x"}'));
     assert.equal(response.status, 200);
@@ -105,7 +105,7 @@ test("API writes from other sites are refused before the live site sees them", a
 test("the live site still decides which origins may use MCP", async () => {
   const other = await send("/mcp", write({ "Sec-Fetch-Site": "cross-site", Origin: "https://other.example" }));
   assert.equal(other.sent?.headers.get("origin"), "https://other.example");
-  const own = await send("/mcp", write({ "Sec-Fetch-Site": "same-origin", Origin: "https://starter.apps.grok.bot" }));
+  const own = await send("/mcp", write({ "Sec-Fetch-Site": "same-origin", Origin: "https://starterpack.apps.grok.bot" }));
   assert.equal(own.sent?.headers.get("origin"), live);
   const agent = await send("/mcp", write({}));
   assert.equal(agent.sent?.headers.get("origin"), null);
