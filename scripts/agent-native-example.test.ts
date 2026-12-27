@@ -14,17 +14,17 @@ const readmeUrl =
 // Recorded from the npm registry for the released versions.
 const released = {
   "@uppercut-labs/agent-native": {
-    version: "1.1.0",
+    version: "1.5.0",
     resolved:
-      "https://registry.npmjs.org/@uppercut-labs/agent-native/-/agent-native-1.1.0.tgz",
+      "https://registry.npmjs.org/@uppercut-labs/agent-native/-/agent-native-1.5.0.tgz",
     integrity:
-      "sha512-YVNvAjwy/Y5OJ+cRDuAlwTz7c4Qg1IbMRiU+q3EkFcNbkw22h/dMowX1hhGYKDcSEDGaP/407tgKvsSyAS/NZg==",
+      "sha512-mO3aXNAhUhMeYlAbgb8M1Iq2IkBaYYBgTI3GDSZPYsLXqt1HMbLCGk9DdUhEt0I/yG8ZjC3IgypqLnoBmNNA6g==",
   },
   zod: {
-    version: "4.6.5",
-    resolved: "https://registry.npmjs.org/zod/-/zod-4.6.5.tgz",
+    version: "4.6.7",
+    resolved: "https://registry.npmjs.org/zod/-/zod-4.6.7.tgz",
     integrity:
-      "sha512-v5l/aFXZQeai4awLbOpSoHecE9UiMrnfx75tEXLjNonXVARxQ5mOeipTjROUchszUNCqnE+hqAMujRsRHsut2Q==",
+      "sha512-g8W2D2kU6a8untc053fX1uVBKzM7yqAxW/3zwk83+6RyF2+SKOuV+c0wBDhUwzV1PaGapmZH+rmcUzPf+3CGwg==",
   },
 } as const;
 
@@ -130,9 +130,9 @@ const forbiddenClaims =
 
 test("the guide describes only the released package", async () => {
   const readme = await readFile(`${exampleDir}/README.md`, "utf8");
-  assert.match(readme, /1\.1\.0/);
+  assert.match(readme, /1\.5\.0/);
   assert.match(readme, /Node\.js 22 or newer/);
-  assert.doesNotMatch(readme, /\b1\.(?:[2-9]|1\d)\.\d/, "no unreleased version");
+  assert.doesNotMatch(readme, /\b1\.(?!5\.0\b)\d+\.\d/, "no other version");
   assert.doesNotMatch(
     readme,
     forbiddenClaims,
@@ -148,7 +148,7 @@ test("the guide describes only the released package", async () => {
   for (const link of docLinks)
     assert.match(
       link,
-      /\/agent-native\/(blob\/v1\.0\.1\/|releases$)/,
+      /\/agent-native\/(blob\/v1\.5\.0\/|releases$)/,
       `${link} points at released material`,
     );
 });
@@ -165,7 +165,7 @@ test("the guide records Level 4 progress through an operational interface", asyn
   assert.equal(step?.guide, "/phases/3#level-4-full-agent-native");
   assert.match(
     readme,
-    /`package_version` set to `@uppercut-labs\/agent-native@1\.1\.0`/,
+    /`package_version` set to `@uppercut-labs\/agent-native@1\.5\.0`/,
   );
   assert.match(readme, /\(`cli` or `api`\)/);
   assert.match(readme, /Installing the package is not enough/);
@@ -176,8 +176,8 @@ test("Level 4 hands the agent the example guide and describes only the released 
     await readFile("content/phases/3.md", "utf8"),
   );
   assert.ok(level4.includes(readmeUrl));
-  assert.match(level4, /version 1\.1\.0, for Node\.js 22 or newer/);
+  assert.match(level4, /version 1\.5\.0, for Node\.js 22 or newer/);
   assert.match(level4, /not a command you install globally/);
-  assert.doesNotMatch(level4, /\b1\.(?:[2-9]|1\d)\.\d/);
+  assert.doesNotMatch(level4, /\b1\.(?!5\.0\b)\d+\.\d/);
   assert.doesNotMatch(level4, forbiddenClaims);
 });

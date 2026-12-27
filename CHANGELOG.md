@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- **Agent Native 1.5.0.** The Level 4 example, its guide and the Phase 3 lessons use `@uppercut-labs/agent-native` 1.5.0 with `zod` 4.6.7. The example's commands, routes and output are the same.
+
 - **Cappy 2.0.3.** The Cappy page describes the current version: adapters for games outside Godot, recording without OBS, and the check on every finished video. The MCP workshop's two Cappy tool lists were recorded again.
 
 - **Numbered questions in Grill to Build.** Grill to Build 1.4.0 gives every discovery question a permanent number, such as "Question 6", that runs across rounds and is never renumbered. Every question lets you answer in your own words and add a comment, and a comment can override the option you selected. It ships in skills release 2.3.0, which also brings review-page 1.0.1, style 1.2.0, starter-pack 1.2.2 and computer-setup 1.2.2.
