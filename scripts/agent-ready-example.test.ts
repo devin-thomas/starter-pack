@@ -29,8 +29,8 @@ test("the Level 1 lesson is routed, linked from Phase 3 and stays a milestone", 
   assert.ok(!JSON.stringify(registry.phases["phase-3"].gate).includes("agent-ready-website"));
   assert.ok(!Object.values(registry.groups).some((group) => JSON.stringify(group).includes("agent-ready-website")));
   assert.match(content, /does not finish Phase 3 on its own/);
-  assert.match(content, /`@uppercut-labs\/agent-native` package, version 1\.1\.0/, "cite the released package version");
-  assert.doesNotMatch(content, /agent-native` package, version 1\.(?:[2-9]|1\d)/, "the agent-native package stays at the released 1.1.0");
+  assert.match(content, /`@uppercut-labs\/agent-native` package, version 1\.5\.0/, "cite the released package version");
+  assert.doesNotMatch(content, /agent-native` package, version (?!1\.5\.0\b)/, "the agent-native package stays at the released 1.5.0");
 });
 
 test("the Level 1 example names Song2Vid and cites its site at the recorded commit", async () => {

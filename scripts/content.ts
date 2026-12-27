@@ -833,7 +833,7 @@ export async function generateResources(data: SiteData, output: string) {
       ...data.lessons.map((lesson) => `- ${link(lesson.title, `${lesson.route}.md`)} — ${lesson.summary}`),
       `- [Song2Vid](https://song2vid.pages.dev/) — The Level 1 example: a real site built with the Starter Pack course. It publishes llms.txt, Markdown copies of its pages and an Agent Guide.`,
       `- ${link("MCP workshop", "/examples/mcp-tool-library/README.md")} — The Level 3 workshop: EditBay's hosted read-only server and Cappy's local capture server.`,
-      `- ${link("Agent Native 1.1.0 example", "/artifacts/agent-native-example/README.md")} — The Level 4 guide: one capability served as a command and an HTTP API with the released package.`,
+      `- ${link("Agent Native 1.5.0 example", "/artifacts/agent-native-example/README.md")} — The Level 4 guide: one capability served as a command and an HTTP API with the released package.`,
     ].join("\n"),
     "## Style guides", `${styleList}\n- ${link("Style guide catalog", "/style/catalog.json")}`,
     "## Skills and tools", `- ${link("Skills and primary npm installer", "/skills.md")}\n- ${link("Recommendations", "/recommendations.json")}`,

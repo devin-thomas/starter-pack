@@ -214,6 +214,6 @@ These are optional. Choose one only when your project needs it.
 - **Your language's CLI library.** Libraries such as Commander for Node.js or Typer for Python generate help text and check arguments for you.
 - **Shell completion and a man page,** once the command has settled.
 - **A test that runs the installed command** and fails when output keys change or a private field appears.
-- **Uppercut Agent Native.** The released `@uppercut-labs/agent-native` package, version 1.1.0, describes an operation once and serves it as an HTTP API, a command or an MCP tool. It is an optional accelerator. Installing it is not the finish line; a working command that passes the checks is.
+- **Uppercut Agent Native.** The released `@uppercut-labs/agent-native` package, version 1.5.0, describes an operation once and serves it as an HTTP API, a command or an MCP tool. It is an optional accelerator. Installing it is not the finish line; a working command that passes the checks is.
 
 When your milestone is recorded, return to [Phase 3](/phases/3#choose-what-an-agent-should-do). One verified level finishes Phase 3. Add an [HTTP API](/phases/3/agent-api) or an MCP tool later when your project needs one.
