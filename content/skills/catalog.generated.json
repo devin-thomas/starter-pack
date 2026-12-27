@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "package": "@uppercut-labs/skills",
-  "packageVersion": "2.4.0",
+  "packageVersion": "2.4.1",
   "categories": [
     "plan",
     "build",
@@ -1105,7 +1105,7 @@
   ],
   "install": {
     "package": "@uppercut-labs/skills",
-    "version": "2.4.0",
-    "command": "npx @uppercut-labs/skills@2.4.0"
+    "version": "2.4.1",
+    "command": "npx @uppercut-labs/skills@2.4.1"
   }
 }
