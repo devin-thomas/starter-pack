@@ -8,6 +8,7 @@ import {
   godotStylePageDescription,
   godotStylePageTitle,
 } from "../src/godot-style-seo";
+import { phasesSeo } from "../src/phases-seo";
 import { pageEntry } from "../src/skill-catalog";
 import { phase1Steps, stepPath } from "../src/flow";
 import { phasePath } from "../src/phase-flow";
@@ -97,7 +98,9 @@ export function addPageHead(template: string, route: string, data: SiteData) {
       ? { title: claudeApiUsagePageTitle, description: claudeApiUsagePageDescription }
       : route === "/style/Godot"
         ? { title: godotStylePageTitle, description: godotStylePageDescription }
-        : undefined;
+        : Object.hasOwn(phasesSeo, route)
+          ? phasesSeo[route]
+          : undefined;
   const title = searchOverride?.title ?? (guide ? `${guide.title} Style Guide` : step?.title ?? phase?.title ?? lesson?.title ?? skill?.title ?? page?.[0]);
   const description = searchOverride?.description ?? guide?.humanSummary ?? (step ? `${step.what} ${step.why}` : undefined) ?? phase?.summary ?? lesson?.summary ?? skill?.summary ?? page?.[1];
   if (!title || !description) throw new Error(`Missing page metadata for ${route}`);
@@ -115,7 +118,7 @@ export function addPageHead(template: string, route: string, data: SiteData) {
     url,
     dateModified,
   };
-  // /skills/claude-api-usage and /style/Godot keep the search wording in the title.
+  // /skills/claude-api-usage, /style/Godot and /phases/1-3 keep the search wording in the title.
   // Every other skill page still uses the " skill | Uppercut Labs" suffix.
   const fullTitle = escapeHtml(searchOverride ? searchOverride.title : `${title}${skill ? " skill" : ""} | Uppercut Labs`);
   const content = escapeHtml(description);
