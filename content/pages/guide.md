@@ -73,6 +73,12 @@ Phase 1 deployment is [extra credit](/phases/1#extra-credit-put-your-app-online)
 
 Phases 1 and 2 set you up and put a real project online. Phase 3, Make It Agent Native, completes the course: give software you made an interface an agent can use, and prove it with a real client. Ask your agent for more depth whenever you want it.
 
+Read the full guide for each phase:
+
+- [Phase 1: build your first app with an AI agent](/phases/1)
+- [Phase 2: plan, build and deploy your own app](/phases/2)
+- [Phase 3: make your software usable by AI agents](/phases/3)
+
 ## Frequently asked questions
 
 ### Do I need to know how to code?
