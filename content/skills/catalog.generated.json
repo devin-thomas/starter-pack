@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "package": "@uppercut-labs/skills",
-  "packageVersion": "2.4.2",
+  "packageVersion": "2.4.3",
   "categories": [
     "plan",
     "build",
@@ -245,17 +245,18 @@
       "summary": "Broad visual QA and correction for existing web apps using automated browser probes and manual inspection.",
       "category": "build",
       "order": 4,
-      "version": "1.3.0",
+      "version": "1.4.0",
       "relatedSkills": [
         "surface-sweep-showcase"
       ],
       "prerequisites": [],
       "hosted": {
         "current": "/skills/surface-sweep/current/SKILL.md",
-        "versioned": "/skills/surface-sweep/1.3.0/SKILL.md"
+        "versioned": "/skills/surface-sweep/1.4.0/SKILL.md"
       },
       "hostedVersions": [
-        "1.3.0"
+        "1.3.0",
+        "1.4.0"
       ],
       "source": "devin-thomas/skills"
     },
@@ -1106,7 +1107,7 @@
   ],
   "install": {
     "package": "@uppercut-labs/skills",
-    "version": "2.4.2",
-    "command": "npx @uppercut-labs/skills@2.4.2"
+    "version": "2.4.3",
+    "command": "npx @uppercut-labs/skills@2.4.3"
   }
 }
